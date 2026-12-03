@@ -1,14 +1,19 @@
+import os
 import re
 
-from fastapi import FastAPI
+import httpx
+from fastapi import Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI()
+FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]
+COOKIE = "naebiseo_access"
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
-    allow_methods=["POST"],
+    allow_origins=FRONTEND_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
 
@@ -44,11 +49,85 @@ PLANET_QUESTION = re.compile(
 )
 
 
+class Credentials(BaseModel):
+    email: str
+    password: str
+
+
 class Question(BaseModel):
     question: str
 
 
-@app.post("/chat")
+def require_frontend(request: Request):
+    if request.headers.get("origin") not in FRONTEND_ORIGINS:
+        raise HTTPException(403, "허용되지 않은 요청입니다.")
+
+
+async def auth_request(method: str, path: str, *, token=None, body=None):
+    url = os.getenv("SUPABASE_URL")
+    key = os.getenv("SUPABASE_PUBLISHABLE_KEY")
+    if not url or not key:
+        raise HTTPException(503, "백엔드의 Supabase 환경 변수를 확인하세요.")
+
+    headers = {"apikey": key}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            result = await client.request(
+                method, f"{url.rstrip('/')}/auth/v1/{path}",
+                headers=headers, json=body,
+            )
+    except httpx.RequestError as error:
+        raise HTTPException(502, "인증 서버에 연결할 수 없습니다.") from error
+    if result.status_code == 429:
+        raise HTTPException(429, "잠시 후 다시 시도해 주세요.")
+    if result.status_code >= 500:
+        raise HTTPException(502, "인증 서버 오류입니다.")
+    return result
+
+
+async def current_user(naebiseo_access: str | None = Cookie(default=None)):
+    if not naebiseo_access:
+        raise HTTPException(401, "로그인해 주세요.")
+    result = await auth_request("GET", "user", token=naebiseo_access)
+    if not result.is_success:
+        raise HTTPException(401, "다시 로그인해 주세요.")
+    return result.json()
+
+
+@app.post("/login", dependencies=[Depends(require_frontend)])
+async def login(data: Credentials, response: Response):
+    result = await auth_request(
+        "POST", "token?grant_type=password", body=data.model_dump()
+    )
+    if not result.is_success:
+        raise HTTPException(401, "이메일 또는 비밀번호를 확인하세요.")
+    session = result.json()
+    response.set_cookie(
+        COOKIE, session["access_token"], httponly=True, samesite="lax",
+        max_age=session["expires_in"],
+    )
+    return {"email": session["user"]["email"]}
+
+
+@app.get("/me")
+async def me(user=Depends(current_user)):
+    return {"email": user["email"]}
+
+
+@app.post("/logout", dependencies=[Depends(require_frontend)])
+async def logout(response: Response, naebiseo_access: str | None = Cookie(default=None)):
+    if naebiseo_access:
+        result = await auth_request("POST", "logout?scope=local", token=naebiseo_access)
+        if not result.is_success and result.status_code not in (401, 403):
+            raise HTTPException(502, "로그아웃에 실패했습니다. 다시 시도하세요.")
+    response.delete_cookie(COOKIE, httponly=True, samesite="lax")
+    return {"ok": True}
+
+
+@app.post("/chat", dependencies=[Depends(require_frontend), Depends(current_user)])
 def chat(data: Question):
     match = PLANET_QUESTION.fullmatch(data.question.strip())
     if match:
