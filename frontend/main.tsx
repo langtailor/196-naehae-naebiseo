@@ -68,7 +68,16 @@ function Chat({ email, onLogout }: { email: string; onLogout: () => void }) {
         {logoutError && <p role="alert">{logoutError}</p>}
       </header>
       <section ref={log} role="log" aria-label="대화 기록">
-        {messages.length === 0 && <p>태양계 행성의 순서를 물어보세요.</p>}
+        {messages.length === 0 && (
+          <div>
+            <p>나라의 수도나 통화, 태양계 행성의 순서를 물어보세요.</p>
+            <ul>
+              <li>한국의 수도는 어디야?</li>
+              <li>영국의 통화는 뭐야?</li>
+              <li>지구는 몇 번째 행성인가?</li>
+            </ul>
+          </div>
+        )}
         {messages.map((message, index) => (
           <article
             key={index}
@@ -83,7 +92,7 @@ function Chat({ email, onLogout }: { email: string; onLogout: () => void }) {
       </section>
       <form onSubmit={send}>
         <label htmlFor="question">질문</label>
-        <input id="question" placeholder="지구는 어디야?" value={question}
+        <input id="question" placeholder="질문을 입력하세요." value={question}
           onChange={(event) => setQuestion(event.target.value)} required />
         <button type="submit" disabled={pending || loggingOut}>보내기</button>
       </form>
