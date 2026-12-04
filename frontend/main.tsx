@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import "./index.css";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
+<<<<<<< HEAD
 import { api, ApiError } from "./api";
 import { LoginForm } from "./LoginForm";
 import "./style.css";
@@ -96,6 +97,34 @@ function Chat({ email, onLogout }: { email: string; onLogout: () => void }) {
           onChange={(event) => setQuestion(event.target.value)} required />
         <button type="submit" disabled={pending || loggingOut}>보내기</button>
       </form>
+=======
+import { LoginForm } from "@/components/login-form";
+import { Button } from "@/components/ui/button";
+import { Chat } from "./Chat";
+
+function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  if (!loggedIn) {
+    return (
+      <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+        <div className="w-full max-w-sm">
+          <LoginForm onLogin={() => setLoggedIn(true)} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <main className="mx-auto flex h-dvh max-w-[760px] flex-col px-3 font-sans">
+      <header className="flex items-center justify-between py-4">
+        <h1 className="text-2xl font-bold">내비서</h1>
+        <Button variant="outline" size="sm" onClick={() => setLoggedIn(false)}>
+          로그아웃
+        </Button>
+      </header>
+      <Chat />
+>>>>>>> b333fb9 (Update backend and frontend)
     </main>
   );
 }
