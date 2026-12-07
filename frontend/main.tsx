@@ -69,6 +69,24 @@ function App() {
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,11fr)_minmax(0,4fr)]">
         <section aria-label="메인 콘텐츠" className="flex h-[48vh] min-h-64 flex-col border border-current px-3">
           {loggedIn && <Chat />}
+
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <h4 style={{ margin: 0 }}>Quiz 01. 타이타닉호에 탄 승객은 총 몇 명인가요?</h4>
+
+            <button
+              type="button"
+              style={{
+                background: "transparent",
+                border: "1px solid currentColor",
+                color: "inherit",
+                padding: "4px 8px",
+                whiteSpace: "nowrap",
+                cursor: "pointer",
+              }}
+            >
+              정답 확인
+            </button>
+          </div>
         </section>
         <aside aria-labelledby="group-name" className="relative min-h-32 border border-current">
           <h2 id="group-name" className="absolute -top-3 left-4 bg-background px-1 text-sm">Group Name</h2>
