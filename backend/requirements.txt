@@ -1,9 +1,4 @@
 fastapi
 uvicorn
-<<<<<<< HEAD
-httpx
-python-dotenv
-=======
 supabase
 python-dotenv
->>>>>>> b333fb9 (Update backend and frontend)

@@ -1,143 +1,81 @@
 import "./index.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-<<<<<<< HEAD
-import { api, ApiError } from "./api";
+import { House, Search, UserRound } from "lucide-react";
 import { LoginForm } from "./LoginForm";
-import "./style.css";
-
-type Message = { role: "나" | "내비서" | "오류"; text: string };
-
-function Chat({ email, onLogout }: { email: string; onLogout: () => void }) {
-  const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [pending, setPending] = useState(false);
-  const [loggingOut, setLoggingOut] = useState(false);
-  const [logoutError, setLogoutError] = useState("");
-  const log = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, pending]);
-
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const text = question.trim();
-    if (!text || pending || loggingOut) return;
-    setQuestion("");
-    setPending(true);
-    setMessages((items) => [...items, { role: "나", text }]);
-    try {
-      const { answer } = await api<{ answer: string }>("/chat", { question: text });
-      setMessages((items) => [...items, { role: "내비서", text: answer }]);
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) {
-        onLogout();
-        return;
-      }
-      setMessages((items) => [...items, {
-        role: "오류", text: error instanceof Error ? error.message : "응답 오류",
-      }]);
-    } finally {
-      setPending(false);
-    }
-  }
-
-  async function logout() {
-    setLoggingOut(true);
-    setLogoutError("");
-    try {
-      await api("/logout", {});
-      onLogout();
-    } catch (error) {
-      setLogoutError(error instanceof Error ? error.message : "로그아웃 오류");
-    } finally {
-      setLoggingOut(false);
-    }
-  }
-
-  return (
-    <main className="chat">
-      <header>
-        <h1>내비서</h1>
-        <div className="account">
-          <span>{email}</span>
-          <button type="button" onClick={logout} disabled={pending || loggingOut}>
-            {loggingOut ? "로그아웃 중…" : "로그아웃"}
-          </button>
-        </div>
-        {logoutError && <p role="alert">{logoutError}</p>}
-      </header>
-      <section ref={log} role="log" aria-label="대화 기록">
-        {messages.length === 0 && (
-          <div>
-            <p>나라의 수도나 통화, 태양계 행성의 순서를 물어보세요.</p>
-            <ul>
-              <li>한국의 수도는 어디야?</li>
-              <li>영국의 통화는 뭐야?</li>
-              <li>지구는 몇 번째 행성인가?</li>
-            </ul>
-          </div>
-        )}
-        {messages.map((message, index) => (
-          <article
-            key={index}
-            aria-label={message.role === "나" ? "내 질문" : message.role}
-            className={message.role === "나" ? "question" : ""}
-          >
-            {message.role !== "나" && <strong>{message.role}</strong>}
-            <div>{message.text}</div>
-          </article>
-        ))}
-        {pending && <p>내비서가 답변을 준비하고 있습니다.</p>}
-      </section>
-      <form onSubmit={send}>
-        <label htmlFor="question">질문</label>
-        <input id="question" placeholder="질문을 입력하세요." value={question}
-          onChange={(event) => setQuestion(event.target.value)} required />
-        <button type="submit" disabled={pending || loggingOut}>보내기</button>
-      </form>
-=======
-import { LoginForm } from "@/components/login-form";
 import { Button } from "@/components/ui/button";
 import { Chat } from "./Chat";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [path, setPath] = useState(window.location.pathname);
 
-  if (!loggedIn) {
+  useEffect(() => {
+    const syncPath = () => setPath(window.location.pathname);
+    window.addEventListener("popstate", syncPath);
+    return () => window.removeEventListener("popstate", syncPath);
+  }, []);
+
+  if (!loggedIn && path === "/login") {
     return (
-      <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-        <div className="w-full max-w-sm">
-          <LoginForm onLogin={() => setLoggedIn(true)} />
-        </div>
-      </div>
+      <LoginForm onLogin={() => {
+        window.history.replaceState(null, "", "/");
+        setPath("/");
+        setLoggedIn(true);
+      }} />
     );
   }
 
   return (
-    <main className="mx-auto flex h-dvh max-w-[760px] flex-col px-3 font-sans">
-      <header className="flex items-center justify-between py-4">
-        <h1 className="text-2xl font-bold">내비서</h1>
-        <Button variant="outline" size="sm" onClick={() => setLoggedIn(false)}>
-          로그아웃
+    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-2 pb-6 font-sans md:w-[70%]">
+      <header className="flex items-center justify-between">
+        <Button asChild variant="ghost" size="icon">
+          <a href="/" aria-label="내비서 홈" onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (path !== "/") window.history.pushState(null, "", "/");
+            setPath("/");
+          }}>
+            <House className="size-7" aria-hidden="true" /> 내비서
+          </a>
         </Button>
+        <div className="flex items-center gap-4">
+          <UserRound className="size-7" aria-hidden="true" />
+          {loggedIn ? (
+            <Button variant="outline" onClick={() => setLoggedIn(false)}>로그아웃</Button>
+          ) : (
+            <Button asChild variant="outline">
+              <a href="/login" onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                window.history.pushState(null, "", "/login");
+                setPath("/login");
+              }}>로그인</a>
+            </Button>
+          )}
+        </div>
       </header>
-      <Chat />
->>>>>>> b333fb9 (Update backend and frontend)
+      <div className="mx-auto my-8 flex h-16 items-center gap-2 rounded-2xl border border-current px-4 md:w-[69%]">
+        <Search className="size-5 shrink-0" aria-hidden="true" />
+        <input type="search" aria-label="검색" placeholder="search" disabled className="w-full min-w-0" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="aspect-[9/1] min-h-16 border border-current"
+        style={{
+          backgroundImage: "linear-gradient(to top right, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px))",
+        }}
+      />
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,11fr)_minmax(0,4fr)]">
+        <section aria-label="메인 콘텐츠" className="flex h-[48vh] min-h-64 flex-col border border-current px-3">
+          {loggedIn && <Chat />}
+        </section>
+        <aside aria-labelledby="group-name" className="relative min-h-32 border border-current">
+          <h2 id="group-name" className="absolute -top-3 left-4 bg-background px-1 text-sm">Group Name</h2>
+        </aside>
+      </div>
     </main>
   );
-}
-
-function App() {
-  const [email, setEmail] = useState<string | null | undefined>(undefined);
-  useEffect(() => {
-    api<{ email: string }>("/me").then((user) => setEmail(user.email), () => setEmail(null));
-  }, []);
-
-  if (email === undefined) return <main className="login-screen"><p role="status">로그인 상태 확인 중…</p></main>;
-  if (!email) return <LoginForm onLogin={setEmail} />;
-  return <Chat email={email} onLogout={() => setEmail(null)} />;
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

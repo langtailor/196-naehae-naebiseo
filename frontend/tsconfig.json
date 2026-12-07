@@ -7,13 +7,10 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-<<<<<<< HEAD
-    "types": ["vite/client"]
-=======
+    "types": ["vite/client", "node"],
     "paths": {
       "@/*": ["./*"]
     }
->>>>>>> b333fb9 (Update backend and frontend)
   },
   "include": ["**/*.ts", "**/*.tsx"],
   "exclude": ["node_modules", "dist"]
