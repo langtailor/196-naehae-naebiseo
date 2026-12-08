@@ -3,18 +3,31 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { House, Search, UserRound } from "lucide-react";
 import { LoginForm } from "./LoginForm";
+import { FloatingRemote } from "@/components/floating-remote";
+import { MailModal } from "@/components/mail-modal";
 import { Button } from "@/components/ui/button";
 import { Chat } from "./Chat";
+import { Titanic } from "./Titanic";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [path, setPath] = useState(window.location.pathname);
+  const [mailOpen, setMailOpen] = useState(false);
+
+  function navigate(to: string) {
+    if (path !== to) window.history.pushState(null, "", to);
+    setPath(to);
+  }
 
   useEffect(() => {
     const syncPath = () => setPath(window.location.pathname);
     window.addEventListener("popstate", syncPath);
     return () => window.removeEventListener("popstate", syncPath);
   }, []);
+
+  if (path === "/titanic") {
+    return <Titanic />;
+  }
 
   if (!loggedIn && path === "/login") {
     return (
@@ -27,18 +40,60 @@ function App() {
   }
 
   return (
-    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-2 pb-6 font-sans md:w-[70%]">
+    <>
+      <FloatingRemote
+        path={path}
+        onNavigate={navigate}
+        onOpenMail={() => setMailOpen(true)}
+      />
+      <MailModal open={mailOpen} onClose={() => setMailOpen(false)} />
+      <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-2 pb-6 font-sans md:w-[70%]">
       <header className="flex items-center justify-between">
-        <Button asChild variant="ghost" size="icon">
-          <a href="/" aria-label="내비서 홈" onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            if (path !== "/") window.history.pushState(null, "", "/");
-            setPath("/");
-          }}>
-            <House className="size-7" aria-hidden="true" /> 내비서
-          </a>
-        </Button>
+        <div className="flex items-center gap-4">
+          <Button asChild variant="ghost">
+            <a href="/" aria-label="내비서 홈" onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              if (path !== "/") window.history.pushState(null, "", "/");
+              setPath("/");
+            }}>
+              <House className="size-7" aria-hidden="true" /> 내비서
+            </a>
+          </Button>
+          <Button asChild variant="ghost">
+            <a
+              href="/titanic"
+              aria-label="타이타닉"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                if (path !== "/titanic") window.history.pushState(null, "", "/titanic");
+                setPath("/titanic");
+              }}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-7 shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M12 2v1.8" />
+                <path d="M6.5 3.8c3 1 8 1 11 0-1 3-1 5.4 0 8-3-.7-8-.7-11 0 1-2.6 1-5 0-8Z" />
+                <path d="M12 11.3v3.9" />
+                <path d="M2 12.5h2c.5 1.8 3.8 2.8 8 2.8s7.5-1 8-2.8h2" />
+                <path d="M4 12.5c0 5.5 3.3 9 8 9s8-3.5 8-9" />
+                <circle cx="9" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
+                <circle cx="15" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
+              </svg>
+              <span>타이타닉</span>
+            </a>
+          </Button>
+        </div>
         <div className="flex items-center gap-4">
           <UserRound className="size-7" aria-hidden="true" />
           {loggedIn ? (
@@ -93,6 +148,7 @@ function App() {
         </aside>
       </div>
     </main>
+    </>
   );
 }
 
