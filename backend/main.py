@@ -16,7 +16,13 @@ except ImportError:
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
+if __package__:
+    from .titanic.controller.titanic_controller import router as titanic_router
+else:
+    from titanic.controller.titanic_controller import router as titanic_router
+
 app = FastAPI()
+app.include_router(titanic_router)
 FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]
 app.add_middleware(
     CORSMiddleware,

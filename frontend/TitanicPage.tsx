@@ -1,14 +1,16 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Ship } from "lucide-react";
+import { api } from "./api";
 import titanicHero from "./assets/titanic-hero-pixel.png";
 
 const PROJECT_STEPS = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
 const DATA_SUMMARY = [
-  { label: "학습 데이터", value: "891명" },
-  { label: "테스트 데이터", value: "418명" },
-  { label: "학습 데이터 생존자", value: "342명" },
-  { label: "학습 데이터 생존율", value: "38.4%" },
-];
+  { label: "학습 데이터", key: "training_count", unit: "명" },
+  { label: "테스트 데이터", key: "test_count", unit: "명" },
+  { label: "학습 데이터 생존자", key: "survivor_count", unit: "명" },
+  { label: "학습 데이터 생존율", key: "survival_rate", unit: "%" },
+] as const;
+type TitanicSummary = Record<(typeof DATA_SUMMARY)[number]["key"], number>;
 const MODEL_ACCURACY = [
   { name: "Logistic Regression", accuracy: 79 },
   { name: "Decision Tree", accuracy: 77 },
@@ -21,6 +23,25 @@ const fieldClass =
 
 export function TitanicPage() {
   const [survived, setSurvived] = useState<boolean | null>(null);
+  const [summary, setSummary] = useState<TitanicSummary | null>(null);
+  const [summaryError, setSummaryError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    api<TitanicSummary>("/titanic")
+      .then((data) => {
+        if (!data || !DATA_SUMMARY.every(({ key }) => Number.isFinite(data[key]))) {
+          throw new Error("Invalid Titanic summary");
+        }
+        if (active) setSummary(data);
+      })
+      .catch(() => {
+        if (active) setSummaryError(true);
+      });
+
+    return () => { active = false; };
+  }, []);
 
   function predictSurvival(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,11 +82,12 @@ export function TitanicPage() {
           {PROJECT_STEPS.map((step, index) => <li key={step}>{index + 1}. {step}</li>)}
         </ol>
 
-        <dl aria-label="예시 데이터 요약" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {DATA_SUMMARY.map(({ label, value }) => (
-            <div key={label} className="rounded-2xl border border-border bg-slate-50 dark:bg-muted/40 p-3">
+        {summaryError && <p role="alert" className="mb-3 text-sm text-destructive">타이타닉 데이터 요약을 불러오지 못했습니다.</p>}
+        <dl aria-label="타이타닉 데이터 요약" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {DATA_SUMMARY.map(({ label, key, unit }) => (
+            <div key={key} className="rounded-2xl border border-border bg-slate-50 dark:bg-muted/40 p-3">
               <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{value}</dd>
+              <dd className="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{summary ? `${summary[key]}${unit}` : "—"}</dd>
             </div>
           ))}
         </dl>
