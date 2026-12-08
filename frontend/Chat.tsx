@@ -71,7 +71,7 @@ export function Chat() {
                 width: "fit-content",
                 maxWidth: "80%",
                 marginLeft: "auto",
-                background: "#edf2f7",
+                background: "var(--secondary)",
                 borderRadius: 12,
                 padding: "8px 12px",
               }),

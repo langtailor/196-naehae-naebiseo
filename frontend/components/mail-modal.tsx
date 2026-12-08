@@ -137,17 +137,17 @@ export function MailModal({ open, onClose }: MailModalProps) {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-emerald-700 bg-background px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-emerald-50/50"
+            className="inline-flex items-center gap-2 rounded-lg border-2 border-emerald-700 bg-background px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-emerald-50/50 dark:hover:bg-emerald-950/50"
           >
             <span className="underline underline-offset-4">{RECIPIENT_EMAIL}</span>
             {copied ? (
-              <Check className="size-4 text-emerald-700" aria-hidden="true" />
+              <Check className="size-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             ) : (
               <Copy className="size-4 text-muted-foreground" aria-hidden="true" />
             )}
           </button>
           {copied && (
-            <span className="ml-2 text-xs font-medium text-emerald-700">
+            <span className="ml-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
               복사됨
             </span>
           )}

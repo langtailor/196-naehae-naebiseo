@@ -1,13 +1,13 @@
 import "./index.css";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { House, Search, UserRound } from "lucide-react";
+import { Search } from "lucide-react";
 import { LoginForm } from "./LoginForm";
 import { FloatingRemote } from "@/components/floating-remote";
 import { MailModal } from "@/components/mail-modal";
-import { Button } from "@/components/ui/button";
+import { SiteNavigation } from "@/components/site-navigation";
 import { Chat } from "./Chat";
-import { Titanic } from "./Titanic";
+import { TitanicPage } from "./TitanicPage";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -25,17 +25,40 @@ function App() {
     return () => window.removeEventListener("popstate", syncPath);
   }, []);
 
+  let page;
   if (path === "/titanic") {
-    return <Titanic />;
-  }
-
-  if (!loggedIn && path === "/login") {
-    return (
+    page = <TitanicPage />;
+  } else if (!loggedIn && path === "/login") {
+    page = (
       <LoginForm onLogin={() => {
         window.history.replaceState(null, "", "/");
         setPath("/");
         setLoggedIn(true);
       }} />
+    );
+  } else {
+    page = (
+      <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pb-6 font-sans md:w-[70%]">
+      <div className="mx-auto my-8 flex h-16 items-center gap-2 rounded-2xl border border-current dark:border-border px-4 md:w-[69%]">
+        <Search className="size-5 shrink-0" aria-hidden="true" />
+        <input type="search" aria-label="검색" placeholder="search" disabled className="w-full min-w-0" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="aspect-[9/1] min-h-16 border border-current dark:border-border dark:text-border"
+        style={{
+          backgroundImage: "linear-gradient(to top right, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px))",
+        }}
+      />
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,11fr)_minmax(0,4fr)]">
+        <section aria-label="메인 콘텐츠" className="flex h-[48vh] min-h-64 flex-col border border-current dark:border-border px-3">
+          {loggedIn && <Chat />}
+        </section>
+        <aside aria-labelledby="group-name" className="relative min-h-32 border border-current dark:border-border">
+          <h2 id="group-name" className="absolute -top-3 left-4 bg-background px-1 text-sm">Group Name</h2>
+        </aside>
+      </div>
+      </main>
     );
   }
 
@@ -47,107 +70,8 @@ function App() {
         onOpenMail={() => setMailOpen(true)}
       />
       <MailModal open={mailOpen} onClose={() => setMailOpen(false)} />
-      <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-2 pb-6 font-sans md:w-[70%]">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button asChild variant="ghost">
-            <a href="/" aria-label="내비서 홈" onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              if (path !== "/") window.history.pushState(null, "", "/");
-              setPath("/");
-            }}>
-              <House className="size-7" aria-hidden="true" /> 내비서
-            </a>
-          </Button>
-          <Button asChild variant="ghost">
-            <a
-              href="/titanic"
-              aria-label="타이타닉"
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                if (path !== "/titanic") window.history.pushState(null, "", "/titanic");
-                setPath("/titanic");
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-7 shrink-0"
-                aria-hidden="true"
-              >
-                <path d="M12 2v1.8" />
-                <path d="M6.5 3.8c3 1 8 1 11 0-1 3-1 5.4 0 8-3-.7-8-.7-11 0 1-2.6 1-5 0-8Z" />
-                <path d="M12 11.3v3.9" />
-                <path d="M2 12.5h2c.5 1.8 3.8 2.8 8 2.8s7.5-1 8-2.8h2" />
-                <path d="M4 12.5c0 5.5 3.3 9 8 9s8-3.5 8-9" />
-                <circle cx="9" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
-                <circle cx="12" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
-                <circle cx="15" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
-              </svg>
-              <span>타이타닉</span>
-            </a>
-          </Button>
-        </div>
-        <div className="flex items-center gap-4">
-          <UserRound className="size-7" aria-hidden="true" />
-          {loggedIn ? (
-            <Button variant="outline" onClick={() => setLoggedIn(false)}>로그아웃</Button>
-          ) : (
-            <Button asChild variant="outline">
-              <a href="/login" onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                window.history.pushState(null, "", "/login");
-                setPath("/login");
-              }}>로그인</a>
-            </Button>
-          )}
-        </div>
-      </header>
-      <div className="mx-auto my-8 flex h-16 items-center gap-2 rounded-2xl border border-current px-4 md:w-[69%]">
-        <Search className="size-5 shrink-0" aria-hidden="true" />
-        <input type="search" aria-label="검색" placeholder="search" disabled className="w-full min-w-0" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="aspect-[9/1] min-h-16 border border-current"
-        style={{
-          backgroundImage: "linear-gradient(to top right, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px))",
-        }}
-      />
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,11fr)_minmax(0,4fr)]">
-        <section aria-label="메인 콘텐츠" className="flex h-[48vh] min-h-64 flex-col border border-current px-3">
-          {loggedIn && <Chat />}
-
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <h4 style={{ margin: 0 }}>Quiz 01. 타이타닉호에 탄 승객은 총 몇 명인가요?</h4>
-
-            <button
-              type="button"
-              style={{
-                background: "transparent",
-                border: "1px solid currentColor",
-                color: "inherit",
-                padding: "4px 8px",
-                whiteSpace: "nowrap",
-                cursor: "pointer",
-              }}
-            >
-              정답 확인
-            </button>
-          </div>
-        </section>
-        <aside aria-labelledby="group-name" className="relative min-h-32 border border-current">
-          <h2 id="group-name" className="absolute -top-3 left-4 bg-background px-1 text-sm">Group Name</h2>
-        </aside>
-      </div>
-    </main>
+      <SiteNavigation loggedIn={loggedIn} onNavigate={navigate} onLogout={() => setLoggedIn(false)} />
+      {page}
     </>
   );
 }
