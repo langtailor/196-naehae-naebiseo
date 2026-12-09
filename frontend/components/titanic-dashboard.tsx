@@ -1,11 +1,18 @@
+"use client";
+
 import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { Ship } from "lucide-react";
-import { api } from "./api";
-import titanicHero from "./assets/titanic-hero-pixel.png";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { api } from "@/lib/api";
+import titanicHero from "@/assets/titanic-hero-pixel.png";
 
 const PROJECT_STEPS = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
 const DATA_SUMMARY = [
-  { label: "학습 데이터", key: "training_count", unit: "명" },
+  { label: "학습 데이터", key: "count", unit: "명" },
   { label: "테스트 데이터", key: "test_count", unit: "명" },
   { label: "학습 데이터 생존자", key: "survivor_count", unit: "명" },
   { label: "학습 데이터 생존율", key: "survival_rate", unit: "%" },
@@ -18,10 +25,9 @@ const MODEL_ACCURACY = [
   { name: "KNN", accuracy: 75 },
 ];
 
-const fieldClass =
-  "mt-1 w-full rounded-xl border border-slate-300 bg-background dark:border-input px-3 py-2.5 text-base text-foreground focus-visible:outline-2 focus-visible:outline-slate-600";
+const fieldClass = "w-full rounded-xl bg-background text-base dark:bg-background";
 
-export function TitanicPage() {
+export function TitanicDashboard() {
   const [survived, setSurvived] = useState<boolean | null>(null);
   const [summary, setSummary] = useState<TitanicSummary | null>(null);
   const [summaryError, setSummaryError] = useState(false);
@@ -56,11 +62,10 @@ export function TitanicPage() {
 
   return (
     <main className="mr-4 ml-20 max-w-[70rem] pt-4 pb-6 md:mx-auto md:w-[70%]">
-      <img
+      <Image
         src={titanicHero}
         alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
-        width={2172}
-        height={724}
+        priority
         className="block h-auto w-full rounded-2xl"
       />
       <section
@@ -115,28 +120,34 @@ export function TitanicPage() {
             <h2 id="survival-prediction-title" className="text-lg font-bold">나의 생존 가능성 예측</h2>
             <p className="mt-1 text-sm text-muted-foreground">내가 타이타닉에 탑승했다면?</p>
             <form onSubmit={predictSurvival} className="mt-3 grid gap-3 text-sm">
-              <label>
-                성별
-                <select name="sex" defaultValue="female" className={fieldClass}>
-                  <option value="female">여성</option>
-                  <option value="male">남성</option>
-                </select>
-              </label>
-              <label>
-                나이
-                <input name="age" type="number" min={0} max={120} required defaultValue={25} className={fieldClass} />
-              </label>
-              <label>
-                객실 등급
-                <select name="cabin" defaultValue="1" className={fieldClass}>
-                  <option value="1">1등석</option>
-                  <option value="2">2등석</option>
-                  <option value="3">3등석</option>
-                </select>
-              </label>
-              <button type="submit" className="rounded-xl bg-slate-800 px-4 py-3 font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90">
+              <div className="grid gap-1.5">
+                <Label htmlFor="titanic-sex" className="font-normal">성별</Label>
+                <Select name="sex" defaultValue="female">
+                  <SelectTrigger id="titanic-sex" className={fieldClass}><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="female">여성</SelectItem>
+                    <SelectItem value="male">남성</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="titanic-age" className="font-normal">나이</Label>
+                <Input id="titanic-age" name="age" type="number" min={0} max={120} required defaultValue={25} className={fieldClass} />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="titanic-cabin" className="font-normal">객실 등급</Label>
+                <Select name="cabin" defaultValue="1">
+                  <SelectTrigger id="titanic-cabin" className={fieldClass}><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1">1등석</SelectItem>
+                    <SelectItem value="2">2등석</SelectItem>
+                    <SelectItem value="3">3등석</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button type="submit" size="lg" className="h-11 rounded-xl bg-slate-800 font-semibold text-white hover:bg-slate-700 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90">
                 생존 예측하기
-              </button>
+              </Button>
               <output className="grid gap-1 rounded-xl border border-border bg-card p-3 text-center">
                 <span className="text-muted-foreground">{survived === null ? "예측 결과 예시" : "모의 예측 결과"}</span>
                 <strong className={survived === false ? "text-2xl text-rose-700 dark:text-rose-400" : "text-2xl text-emerald-700 dark:text-emerald-400"}>

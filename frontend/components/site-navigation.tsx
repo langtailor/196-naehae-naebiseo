@@ -1,21 +1,32 @@
-import { useState } from "react";
+"use client";
+
+import { useSyncExternalStore } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { House, Moon, Sun, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAppStore } from "@/lib/store";
+import sajuIcon from "@/assets/saju-icon.png";
 
-type SiteNavigationProps = {
-  loggedIn: boolean;
-  onNavigate: (to: string) => void;
-  onLogout: () => void;
-};
+function subscribeTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
-export function SiteNavigation({ loggedIn, onNavigate, onLogout }: SiteNavigationProps) {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+export function SiteNavigation() {
+  const loggedIn = useAppStore((state) => state.loggedIn);
+  const setLoggedIn = useAppStore((state) => state.setLoggedIn);
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.classList.contains("dark"),
+    () => true,
+  );
   const themeLabel = dark ? "라이트 모드로 전환" : "다크 모드로 전환";
 
   function toggleTheme() {
     const nextDark = !dark;
     document.documentElement.classList.toggle("dark", nextDark);
-    setDark(nextDark);
     try {
       localStorage.setItem("naebiseo-theme", nextDark ? "dark" : "light");
     } catch {
@@ -26,26 +37,14 @@ export function SiteNavigation({ loggedIn, onNavigate, onLogout }: SiteNavigatio
   return (
     <header className="bg-background pt-2 font-sans">
       <nav aria-label="상단 네비게이션" className="mr-4 ml-20 flex max-w-[70rem] flex-wrap items-center justify-between gap-y-2 md:mx-auto md:w-[70%]">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-4">
           <Button asChild variant="ghost">
-            <a href="/" aria-label="내비서 홈" onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              onNavigate("/");
-            }}>
+            <Link href="/" aria-label="내비서 홈">
               <House className="size-7" aria-hidden="true" /> 내비서
-            </a>
+            </Link>
           </Button>
           <Button asChild variant="ghost">
-            <a
-              href="/titanic"
-              aria-label="타이타닉"
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                onNavigate("/titanic");
-              }}
-            >
+            <Link href="/titanic" aria-label="타이타닉">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -66,20 +65,20 @@ export function SiteNavigation({ loggedIn, onNavigate, onLogout }: SiteNavigatio
                 <circle cx="15" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
               </svg>
               <span>타이타닉</span>
-            </a>
+            </Link>
           </Button>
+          <span className="inline-flex h-9 items-center gap-2 whitespace-nowrap px-4 text-sm font-medium">
+            <Image src={sajuIcon} alt="" width={28} height={28} className="size-7 shrink-0 rounded-sm" />
+            사주한입
+          </span>
         </div>
         <div className="flex items-center gap-4">
           <UserRound className="size-7" aria-hidden="true" />
           {loggedIn ? (
-            <Button variant="outline" onClick={onLogout}>로그아웃</Button>
+            <Button variant="outline" onClick={() => setLoggedIn(false)}>로그아웃</Button>
           ) : (
             <Button asChild variant="outline">
-              <a href="/login" onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                onNavigate("/login");
-              }}>로그인</a>
+              <Link href="/login">로그인</Link>
             </Button>
           )}
           <Button

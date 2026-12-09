@@ -1,141 +1,69 @@
-import { useState, type ComponentProps, type FormEvent } from "react";
-import { cn } from "@/lib/utils";
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { api } from "@/lib/api";
+import { useAppStore } from "@/lib/store";
 
-type LoginFormProps = ComponentProps<"div"> & {
-  onLogin?: () => void;
-};
+type LoginResponse = { ok: boolean; user?: { email?: string } };
 
-type LoginResponse = {
-  ok?: boolean;
-  detail?: string;
-};
+export function LoginForm() {
+  const router = useRouter();
+  const loggedIn = useAppStore((state) => state.loggedIn);
+  const setLoggedIn = useAppStore((state) => state.setLoggedIn);
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
-export function LoginForm({ className, onLogin, ...props }: LoginFormProps) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    if (loggedIn) router.replace("/");
+  }, [loggedIn, router]);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (loading) return;
-
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !password) {
-      setError("이메일과 비밀번호를 입력하세요.");
-      return;
-    }
-
-    setError(null);
-    setLoading(true);
+    if (pending) return;
+    const fields = new FormData(event.currentTarget);
+    setError("");
+    setPending(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8080/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: trimmedEmail,
-          password,
-        }),
+      const result = await api<LoginResponse>("/login", {
+        email: fields.get("email"),
+        password: fields.get("password"),
       });
-
-      const data: LoginResponse | null = await response.json().catch(() => null);
-
-      if (!response.ok || !data?.ok) {
-        setError(
-          data?.detail ?? "아이디 또는 비밀번호가 올바르지 않습니다.",
-        );
-        return;
+      if (result?.ok !== true || !result.user?.email) {
+        throw new Error("로그인에 실패했습니다.");
       }
-
-      onLogin?.();
-    } catch {
-      setError("백엔드 서버에 연결할 수 없습니다.");
+      setLoggedIn(true);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "로그인에 실패했습니다.");
     } finally {
-      setLoading(false);
+      setPending(false);
     }
   }
 
+  if (loggedIn) return null;
+
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
-        <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
-          <CardDescription>
-            Enter your email below to login to your account
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit}>
-            <div className="flex flex-col gap-6">
-              <div className="grid gap-3">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="m@example.com"
-                  value={email}
-                  onChange={(event) => {
-                    setEmail(event.target.value);
-                    if (error) setError(null);
-                  }}
-                  required
-                />
-              </div>
-              <div className="grid gap-3">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-                  <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </a>
-                </div>
-                <Input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(event) => {
-                    setPassword(event.target.value);
-                    if (error) setError(null);
-                  }}
-                  required
-                />
-              </div>
-              {error && (
-                <p role="alert" className="text-sm text-destructive">
-                  {error}
-                </p>
-              )}
-              <div className="flex flex-col gap-3">
-                <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? "Logging in..." : "Login"}
-                </Button>
-                <Button variant="outline" type="button" className="w-full">
-                  Login with Google
-                </Button>
-              </div>
-            </div>
-            <div className="mt-4 text-center text-sm">
-              Don&apos;t have an account?{" "}
-              <a href="#" className="underline underline-offset-4">
-                Sign up
-              </a>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+    <main className="grid min-h-svh place-items-center bg-muted/40 p-5">
+      <form className="grid w-full max-w-sm gap-3 rounded-2xl border bg-card p-7 shadow-sm" onSubmit={submit}>
+        <h1 className="text-2xl font-semibold">내비서 로그인</h1>
+        <p className="mb-2 text-sm text-muted-foreground">등록된 이메일로 로그인하세요.</p>
+        <Label htmlFor="email" className="font-normal">이메일</Label>
+        <Input id="email" name="email" type="email" autoComplete="username"
+          placeholder="example@email.com" required />
+        <Label htmlFor="password" className="font-normal">비밀번호</Label>
+        <Input id="password" name="password" type="password"
+          autoComplete="current-password" required />
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <Button type="submit" disabled={pending}>
+          {pending ? "로그인 중…" : "로그인"}
+        </Button>
+        <Link href="/" className="justify-self-center text-sm underline underline-offset-4">홈으로</Link>
+      </form>
+    </main>
   );
 }

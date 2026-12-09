@@ -1,4 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+"use client";
+
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   AtSign,
   BookOpen,
@@ -20,12 +24,8 @@ import {
   Triangle,
   Zap,
 } from "lucide-react";
-
-type FloatingRemoteProps = {
-  path: string;
-  onNavigate: (to: string) => void;
-  onOpenMail: () => void;
-};
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useAppStore } from "@/lib/store";
 
 type ToolItem = {
   name: string;
@@ -152,7 +152,7 @@ const CLASSROOM_ITEMS: ToolItem[] = [
 ];
 
 const TOOL_MENUS = [
-  { label: "강의실", icon: GraduationCap, tools: CLASSROOM_ITEMS, staticList: true },
+  { label: "강의실", icon: GraduationCap, tools: CLASSROOM_ITEMS },
   { label: "AI 도구", icon: Bot, tools: AI_TOOLS },
   { label: "개발 도구", icon: CodeXml, tools: DEVELOPMENT_TOOLS },
 ];
@@ -163,34 +163,9 @@ const iconItemClass =
 const toolRowClass =
   "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-foreground";
 
-export function FloatingRemote({
-  path,
-  onNavigate,
-  onOpenMail,
-}: FloatingRemoteProps) {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const openMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!openMenu) return;
-
-    function handleMouseDown(event: MouseEvent) {
-      if (openMenuRef.current && !openMenuRef.current.contains(event.target as Node)) {
-        setOpenMenu(null);
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpenMenu(null);
-    }
-
-    document.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [openMenu]);
+export function FloatingRemote() {
+  const path = usePathname();
+  const setMailOpen = useAppStore((state) => state.setMailOpen);
 
   return (
     <aside
@@ -198,14 +173,9 @@ export function FloatingRemote({
       className="fixed top-4 bottom-4 left-4 z-40 flex w-14 flex-col items-center justify-between rounded-2xl border border-border bg-background/95 p-2 shadow-[0_4px_20px_rgba(0,0,0,0.06)] backdrop-blur-xs"
     >
       <nav aria-label="주요 메뉴" className="flex flex-col items-center gap-2">
-        <a
+        <Link
           href="/"
           aria-label="홈"
-          onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            onNavigate("/");
-          }}
           className={
             path === "/"
               ? "flex size-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 transition-colors hover:bg-emerald-100 dark:hover:bg-emerald-900"
@@ -213,66 +183,55 @@ export function FloatingRemote({
           }
         >
           <House className="size-5" aria-hidden="true" />
-        </a>
-        {TOOL_MENUS.map(({ label, icon: Icon, tools, staticList }) => (
-          <div key={label} ref={openMenu === label ? openMenuRef : null} className="relative">
-            <button
-              type="button"
+        </Link>
+        {TOOL_MENUS.map(({ label, icon: Icon, tools }) => (
+          <Popover key={label}>
+            <PopoverTrigger
               aria-label={label}
-              aria-expanded={openMenu === label}
-              aria-haspopup={staticList ? undefined : "menu"}
-              onClick={() => setOpenMenu((open) => (open === label ? null : label))}
-              className={
-                openMenu === label
-                  ? "flex size-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 ring-2 ring-emerald-800 dark:ring-emerald-400 transition-colors"
-                  : iconItemClass
-              }
+              className={`${iconItemClass} data-[state=open]:bg-emerald-50 data-[state=open]:text-emerald-800 data-[state=open]:ring-2 data-[state=open]:ring-emerald-800 dark:data-[state=open]:bg-emerald-950 dark:data-[state=open]:text-emerald-300 dark:data-[state=open]:ring-emerald-400`}
             >
               <Icon className="size-5" aria-hidden="true" />
-            </button>
+            </PopoverTrigger>
+            <PopoverContent
+              side="right"
+              align="start"
+              sideOffset={14}
+              aria-label={label}
+              className="w-52 rounded-2xl p-2"
+            >
+              <p className="px-3 py-1.5 text-xs font-medium text-muted-foreground">
+                {label}
+              </p>
+              <div className="mt-0.5 flex flex-col gap-0.5">
+                {tools.map((tool) => {
+                  const content = (
+                    <>
+                      <span className="flex size-5 shrink-0 items-center justify-center">
+                        {tool.icon}
+                      </span>
+                      <span>{tool.name}</span>
+                    </>
+                  );
 
-            {openMenu === label && (
-              <div
-                role={staticList ? "region" : "menu"}
-                aria-label={label}
-                className="absolute top-0 left-14 z-50 w-52 rounded-2xl border border-border bg-background p-2 shadow-lg"
-              >
-                <p className="px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                  {label}
-                </p>
-                <div className="mt-0.5 flex flex-col gap-0.5">
-                  {tools.map((tool) => {
-                    const content = (
-                      <>
-                        <span className="flex size-5 shrink-0 items-center justify-center">
-                          {tool.icon}
-                        </span>
-                        <span>{tool.name}</span>
-                      </>
-                    );
-
-                    return tool.href ? (
-                      <a
-                        key={tool.name}
-                        role="menuitem"
-                        href={tool.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setOpenMenu(null)}
-                        className={`${toolRowClass} transition-colors hover:bg-accent hover:text-accent-foreground`}
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <div key={tool.name} className={toolRowClass}>
-                        {content}
-                      </div>
-                    );
-                  })}
-                </div>
+                  return tool.href ? (
+                    <a
+                      key={tool.name}
+                      href={tool.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${toolRowClass} transition-colors hover:bg-accent hover:text-accent-foreground`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={tool.name} className={toolRowClass}>
+                      {content}
+                    </div>
+                  );
+                })}
               </div>
-            )}
-          </div>
+            </PopoverContent>
+          </Popover>
         ))}
         <button type="button" aria-label="문서" className={iconItemClass}>
           <BookOpen className="size-5" aria-hidden="true" />
@@ -356,7 +315,7 @@ export function FloatingRemote({
         <button
           type="button"
           aria-label="메일 보내기"
-          onClick={onOpenMail}
+          onClick={() => setMailOpen(true)}
           className={iconItemClass}
         >
           <Mail className="size-5" aria-hidden="true" />

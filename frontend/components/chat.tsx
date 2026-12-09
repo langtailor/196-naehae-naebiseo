@@ -1,13 +1,22 @@
-import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { api } from "@/lib/api";
+import { useAppStore } from "@/lib/store";
 
 type Message = { role: string; text: string };
 
 type ChatResponse = { answer: string };
 
-export function Chat() {
+export function MemberChat() {
+  const loggedIn = useAppStore((state) => state.loggedIn);
+  return loggedIn ? <Chat /> : null;
+}
+
+function Chat() {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [sending, setSending] = useState(false);
@@ -29,18 +38,8 @@ export function Chat() {
     setSending(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8080/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: text }),
-      });
-      if (!response.ok) throw new Error("요청 실패");
-
-      const { answer }: ChatResponse = await response.json();
-      setMessages((previous) => [
-        ...previous,
-        { role: "내비서", text: answer },
-      ]);
+      const { answer } = await api<ChatResponse>("/chat", { question: text });
+      setMessages((previous) => [...previous, { role: "내비서", text: answer }]);
     } catch {
       setMessages((previous) => [
         ...previous,
@@ -57,30 +56,26 @@ export function Chat() {
         ref={conversation}
         role="log"
         aria-label="대화 기록"
-        style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowWrap: "anywhere" }}
+        className="min-h-0 flex-1 overflow-y-auto wrap-anywhere"
       >
-        {messages.map((message, index) => (
-          <article
-            key={index}
-            aria-label={message.role === "나" ? "내 질문" : message.role}
-            style={{
-              marginBlock: message.role === "나" ? "24px 12px" : "0 24px",
-              whiteSpace: "pre-wrap",
-              lineHeight: 1.6,
-              ...(message.role === "나" && {
-                width: "fit-content",
-                maxWidth: "80%",
-                marginLeft: "auto",
-                background: "var(--secondary)",
-                borderRadius: 12,
-                padding: "8px 12px",
-              }),
-            }}
-          >
-            {message.role !== "나" && <strong>{message.role}</strong>}
-            <div>{message.text}</div>
-          </article>
-        ))}
+        {messages.map((message, index) => {
+          const mine = message.role === "나";
+          return (
+            <article
+              key={index}
+              aria-label={mine ? "내 질문" : message.role}
+              className={cn(
+                "leading-relaxed whitespace-pre-wrap",
+                mine
+                  ? "mt-6 mb-3 ml-auto w-fit max-w-[80%] rounded-xl bg-secondary px-3 py-2"
+                  : "mb-6",
+              )}
+            >
+              {!mine && <strong>{message.role}</strong>}
+              <div>{message.text}</div>
+            </article>
+          );
+        })}
         {sending && <p>내비서가 답변을 준비하고 있습니다.</p>}
       </section>
       <form onSubmit={sendQuestion} className="flex items-center gap-2 py-2">
@@ -93,7 +88,7 @@ export function Chat() {
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           required
-          className="flex-1 min-w-0"
+          className="min-w-0 flex-1"
         />
         <Button disabled={sending} type="submit">
           {sending ? "응답 대기 중" : "보내기"}

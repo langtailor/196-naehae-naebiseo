@@ -16,3 +16,7 @@ venv/
 
 # Vercel 로컬 설정
 .vercel/
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
