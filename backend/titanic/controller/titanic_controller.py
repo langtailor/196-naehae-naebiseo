@@ -1,15 +1,9 @@
 from fastapi import APIRouter
-from ..model.titanic_model import TitanicSummary
+
+from ..service.titanic_service import TitanicService
 
 router = APIRouter()
 
-
 @router.get("/titanic")
-async def get_titanic() -> TitanicSummary:
-    return TitanicSummary(
-        training_count=0,
-        test_count=0,
-        survivor_count=0,
-        survival_rate=0,
-    )
-
+def get_titanic() -> dict[str, int | float]:
+    return TitanicService().extract_train_data()
