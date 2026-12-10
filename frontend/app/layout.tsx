@@ -7,6 +7,7 @@ import { SiteNavigation } from "@/components/site-navigation";
 
 export const metadata: Metadata = {
   title: "내비서",
+  icons: { icon: "/logo/favicon.ico" },
 };
 
 const themeScript = `try {
