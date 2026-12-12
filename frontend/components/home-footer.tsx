@@ -47,20 +47,20 @@ const groups = [
 
 export function HomeFooter() {
   return (
-    <footer className="border-t border-gray-200 bg-white py-10 font-sans antialiased text-sm text-neutral-500 sm:py-16 dark:border-border dark:bg-card dark:text-muted-foreground">
+    <footer className="border-t border-border bg-card py-10 font-sans antialiased text-sm text-muted-foreground sm:py-16">
       <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[68rem] gap-y-10 sm:grid-cols-3 lg:grid-cols-[45.3%_21.2%_21.2%_1fr]">
         <div className="sm:col-span-3 lg:col-span-1">
-          <a href="https://langtailor.com/" className="flex w-fit items-center gap-2.5 text-[22px] font-bold tracking-tight text-neutral-900 dark:text-foreground">
+          <a href="https://langtailor.com/" className="flex w-fit items-center gap-2.5 text-[22px] font-bold tracking-tight text-foreground">
             <Image src="/logo/langtailor-logo.webp" alt="" width={40} height={40} unoptimized />
             LangTailor
           </a>
           <div className="mt-5 text-base">
-            <p className="font-semibold text-neutral-900 dark:text-foreground">Tailored AI For You</p>
+            <p className="font-semibold text-foreground">Tailored AI For You</p>
             <p>내 일에 맞게 , AI 를 재단하다</p>
           </div>
           <div className="mt-4 flex gap-1.5">
             {socialLinks.map(([name, href, Icon]) => (
-              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-md hover:bg-neutral-100 dark:hover:bg-accent">
+              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-md hover:bg-accent">
                 {typeof Icon === "string" ? (
                   <Image src={`/footer/${Icon}`} alt="" width={20} height={20} unoptimized className="dark:brightness-150" />
                 ) : (
@@ -73,7 +73,7 @@ export function HomeFooter() {
         </div>
         {groups.map(({ title, links }) => (
           <nav key={title} aria-label={title}>
-            <h2 className="mb-4 font-semibold text-neutral-900 dark:text-foreground">{title}</h2>
+            <h2 className="mb-4 font-semibold text-foreground">{title}</h2>
             <ul className="space-y-4">
               {links.map(([name, href, Icon]) => (
                 <li key={name}>

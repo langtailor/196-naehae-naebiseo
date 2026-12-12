@@ -52,7 +52,7 @@ export function SiteNavigation() {
               unoptimized
               className="size-11 shrink-0 object-contain"
             />
-            <span className="grid size-11 shrink-0 place-items-center rounded-md bg-[#124c43] text-xs font-bold text-white">
+            <span className="grid size-11 shrink-0 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
               내비서
             </span>
           </Link>
@@ -86,7 +86,7 @@ export function SiteNavigation() {
             type="button"
             variant="outline"
             size="icon"
-            className="rounded-full"
+            className="rounded-full text-muted-foreground"
             aria-label={themeLabel}
             title={themeLabel}
             onClick={toggleTheme}

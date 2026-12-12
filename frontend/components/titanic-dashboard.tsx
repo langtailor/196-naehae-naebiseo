@@ -90,7 +90,7 @@ export function TitanicDashboard() {
         {summaryError && <p role="alert" className="mb-3 text-sm text-destructive">타이타닉 데이터 요약을 불러오지 못했습니다.</p>}
         <dl aria-label="타이타닉 데이터 요약" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {DATA_SUMMARY.map(({ label, key, unit }) => (
-            <div key={key} className="rounded-2xl border border-border bg-slate-50 dark:bg-muted/40 p-3">
+            <div key={key} className="rounded-2xl border border-border bg-muted p-3">
               <dt className="text-sm text-muted-foreground">{label}</dt>
               <dd className="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{summary ? `${summary[key]}${unit}` : "—"}</dd>
             </div>
@@ -98,7 +98,7 @@ export function TitanicDashboard() {
         </dl>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <section aria-labelledby="model-accuracy-title" className="min-w-0 rounded-2xl border border-border bg-slate-50 dark:bg-muted/40 p-4">
+          <section aria-labelledby="model-accuracy-title" className="min-w-0 rounded-2xl border border-border bg-muted p-4">
             <h2 id="model-accuracy-title" className="text-lg font-bold">알고리즘 성능 비교</h2>
             <p className="mt-1 text-sm text-muted-foreground">정확도 · 예시 데이터</p>
             <ul className="mt-4 space-y-4">
@@ -108,15 +108,15 @@ export function TitanicDashboard() {
                     <span>{name}</span>
                     <span className="tabular-nums">{accuracy}%</span>
                   </div>
-                  <div aria-hidden="true" className="h-2.5 rounded-full bg-slate-200 dark:bg-muted">
-                    <div className="h-full rounded-full bg-slate-500 dark:bg-primary" style={{ width: `${accuracy}%` }} />
+                  <div aria-hidden="true" className="h-2.5 rounded-full bg-border">
+                    <div className="h-full rounded-full bg-primary" style={{ width: `${accuracy}%` }} />
                   </div>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section aria-labelledby="survival-prediction-title" className="min-w-0 rounded-2xl border border-border bg-slate-50 dark:bg-muted/40 p-4">
+          <section aria-labelledby="survival-prediction-title" className="min-w-0 rounded-2xl border border-border bg-muted p-4">
             <h2 id="survival-prediction-title" className="text-lg font-bold">나의 생존 가능성 예측</h2>
             <p className="mt-1 text-sm text-muted-foreground">내가 타이타닉에 탑승했다면?</p>
             <form onSubmit={predictSurvival} className="mt-3 grid gap-3 text-sm">
@@ -145,7 +145,7 @@ export function TitanicDashboard() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button type="submit" size="lg" className="h-11 rounded-xl bg-slate-800 font-semibold text-white hover:bg-slate-700 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90">
+              <Button type="submit" size="lg" className="h-11 rounded-xl font-semibold">
                 생존 예측하기
               </Button>
               <output className="grid gap-1 rounded-xl border border-border bg-card p-3 text-center">
