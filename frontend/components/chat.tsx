@@ -51,7 +51,7 @@ function Chat() {
   }
 
   return (
-    <>
+    <section aria-label="내비서 채팅" className="mt-8 flex h-[48vh] min-h-64 flex-col rounded-2xl border bg-card px-3">
       <section
         ref={conversation}
         role="log"
@@ -94,6 +94,6 @@ function Chat() {
           {sending ? "응답 대기 중" : "보내기"}
         </Button>
       </form>
-    </>
+    </section>
   );
 }

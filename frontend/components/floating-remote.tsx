@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -14,7 +15,6 @@ import {
   FolderKanban,
   GitFork,
   GraduationCap,
-  House,
   ListChecks,
   Mail,
   NotebookPen,
@@ -182,7 +182,14 @@ export function FloatingRemote() {
               : iconItemClass
           }
         >
-          <House className="size-5" aria-hidden="true" />
+          <Image
+            src="/logo/langtailor-logo.webp"
+            alt=""
+            width={256}
+            height={265}
+            unoptimized
+            className="size-7 object-contain"
+          />
         </Link>
         {TOOL_MENUS.map(({ label, icon: Icon, tools }) => (
           <Popover key={label}>
