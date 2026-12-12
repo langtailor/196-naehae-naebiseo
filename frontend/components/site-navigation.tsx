@@ -7,8 +7,8 @@ import { Grid2X2, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import titanicIcon from "@/public/logo/타이타닉-아이콘.png";
-import sajuIcon from "@/public/logo/재미사주-아이콘.png";
+import titanicIcon from "@/public/logo/titanic-icon.png";
+import sajuIcon from "@/public/logo/saju-icon.png";
 
 const launcherItemClass = "flex flex-col items-center gap-2 rounded-xl p-2 text-sm font-medium";
 const launcherIconClass = "size-16 rounded-full border border-border bg-secondary object-cover";
