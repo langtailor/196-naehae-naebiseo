@@ -61,7 +61,7 @@ export function TitanicDashboard() {
   }
 
   return (
-    <main className="mr-4 ml-20 max-w-[70rem] pt-4 pb-6 md:mx-auto md:w-[70%]">
+    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-4 pb-6">
       <Image
         src={titanicHero}
         alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
