@@ -63,7 +63,7 @@ function TitanicHero({ current, onSelect }: { current: Step; onSelect: (step: St
           aria-expanded={open}
           aria-controls="titanic-contents"
           onClick={() => setOpen(!open)}
-          className="h-[42px] cursor-pointer rounded-full bg-foreground px-4 text-[13px] font-semibold text-background hover:bg-foreground/85"
+          className="h-[42px] cursor-pointer rounded-2xl bg-foreground px-4 text-[13px] font-semibold text-background hover:bg-foreground/85"
         >
           <Icon aria-hidden="true" />
           {open ? "목차 닫기" : "목차 보기"}
