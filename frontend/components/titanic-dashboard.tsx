@@ -53,18 +53,22 @@ function TitanicHero() {
         id="titanic-contents"
         aria-label="타이타닉 목차"
         inert={!open}
-        className={`mt-3 rounded-2xl border border-border bg-card p-3 md:absolute md:inset-y-0 md:left-0 md:mt-0 md:flex md:w-48 md:flex-col md:justify-center md:motion-safe:transition-[opacity,translate] md:motion-safe:duration-200 ${open ? "" : "hidden md:-translate-x-2 md:opacity-0"}`}
+        className={`grid overflow-hidden motion-safe:transition-[grid-template-rows,opacity,translate,visibility] motion-safe:duration-200 md:absolute md:inset-y-0 md:left-0 md:w-48 md:grid-rows-[1fr] ${
+          open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr] opacity-0 md:-translate-x-2"
+        }`}
       >
-        <ol>
-          {PROJECT_STEPS.map((step, index) => (
-            <li key={step}>
-              <a href={`#${STEP_TARGETS[index]}`} className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
-                <span aria-hidden="true" className="text-xs tabular-nums text-muted-foreground">0{index + 1}</span>
-                {step}
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div className="min-h-0">
+          <ol className="mt-3 flex flex-col justify-center rounded-2xl border border-border bg-card p-3 md:mt-0 md:h-full">
+            {PROJECT_STEPS.map((step, index) => (
+              <li key={step}>
+                <a href={`#${STEP_TARGETS[index]}`} className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
+                  <span aria-hidden="true" className="text-xs tabular-nums text-muted-foreground">0{index + 1}</span>
+                  {step}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </nav>
     </div>
   );
