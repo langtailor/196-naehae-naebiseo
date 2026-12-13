@@ -9,6 +9,24 @@ const types = { integer: "정수", decimal: "실수", text: "문자열" };
 const ageMethods = { keep: "유지", median: "중앙값으로 대체" };
 const recommendedExclusions = ["PassengerId", "Name", "Ticket", "Cabin"];
 const checkboxClass = "size-4 shrink-0 cursor-pointer accent-foreground disabled:cursor-default";
+const rowClass = "border-t max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-3 max-md:gap-y-1 max-md:p-3 max-md:[&>*:not(:first-child)]:col-start-2 md:[&>*]:p-3";
+const derivedFeatures: {
+  key: string;
+  name: string;
+  type: keyof typeof types;
+  scale: Scale;
+  methods: string[];
+}[] = [
+  { key: "Title", name: "호칭", type: "text", scale: "nominal", methods: ["호칭 추출", "희소 호칭 통합"] },
+  { key: "AgeBand", name: "나이대", type: "text", scale: "ordinal", methods: ["10세 단위", "생애주기별", "4분위"] },
+  { key: "FareBand", name: "운임 밴드", type: "text", scale: "ordinal", methods: ["동일 너비 4구간", "4분위", "5분위"] },
+  { key: "FamilySize", name: "가족 수", type: "integer", scale: "ratio", methods: ["가족 수 합산"] },
+  { key: "IsAlone", name: "단독 탑승 여부", type: "integer", scale: "nominal", methods: ["단독 탑승 구분"] },
+  { key: "Deck", name: "갑판", type: "text", scale: "nominal", methods: ["객실 첫 문자 추출"] },
+  { key: "TicketGroupSize", name: "동일 승차권 인원수", type: "integer", scale: "ratio", methods: ["승차권별 집계"] },
+  { key: "FarePerPerson", name: "1인당 추정 운임", type: "decimal", scale: "ratio", methods: ["인원별 운임 배분"] },
+];
+
 type Rules = { pclass_scale: ClassScale; Age: "keep" | "median"; excluded_columns: string[] };
 type Diagnosis = {
   column: string;
@@ -92,6 +110,7 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
   const [diagnosis, setDiagnosis] = useState<Diagnosis[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [rules, setRules] = useState<Rules>({ pclass_scale: "ordinal", Age: "keep", excluded_columns: [] });
+  const [practice, setPractice] = useState<Record<string, { checked: boolean; method: string }>>({});
   const [hideExcluded, setHideExcluded] = useState(false);
   const excluded = rules.excluded_columns;
   const selectedCount = (diagnosis?.length ?? 1) - 1 - excluded.length;
@@ -163,7 +182,7 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p aria-live="polite" className="text-muted-foreground tabular-nums">
-                    전체 {diagnosis.length}개 · <strong className="text-foreground">선택 피처 {selectedCount}개</strong> · 제외 {excluded.length}개 · 정답 1개
+                    원본 {diagnosis.length}개 · <strong className="text-foreground">선택 피처 {selectedCount}개</strong> · 제외 {excluded.length}개 · 정답 1개
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Button variant="outline" size="sm" disabled={pending} onClick={() => setExcluded([])}>전체 선택</Button>
@@ -188,7 +207,7 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
                         const omitted = excluded.includes(column);
                         if (omitted && hideExcluded) return null;
                         return (
-                          <tr key={column} className={`border-t max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-3 max-md:gap-y-1 max-md:p-3 max-md:[&>*:not(:first-child)]:col-start-2 md:[&>*]:p-3 ${omitted ? "bg-secondary/20 text-muted-foreground" : ""}`}>
+                          <tr key={column} className={`${rowClass} ${omitted ? "bg-secondary/20 text-muted-foreground" : ""}`}>
                             <td className="w-5">
                               {column === "Survived" ? (
                                 <LockKeyhole className="size-4 text-muted-foreground" aria-label="정답 컬럼 고정" />
@@ -225,6 +244,44 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
                                   <Choice label="나이 처리 방법" value={rules.Age} options={ageMethods} disabled={pending}
                                     onChange={value => setRules({ ...rules, Age: value === "median" ? "median" : "keep" })} />
                                 ) : "유지"}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                    <tbody aria-label="파생 피처">
+                      <tr className="border-t bg-secondary/40">
+                        <th scope="rowgroup" colSpan={7} className="p-3 font-semibold">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <span>파생 피처 · {derivedFeatures.filter(({ key }) => practice[key]?.checked).length}개 선택</span>
+                            <span className="text-xs font-normal break-keep text-muted-foreground">연습용 선택입니다. 전처리 결과에는 반영되지 않습니다.</span>
+                          </div>
+                        </th>
+                      </tr>
+                      {derivedFeatures.map(({ key, name, type, scale, methods }) => {
+                        const choice = practice[key] ?? { checked: false, method: "" };
+                        if (hideExcluded && !choice.checked) return null;
+                        return (
+                          <tr key={key} className={rowClass}>
+                            <td className="w-5">
+                              <input id={`derived-${key}`} type="checkbox" className={checkboxClass}
+                                checked={choice.checked} disabled={pending}
+                                onChange={event => setPractice({ ...practice, [key]: { ...choice, checked: event.target.checked } })} />
+                            </td>
+                            <th scope="row" className="font-medium">
+                              <label className="cursor-pointer break-keep" htmlFor={`derived-${key}`}>{name}({key})</label>
+                            </th>
+                            <td className="text-muted-foreground">{types[type]}</td>
+                            <td><span className="md:hidden">측정 척도 · </span><ScaleLabel scale={scale} /></td>
+                            <td className="text-muted-foreground"><span className="md:hidden">결측 </span>—</td>
+                            <td className="text-muted-foreground"><span className="md:hidden">이상치 후보 </span>—</td>
+                            <td>
+                              {methods.length === 1 ? methods[0] : (
+                                <Choice label={`${name} 생성 방법`} value={choice.method || "none"}
+                                  options={{ none: "방법 선택", ...Object.fromEntries(methods.map(method => [method, method])) }}
+                                  disabled={!choice.checked || pending}
+                                  onChange={method => setPractice({ ...practice, [key]: { ...choice, method } })} />
+                              )}
                             </td>
                           </tr>
                         );
