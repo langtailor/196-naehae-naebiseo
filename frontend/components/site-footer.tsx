@@ -11,6 +11,17 @@ const socialLinks = [
 
 const groups = [
   {
+    title: "랭패밀리",
+    links: [
+      ["랭테일러", "https://langtailor.com/", "랭테일러-바늘.webp"],
+      ["랭컷", "https://langcut.com/", "랭컷-가위.webp"],
+      ["랭쿡", "https://langcook.com/", "랭쿡-쓰레드.webp"],
+      ["랭킵", "https://langkeep.com/", "랭킵-옷핀.webp"],
+      ["랭폴더", "https://langfolder.com/", "랭폴더-줄자.webp"],
+      ["랭퀀트", "https://langstock.com/", "랭퀀트-과녁.webp"],
+    ],
+  },
+  {
     title: "학습",
     links: [
       ["VS Code", "https://code.visualstudio.com/download", "vscode.png"],
@@ -47,10 +58,10 @@ const groups = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card py-10 font-sans antialiased text-sm text-muted-foreground sm:py-16">
-      <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[68rem] gap-y-10 sm:grid-cols-3 lg:grid-cols-[45.3%_21.2%_21.2%_1fr]">
-        <div className="sm:col-span-3 lg:col-span-1">
-          <a href="https://langtailor.com/" className="flex w-fit items-center gap-2.5 text-[22px] font-bold tracking-tight text-foreground">
+    <footer className="border-t border-border bg-white px-5 py-11 font-sans text-sm text-muted-foreground antialiased min-[801px]:px-7 min-[901px]:py-16 min-[1101px]:px-12 dark:bg-[#2e2e2e]">
+      <div className="mx-auto grid max-w-[640px] items-start gap-9 md:max-w-[768px] min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] min-[901px]:gap-12 lg:max-w-[1024px] xl:max-w-[1240px]">
+        <div>
+          <a href="https://langtailor.com/" className="flex w-fit items-center gap-2.5 text-[23px] font-bold tracking-[-0.04em] text-foreground">
             <Image src="/logo/langtailor-logo.webp" alt="" width={40} height={40} unoptimized />
             LangTailor
           </a>
@@ -58,45 +69,57 @@ export function SiteFooter() {
             <p className="font-semibold text-foreground">Tailored AI For You</p>
             <p>내 일에 맞게 , AI 를 재단하다</p>
           </div>
-          <div className="mt-4 flex gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {socialLinks.map(([name, href, Icon]) => (
-              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-md hover:bg-accent">
+              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer" className="grid h-11 w-9 place-items-center hover:text-foreground">
                 {typeof Icon === "string" ? (
-                  <Image src={`/footer/${Icon}`} alt="" width={20} height={20} unoptimized className="dark:brightness-150" />
+                  <Image src={`/footer/${Icon}`} alt="" width={22} height={22} unoptimized className="dark:brightness-150" />
                 ) : (
-                  <Icon size={20} aria-hidden="true" />
+                  <Icon size={22} aria-hidden="true" />
                 )}
               </a>
             ))}
           </div>
-          <p className="mt-7 text-[13px]">© LangKeep</p>
+          <p className="mt-6 text-[13px]">© LangTailor</p>
         </div>
-        {groups.map(({ title, links }) => (
-          <nav key={title} aria-label={title}>
-            <h2 className="mb-4 font-semibold text-foreground">{title}</h2>
-            <ul className="space-y-4">
-              {links.map(([name, href, Icon]) => (
-                <li key={name}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-2 hover:underline">
-                    {typeof Icon === "string" ? (
-                      <Image
-                        src={`/footer/${Icon}`}
-                        alt=""
-                        width={22}
-                        height={22}
-                        unoptimized
-                        className="size-[22px] object-contain dark:rounded-sm dark:bg-white"
-                      />
-                    ) : (
-                      <Icon size={22} aria-hidden="true" />
-                    )}
-                    {name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <nav aria-label="하단 바로가기" className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          {groups.map(({ title, links }) => {
+            const family = title === "랭패밀리";
+            const size = family ? 33 : 22;
+            const directory = family ? "/images/랭패밀리-아이콘" : "/footer";
+            return (
+              <div key={title}>
+                <h2 className="mb-2 text-[15px] font-bold text-foreground">{title}</h2>
+                <ul>
+                  {links.map(([name, href, Icon]) => (
+                    <li key={name}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-[38px] items-center gap-2 hover:text-foreground hover:underline hover:underline-offset-3"
+                      >
+                        {typeof Icon === "string" ? (
+                          <Image
+                            src={`${directory}/${Icon}`}
+                            alt=""
+                            width={size}
+                            height={size}
+                            unoptimized
+                            className={`shrink-0 object-contain ${family ? "size-[33px]" : "size-[22px]"} ${Icon === "github.svg" ? "dark:brightness-150" : "dark:rounded-[3px] dark:bg-white"}`}
+                          />
+                        ) : (
+                          <Icon size={size} aria-hidden="true" />
+                        )}
+                        {name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
       </div>
     </footer>
   );
