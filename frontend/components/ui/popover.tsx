@@ -77,8 +77,11 @@ function PopoverDescription({
   )
 }
 
+const PopoverClose = PopoverPrimitive.Close
+
 export {
   Popover,
+  PopoverClose,
   PopoverTrigger,
   PopoverContent,
   PopoverAnchor,

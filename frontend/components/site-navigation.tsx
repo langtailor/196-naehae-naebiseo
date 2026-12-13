@@ -6,12 +6,13 @@ import Link from "next/link";
 import { Grid2X2, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import titanicIcon from "@/public/logo/titanic-icon.png";
 import sajuIcon from "@/public/logo/saju-icon.png";
 
-const launcherItemClass = "flex flex-col items-center gap-2 rounded-xl p-2 text-sm font-medium";
-const launcherIconClass = "size-16 rounded-full border border-border bg-secondary object-cover";
+const launcherItemClass = "group flex flex-col items-center rounded-xl py-2 text-[11px] font-medium leading-4";
+// Account for the different transparent margins in the three source images.
+const launcherIconClass = "object-contain transition-transform duration-200 ease-out group-hover:scale-140 group-focus-visible:scale-140 motion-reduce:transition-none";
 
 function subscribeTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -64,13 +65,33 @@ export function SiteNavigation() {
                 <Grid2X2 aria-hidden="true" />
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="end" sideOffset={12} aria-label="도구 런처" className="grid w-56 grid-cols-2 gap-2 rounded-2xl p-3">
-              <Link href="/titanic" className={`${launcherItemClass} hover:bg-accent`}>
-                <Image src={titanicIcon} alt="" sizes="64px" className={launcherIconClass} />
-                타이타닉
-              </Link>
+            <PopoverContent
+              align="end"
+              sideOffset={12}
+              collisionPadding={8}
+              aria-label="도구 런처"
+              className="grid w-[min(21rem,calc(100vw-1rem))] grid-cols-3 rounded-2xl px-0 py-1.5"
+            >
+              <PopoverClose asChild>
+                <Link href="/login" className={launcherItemClass}>
+                  <Image
+                    src="/images/랭패밀리-아이콘/로그인.webp"
+                    alt=""
+                    width={48}
+                    height={48}
+                    className={`${launcherIconClass} my-2 size-8`}
+                  />
+                  로그인
+                </Link>
+              </PopoverClose>
+              <PopoverClose asChild>
+                <Link href="/titanic" className={launcherItemClass}>
+                  <Image src={titanicIcon} alt="" sizes="68px" className={`${launcherIconClass} size-12`} />
+                  타이타닉
+                </Link>
+              </PopoverClose>
               <div className={launcherItemClass}>
-                <Image src={sajuIcon} alt="" sizes="64px" className={launcherIconClass} />
+                <Image src={sajuIcon} alt="" sizes="62px" className={`${launcherIconClass} my-0.5 size-11`} />
                 재미사주
               </div>
             </PopoverContent>
