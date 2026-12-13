@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { Ship } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -74,7 +73,13 @@ export function TitanicDashboard() {
       >
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <div className="flex items-center gap-3">
-            <Ship className="size-7 shrink-0" aria-hidden="true" />
+            <Image
+              src="/images/타이타닉/titanic-icon.png"
+              alt=""
+              width={104}
+              height={104}
+              className="-m-4 w-20 shrink-0 drop-shadow-sm min-[375px]:w-[104px]"
+            />
             <div>
               <h1 id="titanic-dashboard-title" className="text-xl font-bold sm:text-2xl">타이타닉 생존자 예측</h1>
               <p className="text-sm text-muted-foreground">Titanic · Machine Learning Project</p>
