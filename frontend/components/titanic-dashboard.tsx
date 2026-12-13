@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,7 +11,10 @@ import { api } from "@/lib/api";
 import titanicHero from "@/assets/titanic-hero-pixel.png";
 
 const PROJECT_STEPS = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
-const STEP_TARGETS = ["data-exploration", "preprocessing", "model-accuracy-title", "survival-prediction-title"];
+const CONTENTS = [
+  { title: "데이터 준비", targets: ["data-exploration", "preprocessing"] },
+  { title: "모델 학습과 예측", targets: ["model-accuracy-title", "survival-prediction-title"] },
+];
 const DATA_SUMMARY = [
   { label: "학습 데이터", key: "count", unit: "명" },
   { label: "테스트 데이터", key: "test_count", unit: "명" },
@@ -29,45 +33,56 @@ const fieldClass = "w-full rounded-xl bg-background text-base dark:bg-background
 
 function TitanicHero() {
   const [open, setOpen] = useState(false);
+  const Icon = open ? X : Menu;
 
   return (
-    <div className="relative md:flex md:aspect-[3/1] md:items-center">
-      <div className={`relative ml-auto w-full motion-safe:transition-[width] motion-safe:duration-200 ${open ? "md:w-[calc(100%-13rem)]" : ""}`}>
-        <Image
-          src={titanicHero}
-          alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
-          priority
-          className="block h-auto w-full rounded-2xl"
-        />
+    <div>
+      <Image
+        src={titanicHero}
+        alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
+        priority
+        className="block h-auto w-full rounded-2xl"
+      />
+      <div className="mt-3 flex justify-end">
         <Button
           type="button"
           aria-expanded={open}
           aria-controls="titanic-contents"
           onClick={() => setOpen(!open)}
-          className="absolute right-2 bottom-2 rounded-full bg-black/80 text-white hover:bg-black/95 focus-visible:ring-white sm:right-4 sm:bottom-4"
+          className="h-[42px] cursor-pointer rounded-full bg-foreground px-4 text-[13px] font-semibold text-background hover:bg-foreground/85"
         >
+          <Icon aria-hidden="true" />
           {open ? "목차 닫기" : "목차 보기"}
         </Button>
       </div>
       <nav
         id="titanic-contents"
         aria-label="타이타닉 목차"
-        inert={!open}
-        className={`grid overflow-hidden motion-safe:transition-[grid-template-rows,opacity,translate,visibility] motion-safe:duration-200 md:absolute md:inset-y-0 md:left-0 md:w-48 md:grid-rows-[1fr] ${
-          open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr] opacity-0 md:-translate-x-2"
-        }`}
+        hidden={!open}
+        className="mt-3 rounded-2xl border border-border bg-white p-4 dark:bg-[#2e2e2e]"
       >
-        <div className="min-h-0">
-          <ol className="mt-3 flex flex-col justify-center rounded-2xl border border-border bg-card p-3 md:mt-0 md:h-full">
-            {PROJECT_STEPS.map((step, index) => (
-              <li key={step}>
-                <a href={`#${STEP_TARGETS[index]}`} className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
-                  <span aria-hidden="true" className="text-xs tabular-nums text-muted-foreground">0{index + 1}</span>
-                  {step}
-                </a>
-              </li>
-            ))}
-          </ol>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {CONTENTS.map(({ title, targets }, groupIndex) => (
+            <div key={title}>
+              <p className="mb-2 px-2 text-sm font-semibold">{title}</p>
+              <ol>
+                {targets.map((target, index) => {
+                  const step = groupIndex * 2 + index;
+                  return (
+                    <li key={target}>
+                      <a
+                        href={`#${target}`}
+                        className="flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm text-muted-foreground hover:bg-neutral-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:min-h-10 dark:hover:bg-neutral-700"
+                      >
+                        <span aria-hidden="true" className="tabular-nums">0{step + 1}</span>
+                        {PROJECT_STEPS[step]}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
         </div>
       </nav>
     </div>
