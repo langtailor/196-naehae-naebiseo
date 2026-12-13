@@ -8,7 +8,6 @@ import { Grid2X2, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import sajuIcon from "@/public/logo/saju-icon.png";
 
 const launcherItemClass = "group flex flex-col items-center rounded-xl py-2 text-[11px] font-medium leading-4";
 // Account for the different transparent margins in the three source images.
@@ -83,7 +82,7 @@ export function SiteNavigation() {
               </Link>
             </PopoverClose>
             <div className={launcherItemClass}>
-              <Image src={sajuIcon} alt="" sizes="62px" className={`${launcherIconClass} my-0.5 size-11`} />
+              <Image src="/images/사주한입/사주-아이콘.png" alt="" width={62} height={62} className={`${launcherIconClass} my-0.5 size-11`} />
               재미사주
             </div>
           </PopoverContent>

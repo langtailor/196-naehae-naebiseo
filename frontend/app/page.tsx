@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ProjectCards } from "@/components/project-cards";
 import { MemberChat } from "@/components/chat";
 import { HomeFooter } from "@/components/home-footer";
 import hero from "@/public/logo/langkeep_education_hero.png";
@@ -55,41 +54,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <Link
-            href="/titanic"
-            className="group mx-auto mt-12 flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-[14px] bg-white text-left text-[#171717] transition duration-200 hover:bg-[#ededed] hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 lg:ml-0"
-          >
-            <div className="bg-white transition-colors duration-200 group-hover:bg-[#eaeaea]">
-              <Image
-                src="/images/타이타닉/titanic-line-art.webp"
-                alt=""
-                width={880}
-                height={495}
-                sizes="(max-width: 429px) calc(100vw - 32px), 397px"
-                className="w-full mix-blend-multiply grayscale"
-              />
-            </div>
-            <div className="flex flex-1 flex-col items-start px-[18px] pt-2 pb-6">
-              <div className="flex items-center self-center gap-3 text-[11px]">
-                <Image src="/images/타이타닉/titanic-icon.png" alt="" width={48} height={48} className="-mx-3" />
-                <span className="font-bold">머신러닝</span>
-                <span className="text-neutral-500">실습 프로젝트</span>
-              </div>
-              <h3 className="self-center text-lg font-bold tracking-tight">타이타닉 전략패턴</h3>
-              <p className="mt-2 text-[13px] leading-[22px] break-keep text-neutral-500">
-                타이타닉 승객의 정보를 바꿔 생존 여부를 모의 예측하고, 머신러닝 모델별 정확도를 비교해 보세요.
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-                {["승객 데이터", "생존 예측", "모델 비교"].map((tag) => (
-                  <li key={tag} className="rounded bg-[#f7f7f7] px-2 py-1">{tag}</li>
-                ))}
-              </ul>
-              <span className="mt-auto flex items-center gap-2 pt-6 text-[13px] font-semibold underline underline-offset-2">
-                프로젝트 상세보기
-                <ArrowRight aria-hidden="true" className="size-3.5 transition-transform motion-safe:group-hover:translate-x-1" />
-              </span>
-            </div>
-          </Link>
+          <ProjectCards />
         </section>
         <MemberChat />
       </main>
