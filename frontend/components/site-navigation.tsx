@@ -44,11 +44,11 @@ export function SiteNavigation() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <nav aria-label="상단 네비게이션" className={`container ${styles.navigation}`}>
-        <Link href="/" aria-label="내비서 홈" className={styles.brand}>
+        <Link href="/" aria-label="Naebiseo 홈" className={styles.brand}>
           <Image src="/logo/langtailor-logo.webp" alt="" width={52} height={54} unoptimized />
-          <span>
-            <strong>내비서</strong>
-            <small className="text-muted-foreground">내 방식대로 일하는 AI</small>
+          <span lang="en">
+            <strong>Naebiseo</strong>
+            <small className="text-muted-foreground">My AI, Working My Way</small>
           </span>
         </Link>
         <Popover>
