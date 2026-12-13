@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import titanicHero from "@/assets/titanic-hero-pixel.png";
 
 const PROJECT_STEPS = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
+const STEP_TARGETS = ["data-exploration", "preprocessing", "model-accuracy-title", "survival-prediction-title"];
 const DATA_SUMMARY = [
   { label: "학습 데이터", key: "count", unit: "명" },
   { label: "테스트 데이터", key: "test_count", unit: "명" },
@@ -25,6 +26,49 @@ const MODEL_ACCURACY = [
 ];
 
 const fieldClass = "w-full rounded-xl bg-background text-base dark:bg-background";
+
+function TitanicHero() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative md:flex md:aspect-[3/1] md:items-center">
+      <div className={`relative ml-auto w-full motion-safe:transition-[width] motion-safe:duration-200 ${open ? "md:w-[calc(100%-13rem)]" : ""}`}>
+        <Image
+          src={titanicHero}
+          alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
+          priority
+          className="block h-auto w-full rounded-2xl"
+        />
+        <Button
+          type="button"
+          aria-expanded={open}
+          aria-controls="titanic-contents"
+          onClick={() => setOpen(!open)}
+          className="absolute right-2 bottom-2 rounded-full bg-black/80 text-white hover:bg-black/95 focus-visible:ring-white sm:right-4 sm:bottom-4"
+        >
+          {open ? "목차 닫기" : "목차 보기"}
+        </Button>
+      </div>
+      <nav
+        id="titanic-contents"
+        aria-label="타이타닉 목차"
+        inert={!open}
+        className={`mt-3 rounded-2xl border border-border bg-card p-3 md:absolute md:inset-y-0 md:left-0 md:mt-0 md:flex md:w-48 md:flex-col md:justify-center md:motion-safe:transition-[opacity,translate] md:motion-safe:duration-200 ${open ? "" : "hidden md:-translate-x-2 md:opacity-0"}`}
+      >
+        <ol>
+          {PROJECT_STEPS.map((step, index) => (
+            <li key={step}>
+              <a href={`#${STEP_TARGETS[index]}`} className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
+                <span aria-hidden="true" className="text-xs tabular-nums text-muted-foreground">0{index + 1}</span>
+                {step}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  );
+}
 
 export function TitanicDashboard() {
   const [survived, setSurvived] = useState<boolean | null>(null);
@@ -60,13 +104,8 @@ export function TitanicDashboard() {
   }
 
   return (
-    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-4 pb-6">
-      <Image
-        src={titanicHero}
-        alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
-        priority
-        className="block h-auto w-full rounded-2xl"
-      />
+    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-4 pb-6 [&_:target]:scroll-mt-28">
+      <TitanicHero />
       <section
         aria-labelledby="titanic-dashboard-title"
         className="mt-6 rounded-3xl border border-border bg-card p-4 text-foreground sm:p-5"
@@ -89,11 +128,11 @@ export function TitanicDashboard() {
         </header>
 
         <ol aria-label="프로젝트 진행 단계" className="grid grid-cols-2 gap-3 py-5 text-sm font-medium text-muted-foreground lg:grid-cols-4">
-          {PROJECT_STEPS.map((step, index) => <li key={step}>{index + 1}. {step}</li>)}
+          {PROJECT_STEPS.map((step, index) => <li key={step} id={step === "전처리" ? "preprocessing" : undefined}>{index + 1}. {step}</li>)}
         </ol>
 
         {summaryError && <p role="alert" className="mb-3 text-sm text-destructive">타이타닉 데이터 요약을 불러오지 못했습니다.</p>}
-        <dl aria-label="타이타닉 데이터 요약" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <dl id="data-exploration" aria-label="타이타닉 데이터 요약" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {DATA_SUMMARY.map(({ label, key, unit }) => (
             <div key={key} className="rounded-2xl border border-border bg-muted p-3">
               <dt className="text-sm text-muted-foreground">{label}</dt>
