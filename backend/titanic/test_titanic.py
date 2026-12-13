@@ -65,3 +65,29 @@ class TitanicTests(unittest.TestCase):
         self.assertNotIn("Cabin", excluded["rows"][0])
         for invalid in ({"Age": "delete"}, {"Survived": "exclude"}, {"query": "Smith"}):
             self.assertEqual(self.client.post("/titanic/preprocess", json=invalid).status_code, 422)
+
+    def test_selection_without_passenger_id(self):
+        excluded = ["PassengerId", "Name", "Ticket", "Cabin"]
+        rules = {"Age": "median", "excluded_columns": excluded}
+        result = self.client.post("/titanic/preprocess", json=rules).json()
+        self.assertEqual(result["excluded_columns"], excluded)
+        self.assertEqual(len(result["feature_columns"]), 7)
+        self.assertEqual(result["changed_ids"], [])
+        self.assertEqual(result["changed_indices"], [i for i, row in enumerate(self.original) if not row["Age"]])
+        for row in result["rows"]:
+            self.assertEqual(set(row), set(result["feature_columns"]) | {"Survived"})
+            self.assertTrue(set(row).isdisjoint(excluded))
+        self.assertTrue(all(result["rows"][i]["Age"] == "28" for i in result["changed_indices"]))
+
+    def test_excluded_age_and_invalid_selection(self):
+        rules = {"Age": "median", "excluded_columns": ["Age", "Fare"]}
+        result = self.client.post("/titanic/preprocess", json=rules).json()
+        self.assertEqual(result["filled_count"], 0)
+        self.assertEqual(result["changed_indices"], [])
+        self.assertIsNone(result["age_median"])
+        self.assertNotIn("Age", result["rows"][0])
+        self.assertNotIn("Fare", result["rows"][0])
+        features = [key for key in self.original[0] if key != "Survived"]
+        for invalid in (features, ["Survived"], ["unknown"]):
+            response = self.client.post("/titanic/preprocess", json={"excluded_columns": invalid})
+            self.assertEqual(response.status_code, 422)

@@ -30,4 +30,7 @@ def get_diagnosis() -> list[ColumnDiagnosis]:
 
 @router.post("/preprocess")
 def preprocess(rules: PreprocessingRules) -> PreprocessingResult:
-    return service.preprocess(rules)
+    try:
+        return service.preprocess(rules)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail="분석에 사용할 피처를 확인해 주세요.") from error

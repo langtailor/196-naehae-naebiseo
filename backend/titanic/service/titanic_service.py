@@ -75,22 +75,34 @@ class TitanicService:
 
     def preprocess(self, rules: PreprocessingRules) -> PreprocessingResult:
         rows = read_train()
-        excluded = ["Cabin"] if rules.Cabin == "exclude" else []
-        features = [key for key in rows[0] if key != "Survived" and key not in excluded]
+        candidates = [key for key in rows[0] if key != "Survived"]
+        omitted = set(rules.excluded_columns)
+        if rules.Cabin == "exclude":
+            omitted.add("Cabin")
+        if not omitted.issubset(candidates) or len(omitted) == len(candidates):
+            raise ValueError("Invalid feature selection")
+        features = [key for key in candidates if key not in omitted]
+        excluded = [key for key in candidates if key in omitted]
+        rules = PreprocessingRules(
+            Age=rules.Age if "Age" in features else "keep",
+            Cabin="exclude" if "Cabin" in omitted else "keep",
+            excluded_columns=excluded,
+        )
         age_median = None
         if rules.Age == "median":
             age_median = median(float(row["Age"]) for row in rows if row["Age"].strip())
 
-        changed_ids = []
+        changed_indices = []
         processed = []
-        for source in rows:
+        for index, source in enumerate(rows):
             row = {key: value for key, value in source.items() if key not in excluded}
             if age_median is not None and not row["Age"].strip():
                 row["Age"] = format(age_median, "g")
-                changed_ids.append(row["PassengerId"])
+                changed_indices.append(index)
             processed.append(row)
         return PreprocessingResult(
             rules=rules, rows=processed, feature_columns=features, excluded_columns=excluded,
-            before_count=len(rows), after_count=len(processed), filled_count=len(changed_ids),
-            changed_ids=changed_ids, age_median=age_median,
+            before_count=len(rows), after_count=len(processed), filled_count=len(changed_indices),
+            changed_indices=changed_indices, age_median=age_median,
+            changed_ids=[rows[i]["PassengerId"] for i in changed_indices] if "PassengerId" in features else [],
         )

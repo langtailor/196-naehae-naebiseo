@@ -1,11 +1,13 @@
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PreprocessingRules(BaseModel):
     model_config = ConfigDict(extra="forbid")
     Age: Literal["keep", "median"] = "keep"
+    excluded_columns: list[str] = Field(default_factory=list)
+    # Keep accepting requests from the original Cabin dropdown.
     Cabin: Literal["keep", "exclude"] = "keep"
 
 
@@ -34,5 +36,6 @@ class PreprocessingResult(BaseModel):
     before_count: int
     after_count: int
     filled_count: int
+    changed_indices: list[int]
     changed_ids: list[str]
     age_median: Optional[float]

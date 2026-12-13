@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+import { LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { Choice, columnLabel, labels, PassengerTable, type Passenger } from "./titanic-tables";
 
 const types = { integer: "정수", decimal: "실수", text: "문자열" };
-const methods = {
-  Age: { keep: "유지", median: "중앙값으로 대체" },
-  Cabin: { keep: "유지", exclude: "피처 제외" },
-};
-type Rules = { Age: "keep" | "median"; Cabin: "keep" | "exclude" };
+const ageMethods = { keep: "유지", median: "중앙값으로 대체" };
+const recommendedExclusions = ["PassengerId", "Name", "Ticket", "Cabin"];
+const checkboxClass = "size-4 shrink-0 cursor-pointer accent-foreground disabled:cursor-default";
+type Rules = { Age: "keep" | "median"; excluded_columns: string[] };
 type Diagnosis = {
   column: string;
   data_type: keyof typeof types;
@@ -25,22 +25,23 @@ type Result = {
   after_count: number;
   excluded_columns: string[];
   filled_count: number;
-  changed_ids: string[];
+  feature_columns: string[];
+  changed_indices: number[];
   age_median: number | null;
 };
 
-function ruleSummary({ Age, Cabin }: Rules) {
-  return [
-    Age === "median" && `${labels.Age} → 중앙값 대체`,
-    Cabin === "exclude" && `${labels.Cabin} → 피처 제외`,
-  ].filter(Boolean).join(" · ") || "모든 피처 유지";
+function ruleSummary({ Age, excluded_columns }: Rules) {
+  const count = excluded_columns.length;
+  const omitted = count === 1 ? `${labels[excluded_columns[0]]} → 피처 제외` : `피처 ${count}개 제외`;
+  return [Age === "median" && "나이 → 중앙값 대체", count > 0 && omitted]
+    .filter(Boolean).join(" · ") || "모든 피처 유지";
 }
 
 function Results({ result }: { result: Result }) {
   const [changedOnly, setChangedOnly] = useState(false);
   const [page, setPage] = useState(1);
-  const changed = new Set(result.changed_ids);
-  const rows = changedOnly ? result.rows.filter(row => changed.has(row.PassengerId)) : result.rows;
+  const changed = new Set(result.changed_indices.map(index => result.rows[index]));
+  const rows = changedOnly ? Array.from(changed) : result.rows;
   const size = 20;
   return (
     <div className="space-y-4 pt-4">
@@ -49,8 +50,8 @@ function Results({ result }: { result: Result }) {
         {[
           ["처리 전", `${result.before_count}명`],
           ["처리 후", `${result.after_count}명`],
-          ["제외한 열", result.excluded_columns.map(columnLabel).join(", ") || "없음"],
-          ["채운 결측값", `${result.filled_count}건`],
+          ["선택 피처", `${result.feature_columns.length}개`],
+          ["제외 피처", `${result.excluded_columns.length}개`],
         ].map(([label, value]) => (
           <div key={label} className="rounded-2xl border p-3">
             <dt className="text-sm text-muted-foreground">{label}</dt>
@@ -58,9 +59,18 @@ function Results({ result }: { result: Result }) {
           </div>
         ))}
       </dl>
-      {result.age_median !== null && (
-        <p className="text-sm text-muted-foreground">전체 학습 데이터의 나이 중앙값은 {result.age_median}세입니다. 채운 값은 점선으로 표시했습니다.</p>
+      {result.excluded_columns.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground">제외한 열</span>
+          {result.excluded_columns.map(key => (
+            <span key={key} className="rounded-md bg-secondary px-2 py-1 text-xs">{columnLabel(key)}</span>
+          ))}
+        </div>
       )}
+      <p className="text-sm text-muted-foreground">
+        채운 결측값 {result.filled_count}건
+        {result.age_median !== null && ` · 전체 학습 데이터의 나이 중앙값 ${result.age_median}세로 채운 값은 점선으로 표시했습니다.`}
+      </p>
       <div className="flex flex-wrap gap-2">
         {["전체 결과", "변경된 행만"].map((name, index) => (
           <Button key={name} variant="outline" aria-pressed={changedOnly === (index === 1)}
@@ -77,7 +87,14 @@ function Results({ result }: { result: Result }) {
 export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
   const [diagnosis, setDiagnosis] = useState<Diagnosis[] | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [rules, setRules] = useState<Rules>({ Age: "keep", Cabin: "keep" });
+  const [rules, setRules] = useState<Rules>({ Age: "keep", excluded_columns: [] });
+  const [hideExcluded, setHideExcluded] = useState(false);
+  const excluded = rules.excluded_columns;
+  const selectedCount = (diagnosis?.length ?? 1) - 1 - excluded.length;
+
+  function setExcluded(columns: string[]) {
+    setRules({ ...rules, excluded_columns: columns });
+  }
   const [editing, setEditing] = useState(true);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -92,7 +109,7 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
   useEffect(() => { loadDiagnosis(); }, []);
 
   async function apply() {
-    if (pending) return;
+    if (pending || selectedCount < 1) return;
     setPending(true);
     setFailed(false);
     try {
@@ -110,7 +127,8 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
 
   function edit() {
     if (!result) return;
-    setRules(result.rules);
+    setRules({ Age: result.rules.Age, excluded_columns: result.excluded_columns });
+    setHideExcluded(false);
     setEditing(true);
     requestAnimationFrame(() => {
       editor.current?.focus({ preventScroll: true });
@@ -131,42 +149,75 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
               <p role="alert">진단 정보를 불러오지 못했습니다. <Button variant="link" onClick={() => { setLoadError(false); loadDiagnosis(); }}>다시 시도</Button></p>
             ) : !diagnosis ? <p role="status">데이터 진단 중…</p> : (
               <>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p aria-live="polite" className="text-muted-foreground tabular-nums">
+                    전체 {diagnosis.length}개 · <strong className="text-foreground">선택 피처 {selectedCount}개</strong> · 제외 {excluded.length}개 · 정답 1개
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button variant="outline" size="sm" disabled={pending} onClick={() => setExcluded([])}>전체 선택</Button>
+                    <Button variant="outline" size="sm" disabled={pending} onClick={() => setExcluded(recommendedExclusions)}>추천 선택</Button>
+                    <label className="flex cursor-pointer items-center gap-2 py-1 sm:ml-2">
+                      <input type="checkbox" className={checkboxClass} checked={hideExcluded}
+                        onChange={event => setHideExcluded(event.target.checked)} />
+                      제외한 컬럼 숨기기
+                    </label>
+                  </div>
+                </div>
                 <div className="overflow-x-auto rounded-2xl border">
                   <table className="w-full text-left tabular-nums">
                     <caption className="sr-only">학습 데이터 진단</caption>
                     <thead className="bg-secondary/60 max-md:sr-only">
-                      <tr>{["컬럼", "자료형", "결측 건수·비율", "이상치 후보", "처리 방법"].map(text => (
+                      <tr>{["사용", "컬럼", "자료형", "결측 건수·비율", "이상치 후보", "처리 방법"].map(text => (
                         <th key={text} scope="col" className="p-3 font-semibold whitespace-nowrap">{text}</th>
                       ))}</tr>
                     </thead>
                     <tbody>
-                      {diagnosis.map(({ column, data_type, missing_count, missing_percent, outlier_count, lower_bound, upper_bound }) => (
-                        <tr key={column} className="border-t max-md:grid max-md:gap-1 max-md:p-3 md:[&>*]:p-3">
-                          <th scope="row" className="font-medium">{columnLabel(column)}</th>
-                          <td className="text-muted-foreground">{types[data_type]}</td>
-                          <td><span className="md:hidden">결측 </span>{missing_count}건 · {missing_percent}%</td>
-                          <td>
-                            <span className="md:hidden">이상치 후보 </span>{outlier_count === null ? "—" : `${outlier_count}건`}
-                            {lower_bound !== null && upper_bound !== null && (
-                              <span className="block text-xs text-muted-foreground">{Number(lower_bound.toFixed(4))} 미만 · {Number(upper_bound.toFixed(4))} 초과</span>
-                            )}
-                          </td>
-                          <td>
-                            {column === "Survived" ? <span className="font-semibold">정답 컬럼</span>
-                              : column === "Age" || column === "Cabin" ? (
-                                <Choice label={`${labels[column]} 처리 방법`} value={rules[column]} options={methods[column]} disabled={pending}
-                                  onChange={value => setRules({ ...rules, [column]: value })} />
-                              ) : "유지"}
-                          </td>
-                        </tr>
-                      ))}
+                      {diagnosis.map(({ column, data_type, missing_count, missing_percent, outlier_count, lower_bound, upper_bound }) => {
+                        const omitted = excluded.includes(column);
+                        if (omitted && hideExcluded) return null;
+                        return (
+                          <tr key={column} className={`border-t max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-3 max-md:gap-y-1 max-md:p-3 max-md:[&>*:not(:first-child)]:col-start-2 md:[&>*]:p-3 ${omitted ? "bg-secondary/20 text-muted-foreground" : ""}`}>
+                            <td className="w-5">
+                              {column === "Survived" ? (
+                                <LockKeyhole className="size-4 text-muted-foreground" aria-label="정답 컬럼 고정" />
+                              ) : (
+                                <input id={`feature-${column}`} type="checkbox" className={checkboxClass}
+                                  checked={!omitted} disabled={pending}
+                                  onChange={() => setExcluded(omitted ? excluded.filter(key => key !== column) : [...excluded, column])} />
+                              )}
+                            </td>
+                            <th scope="row" className="font-medium">
+                              {column === "Survived" ? columnLabel(column) : (
+                                <label className="cursor-pointer" htmlFor={`feature-${column}`}>{columnLabel(column)}</label>
+                              )}
+                            </th>
+                            <td className="text-muted-foreground">{types[data_type]}</td>
+                            <td><span className="md:hidden">결측 </span>{missing_count}건 · {missing_percent}%</td>
+                            <td>
+                              <span className="md:hidden">이상치 후보 </span>{outlier_count === null ? "—" : `${outlier_count}건`}
+                              {lower_bound !== null && upper_bound !== null && (
+                                <span className="block text-xs text-muted-foreground">{Number(lower_bound.toFixed(4))} 미만 · {Number(upper_bound.toFixed(4))} 초과</span>
+                              )}
+                            </td>
+                            <td>
+                              {column === "Survived" ? <span className="font-semibold">정답 컬럼</span>
+                                : omitted ? "제외"
+                                : column === "Age" ? (
+                                  <Choice label="나이 처리 방법" value={rules.Age} options={ageMethods} disabled={pending}
+                                    onChange={value => setRules({ ...rules, Age: value === "median" ? "median" : "keep" })} />
+                                ) : "유지"}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
-                <p className="text-muted-foreground">중앙값 대체는 빈 나이만 채웁니다. 피처 제외는 학습 입력에서 열을 빼고 승객은 유지합니다.</p>
+                <p className="text-muted-foreground">추천 선택은 승객 번호, 이름, 승차권 번호, 객실 번호를 제외합니다. 체크를 해제한 열은 학습 입력과 결과 표에서 빠지며 원본은 유지됩니다.</p>
+                {selectedCount === 0 && <p role="alert">분석할 피처를 하나 이상 선택해 주세요.</p>}
                 {failed && <p role="alert" className="text-destructive">전처리에 실패했습니다. 선택한 규칙을 확인하고 다시 시도해 주세요.</p>}
                 <div className="flex justify-end">
-                  <Button size="lg" disabled={pending} onClick={apply} className="bg-foreground text-background hover:bg-foreground/85">
+                  <Button size="lg" disabled={pending || selectedCount === 0} onClick={apply} className="bg-foreground text-background hover:bg-foreground/85">
                     {pending ? "적용 중…" : "전처리 적용"}
                   </Button>
                 </div>

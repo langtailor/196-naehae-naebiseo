@@ -44,7 +44,7 @@ export function PassengerTable({ data, caption, onPage, changed, empty }: {
   data: TrainPage;
   caption: string;
   onPage: (page: number) => void;
-  changed?: Set<string>;
+  changed?: Set<Passenger>;
   empty: string;
 }) {
   const { rows, total, page, page_size } = data;
@@ -72,11 +72,11 @@ export function PassengerTable({ data, caption, onPage, changed, empty }: {
               <tr>{columns.map(key => <th scope="col" className="px-3 py-3 font-semibold" key={key}>{columnLabel(key)}</th>)}</tr>
             </thead>
             <tbody>
-              {rows.map(row => (
-                <tr key={row.PassengerId} className="border-t hover:bg-secondary/30">
+              {rows.map((row, index) => (
+                <tr key={row.PassengerId ?? index} className="border-t hover:bg-secondary/30">
                   {columns.map(key => (
                     <td key={key} className={`px-3 py-2.5 ${key === "Name" ? "min-w-48 max-w-60 whitespace-normal" : ""}`}>
-                      {key === "Age" && changed?.has(row.PassengerId) ? (
+                      {key === "Age" && changed?.has(row) ? (
                         <strong title="중앙값으로 대체" className="rounded bg-secondary px-1.5 py-1 underline decoration-dotted">{row[key]}</strong>
                       ) : row[key] || <span className="text-muted-foreground">결측</span>}
                     </td>
