@@ -45,7 +45,7 @@ const groups = [
   },
 ] as const;
 
-export function HomeFooter() {
+export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-card py-10 font-sans antialiased text-sm text-muted-foreground sm:py-16">
       <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[68rem] gap-y-10 sm:grid-cols-3 lg:grid-cols-[45.3%_21.2%_21.2%_1fr]">
