@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./site-navigation.module.css";
-import { Grid2X2, Moon, Sun } from "lucide-react";
+import { Grid2X2, LogOut, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -51,9 +51,8 @@ export function SiteNavigation() {
         </Link>
         <Popover>
           <PopoverTrigger asChild>
-            <Button type="button" variant="ghost" className={styles.launcher} aria-label="도구 런처" title="도구 런처">
+            <Button type="button" variant="ghost" size="icon" className="size-[38px]" aria-label="도구 런처" title="도구 런처">
               <Grid2X2 aria-hidden="true" />
-              <span>도구 런처</span>
             </Button>
           </PopoverTrigger>
           <PopoverContent
@@ -64,16 +63,23 @@ export function SiteNavigation() {
             className="grid w-[min(21rem,calc(100vw-1rem))] grid-cols-3 rounded-2xl px-0 py-1.5"
           >
             <PopoverClose asChild>
-              <Link href="/login" className={launcherItemClass}>
-                <Image
-                  src="/images/랭패밀리-아이콘/로그인.webp"
-                  alt=""
-                  width={48}
-                  height={48}
-                  className={`${launcherIconClass} my-2 size-8`}
-                />
-                로그인
-              </Link>
+              {loggedIn ? (
+                <button type="button" className={launcherItemClass} onClick={() => setLoggedIn(false)}>
+                  <LogOut aria-hidden="true" className={`${launcherIconClass} my-2 size-8`} />
+                  로그아웃
+                </button>
+              ) : (
+                <Link href="/login" className={launcherItemClass}>
+                  <Image
+                    src="/images/랭패밀리-아이콘/로그인.webp"
+                    alt=""
+                    width={48}
+                    height={48}
+                    className={`${launcherIconClass} my-2 size-8`}
+                  />
+                  로그인
+                </Link>
+              )}
             </PopoverClose>
             <PopoverClose asChild>
               <Link href="/titanic" className={launcherItemClass}>
@@ -87,13 +93,6 @@ export function SiteNavigation() {
             </div>
           </PopoverContent>
         </Popover>
-        {loggedIn ? (
-          <Button variant="outline" className={styles.login} onClick={() => setLoggedIn(false)}>로그아웃</Button>
-        ) : (
-          <Button asChild variant="outline" className={styles.login}>
-            <Link href="/login">로그인 <span aria-hidden="true">↗</span></Link>
-          </Button>
-        )}
         <Button
           type="button"
           variant="outline"

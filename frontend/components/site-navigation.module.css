@@ -1,7 +1,7 @@
 .navigation {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 8px;
   width: min(1240px, 100% - 96px);
   min-height: 98px;
   margin-inline: auto;
@@ -36,41 +36,15 @@
   letter-spacing: 0.4px;
 }
 
-.login {
-  height: auto;
-  padding: 11px 18px;
-  display: inline-block;
-  border-radius: 7px;
-  box-shadow: none;
-  font: inherit;
-  font-size: 13px;
-}
-
-.login span {
-  margin-left: 16px;
-}
-
-.login,
-.launcher {
-  transition-property: color, background-color, border-color;
-}
-
-.launcher span {
-  display: none;
-}
-
 @media (width <= 1100px) {
   .navigation {
     width: calc(100% - 56px);
-    gap: 22px;
   }
 }
 
 @media (width <= 800px) {
   .navigation {
     width: calc(100% - 40px);
-    flex-wrap: wrap;
-    gap: 10px;
     padding-block: 14px;
   }
 
@@ -82,31 +56,11 @@
   .brand strong {
     font-size: 21px;
   }
-
-  .launcher {
-    order: 1;
-    flex-basis: 100%;
-    height: 37px;
-    font-size: 12px;
-  }
-
-  .launcher span {
-    display: inline;
-  }
 }
 
 @media (width <= 480px) {
   .brand small {
     font-size: 9px;
-  }
-
-  .login {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
-  .login span {
-    margin-left: 7px;
   }
 }
 
@@ -117,9 +71,5 @@
 
   .brand {
     gap: 5px;
-  }
-
-  .login span {
-    display: none;
   }
 }
