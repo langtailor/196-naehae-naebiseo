@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body className="flex min-h-svh flex-col">
         <SiteNavigation />
         {children}
       </body>

@@ -6,7 +6,7 @@ import hero from "@/public/logo/langkeep_education_hero.png";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-[calc(100svh-4.125rem)] flex-col">
+    <div className="flex flex-1 flex-col">
       <main className="mx-auto flex w-[calc(100%-2rem)] max-w-[70rem] flex-1 flex-col py-6 font-sans sm:py-8">
         <section lang="en" className="flex flex-1 flex-col items-center justify-center py-12 text-center sm:py-16">
           {/* Show only the illustrated cards between the original image's two text blocks. */}
