@@ -43,7 +43,7 @@ export function SiteNavigation() {
   return (
     <header className="border-b border-border bg-background font-sans">
       <nav aria-label="상단 네비게이션" className="mx-auto flex min-h-16 w-[calc(100%-2rem)] max-w-[70rem] flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 sm:gap-x-4">
-        <Button asChild variant="ghost" className="h-auto gap-1.5 px-0 py-1 sm:gap-3 sm:px-2">
+        <Button asChild variant="ghost" className="h-auto gap-1.5 px-0 py-1 sm:gap-[13px] sm:px-2">
           <Link href="/" aria-label="내비서 AI 에이전트 홈">
             <Image
               src="/logo/langtailor-logo.webp"
@@ -53,8 +53,9 @@ export function SiteNavigation() {
               unoptimized
               className="size-8 shrink-0 object-contain sm:size-11"
             />
-            <span className="text-sm font-bold tracking-tight text-foreground sm:text-2xl lg:text-[40px] lg:leading-[44px]">
-              내비서 AI 에이전트
+            <span className="grid gap-0.5 text-left text-xl leading-[1.1] font-bold text-foreground">
+              <span className="tracking-[-0.04em]">내비서</span>
+              <span className="text-[11px] text-muted-foreground">AI 에이전트</span>
             </span>
           </Link>
         </Button>
