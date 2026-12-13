@@ -16,7 +16,6 @@ const projects = [
   {
     title: "사주한입 · AI 운세 해석",
     category: "AI 자미두수",
-    featuredIcon: true,
     image: "/images/사주한입/saju-line-art.webp",
     icon: "/images/사주한입/사주-아이콘.png",
     description: "예시 생년월일시를 바꿔 12궁 명반이 어떻게 달라지는지 살펴보고, AI가 각 궁과 별의 의미를 어떻게 풀어주는지 확인해 보세요.",
@@ -50,23 +49,18 @@ export function ProjectCards() {
               sizes="(max-width: 429px) calc(100vw - 32px), 397px"
               className="aspect-video w-full object-cover mix-blend-multiply grayscale"
             />
-            {project.featuredIcon && (
-              <Image
-                src={project.icon}
-                alt=""
-                width={104}
-                height={104}
-                className="absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm"
-              />
-            )}
+            <Image
+              src={project.icon}
+              alt=""
+              width={104}
+              height={104}
+              className="absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm"
+            />
           </div>
           <div className="flex flex-1 flex-col items-start px-[18px] pt-2 pb-6">
             <div className="flex h-12 items-center self-center gap-3 text-[11px]">
-              {!project.featuredIcon && (
-                <Image src={project.icon} alt="" width={48} height={48} className="-mx-3" />
-              )}
               <span className="font-bold">{project.category}</span>
-              {project.featuredIcon && <span aria-hidden="true">·</span>}
+              <span aria-hidden="true">·</span>
               <span className="text-neutral-500">실습 프로젝트</span>
             </div>
             <h3 className="self-center text-lg font-bold tracking-tight">{project.title}</h3>
