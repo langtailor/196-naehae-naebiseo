@@ -1,35 +1,96 @@
 import csv
-import logging
 from pathlib import Path
+from statistics import median, quantiles
+from typing import Union
+
+from ..model.titanic_model import ColumnDiagnosis, PreprocessingResult, PreprocessingRules, TrainPage
 
 
-logger = logging.getLogger(__name__)
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+PAGE_SIZE = 20
+
+
+def read_train() -> list[dict[str, str]]:
+    with (DATA_DIR / "train.csv").open(encoding="utf-8-sig", newline="") as source:
+        return list(csv.DictReader(source))
 
 
 class TitanicService:
-    def __init__(self):
-        pass
-
-
-    def extract_train_data(self, data=None) -> dict[str, int | float]:
-        data_dir = Path(__file__).resolve().parents[1] / "data"
-        with (data_dir / "train.csv").open(encoding="utf-8-sig", newline="") as train_file:
-            rows = list(csv.DictReader(train_file))
-        with (data_dir / "test.csv").open(encoding="utf-8-sig", newline="") as test_file:
+    def extract_train_data(self) -> dict[str, Union[int, float]]:
+        rows = read_train()
+        with (DATA_DIR / "test.csv").open(encoding="utf-8-sig", newline="") as test_file:
             test_count = sum(1 for _ in csv.DictReader(test_file))
 
         count = len(rows)
         survivor_count = sum(row["Survived"] == "1" for row in rows)
-        summary = {
+        return {
             "count": count,
             "test_count": test_count,
             "survivor_count": survivor_count,
             "survival_rate": round(survivor_count * 100 / count, 2) if count else 0.0,
         }
-        logger.info("Titanic data summary: %s", summary)
-        return summary
 
+    def train_page(self, column: str, query: str, missing: bool, page: int) -> TrainPage:
+        rows = read_train()
+        if column and column not in rows[0]:
+            raise ValueError("Unknown column")
+        needle = query.strip().casefold()
 
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    TitanicService().extract_train_data()
+        def matches(row: dict[str, str]) -> bool:
+            values = [row[column]] if column else row.values()
+            return (not missing or any(not value.strip() for value in values)) and (
+                not needle or any(needle in value.casefold() for value in values)
+            )
+
+        filtered = [row for row in rows if matches(row)]
+        start = (page - 1) * PAGE_SIZE
+        return TrainPage(rows=filtered[start:start + PAGE_SIZE], total=len(filtered),
+                         page=page, page_size=PAGE_SIZE)
+
+    def diagnose(self) -> list[ColumnDiagnosis]:
+        rows = read_train()
+        diagnostics = []
+        for column in rows[0]:
+            values = [row[column] for row in rows if row[column].strip()]
+            missing = len(rows) - len(values)
+            if column in ("Age", "Fare"):
+                data_type = "decimal"
+            elif column in ("PassengerId", "Survived", "Pclass", "SibSp", "Parch"):
+                data_type = "integer"
+            else:
+                data_type = "text"
+            item = ColumnDiagnosis(column=column, data_type=data_type, missing_count=missing,
+                                   missing_percent=round(100 * missing / len(rows), 2))
+            if data_type == "decimal" and len(values) >= 2:
+                numbers = [float(value) for value in values]
+                q1, _, q3 = quantiles(numbers, n=4, method="inclusive")
+                margin = 1.5 * (q3 - q1)
+                item.lower_bound = q1 - margin
+                item.upper_bound = q3 + margin
+                item.outlier_count = sum(
+                    value < item.lower_bound or value > item.upper_bound for value in numbers
+                )
+            diagnostics.append(item)
+        return diagnostics
+
+    def preprocess(self, rules: PreprocessingRules) -> PreprocessingResult:
+        rows = read_train()
+        excluded = ["Cabin"] if rules.Cabin == "exclude" else []
+        features = [key for key in rows[0] if key != "Survived" and key not in excluded]
+        age_median = None
+        if rules.Age == "median":
+            age_median = median(float(row["Age"]) for row in rows if row["Age"].strip())
+
+        changed_ids = []
+        processed = []
+        for source in rows:
+            row = {key: value for key, value in source.items() if key not in excluded}
+            if age_median is not None and not row["Age"].strip():
+                row["Age"] = format(age_median, "g")
+                changed_ids.append(row["PassengerId"])
+            processed.append(row)
+        return PreprocessingResult(
+            rules=rules, rows=processed, feature_columns=features, excluded_columns=excluded,
+            before_count=len(rows), after_count=len(processed), filled_count=len(changed_ids),
+            changed_ids=changed_ids, age_median=age_median,
+        )

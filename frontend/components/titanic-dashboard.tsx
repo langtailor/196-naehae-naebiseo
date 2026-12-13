@@ -2,32 +2,29 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { TrainExplorer } from "@/components/titanic-tables";
+import { TitanicPreprocessing } from "@/components/titanic-preprocessing";
 import { api } from "@/lib/api";
 import titanicHero from "@/assets/titanic-hero-pixel.png";
 
 const PROJECT_STEPS = [
-  { number: "01", title: "데이터 탐색" },
-  { number: "02", title: "전처리" },
-  { number: "03", title: "모델 학습" },
-  { number: "04", title: "생존 예측" },
+  { number: "01", title: "데이터 탐색", id: "exploration" },
+  { number: "02", title: "데이터 진단 및 전처리", id: "diagnosis" },
+  { number: "03", title: "전처리 결과", id: "results" },
+  { number: "04", title: "모델 학습", id: "model" },
+  { number: "05", title: "생존 예측", id: "prediction" },
 ] as const;
 type Step = (typeof PROJECT_STEPS)[number];
 
 const CONTENTS = [
-  { title: "데이터 준비", steps: PROJECT_STEPS.slice(0, 2) },
-  { title: "모델 학습과 예측", steps: PROJECT_STEPS.slice(2) },
-];
-
-const PREPROCESSING = [
-  { title: "입력값과 정답 분리", detail: "나이, 성별, 객실 등급을 입력값으로 쓰고 생존 여부는 정답으로 따로 둡니다." },
-  { title: "빈 값 채우기", detail: "학습 데이터에서 나이의 중앙값을 구한 뒤, 학습 데이터와 테스트 데이터에서 나이가 비어 있는 곳에 같은 값을 넣습니다." },
-  { title: "범주형 값 변환", detail: "성별과 객실 등급은 범주별로 열을 만들고, 해당하면 1, 아니면 0으로 표시합니다." },
+  { title: "데이터 준비", steps: PROJECT_STEPS.slice(0, 3) },
+  { title: "모델 학습과 예측", steps: PROJECT_STEPS.slice(3) },
 ];
 
 const DATA_SUMMARY = [
@@ -46,7 +43,7 @@ const MODEL_ACCURACY = [
 
 const fieldClass = "w-full rounded-xl bg-background text-base dark:bg-background";
 
-function TitanicHero({ current, onSelect }: { current: Step; onSelect: (step: Step) => void }) {
+function TitanicHero({ current, hasResult, onSelect }: { current: Step; hasResult: boolean; onSelect: (step: Step) => void }) {
   const [open, setOpen] = useState(false);
   const Icon = open ? X : Menu;
 
@@ -86,15 +83,13 @@ function TitanicHero({ current, onSelect }: { current: Step; onSelect: (step: St
                     <button
                       type="button"
                       aria-current={current === step ? "step" : undefined}
-                      aria-controls="titanic-step"
-                      onClick={(event) => {
-                        onSelect(step);
-                        event.currentTarget.closest("nav")?.scrollIntoView({ block: "start" });
-                      }}
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-2xl px-2 text-sm text-muted-foreground hover:bg-neutral-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground aria-[current=step]:bg-neutral-200 aria-[current=step]:font-semibold aria-[current=step]:text-foreground sm:min-h-10 dark:hover:bg-neutral-700 dark:aria-[current=step]:bg-neutral-600"
+                      aria-controls={step.id === "results" && !hasResult ? undefined : step.id}
+                      disabled={step.id === "results" && !hasResult}
+                      onClick={() => onSelect(step)}
+                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-2xl disabled:cursor-default disabled:opacity-50 px-2 text-sm text-muted-foreground hover:bg-neutral-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground aria-[current=step]:bg-neutral-200 aria-[current=step]:font-semibold aria-[current=step]:text-foreground sm:min-h-10 dark:hover:bg-neutral-700 dark:aria-[current=step]:bg-neutral-600"
                     >
                       <span className="tabular-nums">{step.number}</span>
-                      {step.title}
+                      {step.title}{step.id === "results" && !hasResult && " (적용 후)"}
                     </button>
                   </li>
                 ))}
@@ -109,6 +104,9 @@ function TitanicHero({ current, onSelect }: { current: Step; onSelect: (step: St
 
 export function TitanicDashboard() {
   const [current, setCurrent] = useState<Step>(PROJECT_STEPS[0]);
+  const [hasResult, setHasResult] = useState(false);
+  const [explorer, setExplorer] = useState<"initial" | "open" | "closed">("initial");
+  const expanded = explorer === "open";
   const [survived, setSurvived] = useState<boolean | null>(null);
   const [summary, setSummary] = useState<TitanicSummary | null>(null);
   const [summaryError, setSummaryError] = useState(false);
@@ -130,6 +128,15 @@ export function TitanicDashboard() {
     return () => { active = false; };
   }, []);
 
+  function navigate(step: Step) {
+    setCurrent(step);
+    requestAnimationFrame(() => {
+      const section = document.getElementById(step.id);
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView();
+    });
+  }
+
   function predictSurvival(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const passenger = new FormData(event.currentTarget);
@@ -144,7 +151,7 @@ export function TitanicDashboard() {
   return (
     <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pb-6">
       <DetailBreadcrumb title="타이타닉" />
-      <TitanicHero current={current} onSelect={setCurrent} />
+      <TitanicHero current={current} hasResult={hasResult} onSelect={navigate} />
       <section
         aria-labelledby="titanic-dashboard-title"
         className="mt-6 min-h-(--content-min-height) rounded-2xl border border-border bg-card p-4 text-foreground sm:p-5"
@@ -166,39 +173,37 @@ export function TitanicDashboard() {
           <span className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">실습 프로젝트 01</span>
         </header>
 
-        <div id="titanic-step" className="mt-5">
-          <h2 aria-live="polite" className="mb-4 text-xl font-bold">
-            {current.number} {current.title}
-          </h2>
-
-          <div hidden={current.number !== "01"}>
+        <div className="mt-5">
+          <div hidden={current.id === "model" || current.id === "prediction"}>
+            <h2 tabIndex={-1} id="exploration" className="mb-4 scroll-mt-[calc(var(--site-header-height)+16px)] text-xl font-bold">01 데이터 탐색</h2>
             {summaryError && <p role="alert" className="mb-3 text-sm text-destructive">타이타닉 데이터 요약을 불러오지 못했습니다.</p>}
-            <dl id="data-exploration" aria-label="타이타닉 데이터 요약" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {DATA_SUMMARY.map(({ label, key, unit }) => (
-                <div key={key} className="rounded-2xl border border-border bg-muted p-3">
-                  <dt className="text-sm text-muted-foreground">{label}</dt>
-                  <dd className="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{summary ? `${summary[key]}${unit}` : "—"}</dd>
-                </div>
-              ))}
-            </dl>
+            <div aria-label="타이타닉 데이터 요약" role="group" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {DATA_SUMMARY.map(({ label, key, unit }) => {
+                const content = (
+                  <>
+                    <span className="block text-sm text-muted-foreground">{label}</span>
+                    <span className="mt-1 block text-xl font-bold tabular-nums sm:text-2xl">{summary ? `${summary[key]}${unit}` : "—"}</span>
+                  </>
+                );
+                return key === "count" ? (
+                  <button key={key} type="button" aria-expanded={expanded} aria-controls="original-data"
+                    onClick={() => setExplorer(expanded ? "closed" : "open")}
+                    className="relative cursor-pointer rounded-2xl border bg-muted p-3 text-left hover:bg-secondary/40 focus-visible:outline-2 aria-expanded:border-foreground">
+                    {content}
+                    <ChevronDown aria-hidden="true" className={`absolute top-3 right-2 size-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                  </button>
+                ) : <div key={key} className="rounded-2xl border bg-muted p-3">{content}</div>;
+              })}
+            </div>
+            <div id="original-data" hidden={!expanded}>{explorer !== "initial" && <TrainExplorer />}</div>
+            <TitanicPreprocessing onApplied={() => {
+              setHasResult(true);
+              navigate(PROJECT_STEPS[2]);
+            }} />
           </div>
 
-          <section hidden={current.number !== "02"} className="rounded-2xl border border-border p-4">
-            <h3 className="text-lg font-bold">전처리 과정 예시</h3>
-            <ol className="mt-3 divide-y divide-border">
-              {PREPROCESSING.map(({ title, detail }, index) => (
-                <li key={title} className="flex gap-3 py-3 last:pb-0">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold">{index + 1}</span>
-                  <div>
-                    <h4 className="font-semibold">{title}</h4>
-                    <p className="mt-1 text-sm leading-relaxed break-keep text-muted-foreground">{detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section hidden={current.number !== "03"} aria-labelledby="model-accuracy-title" className="min-w-0 rounded-2xl border border-border bg-muted p-4">
+          <section id="model" tabIndex={-1} hidden={current.id !== "model"} aria-labelledby="model-accuracy-title" className="min-w-0 scroll-mt-[calc(var(--site-header-height)+16px)] rounded-2xl border border-border bg-muted p-4">
+            <h2 className="mb-4 text-xl font-bold">04 모델 학습</h2>
             <h3 id="model-accuracy-title" className="text-lg font-bold">알고리즘 성능 비교</h3>
             <p className="mt-1 text-sm text-muted-foreground">정확도 · 예시 데이터</p>
             <ul className="mt-4 space-y-4">
@@ -216,7 +221,8 @@ export function TitanicDashboard() {
             </ul>
           </section>
 
-          <section hidden={current.number !== "04"} aria-labelledby="survival-prediction-title" className="min-w-0 rounded-2xl border border-border bg-muted p-4">
+          <section id="prediction" tabIndex={-1} hidden={current.id !== "prediction"} aria-labelledby="survival-prediction-title" className="min-w-0 scroll-mt-[calc(var(--site-header-height)+16px)] rounded-2xl border border-border bg-muted p-4">
+            <h2 className="mb-4 text-xl font-bold">05 생존 예측</h2>
             <h3 id="survival-prediction-title" className="text-lg font-bold">나의 생존 가능성 예측</h3>
             <p className="mt-1 text-sm text-muted-foreground">내가 타이타닉에 탑승했다면?</p>
             <form onSubmit={predictSurvival} className="mt-3 grid gap-3 text-sm">
