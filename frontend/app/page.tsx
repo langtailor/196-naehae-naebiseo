@@ -70,12 +70,12 @@ export default function HomePage() {
               />
             </div>
             <div className="flex flex-1 flex-col items-start px-[18px] pt-2 pb-6">
-              <div className="flex items-center gap-3 text-[11px]">
+              <div className="flex items-center self-center gap-3 text-[11px]">
                 <Image src="/images/타이타닉/titanic-icon.png" alt="" width={48} height={48} className="-mx-3" />
                 <span className="font-bold">머신러닝</span>
                 <span className="text-neutral-500">실습 프로젝트</span>
               </div>
-              <h3 className="text-lg font-bold tracking-tight">타이타닉 전략패턴</h3>
+              <h3 className="self-center text-lg font-bold tracking-tight">타이타닉 전략패턴</h3>
               <p className="mt-2 text-[13px] leading-[22px] break-keep text-neutral-500">
                 타이타닉 승객의 정보를 바꿔 생존 여부를 모의 예측하고, 머신러닝 모델별 정확도를 비교해 보세요.
               </p>
