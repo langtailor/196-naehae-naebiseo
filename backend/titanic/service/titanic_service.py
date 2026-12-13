@@ -3,11 +3,27 @@ from pathlib import Path
 from statistics import median, quantiles
 from typing import Union
 
-from ..model.titanic_model import ColumnDiagnosis, PreprocessingResult, PreprocessingRules, TrainPage
+from ..model.titanic_model import ColumnDiagnosis, PreprocessingResult, PreprocessingRules, Scale, TrainPage
 
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PAGE_SIZE = 20
+
+# The scale describes what each value represents, independently of its storage type.
+MEASUREMENT_SCALES: dict[str, Scale] = {
+    "PassengerId": "nominal",
+    "Survived": "nominal",
+    "Pclass": "ordinal",
+    "Name": "nominal",
+    "Sex": "nominal",
+    "Age": "ratio",
+    "SibSp": "ratio",
+    "Parch": "ratio",
+    "Ticket": "nominal",
+    "Fare": "ratio",
+    "Cabin": "nominal",
+    "Embarked": "nominal",
+}
 
 
 def read_train() -> list[dict[str, str]]:
@@ -59,8 +75,10 @@ class TitanicService:
                 data_type = "integer"
             else:
                 data_type = "text"
-            item = ColumnDiagnosis(column=column, data_type=data_type, missing_count=missing,
-                                   missing_percent=round(100 * missing / len(rows), 2))
+            item = ColumnDiagnosis(
+                column=column, data_type=data_type, measurement_scale=MEASUREMENT_SCALES[column],
+                missing_count=missing, missing_percent=round(100 * missing / len(rows), 2),
+            )
             if data_type == "decimal" and len(values) >= 2:
                 numbers = [float(value) for value in values]
                 q1, _, q3 = quantiles(numbers, n=4, method="inclusive")
@@ -84,10 +102,15 @@ class TitanicService:
         features = [key for key in candidates if key not in omitted]
         excluded = [key for key in candidates if key in omitted]
         rules = PreprocessingRules(
+            pclass_scale=rules.pclass_scale,
             Age=rules.Age if "Age" in features else "keep",
             Cabin="exclude" if "Cabin" in omitted else "keep",
             excluded_columns=excluded,
         )
+        feature_scales = {key: MEASUREMENT_SCALES[key] for key in features}
+        if "Pclass" in feature_scales:
+            feature_scales["Pclass"] = rules.pclass_scale
+
         age_median = None
         if rules.Age == "median":
             age_median = median(float(row["Age"]) for row in rows if row["Age"].strip())
@@ -102,6 +125,7 @@ class TitanicService:
             processed.append(row)
         return PreprocessingResult(
             rules=rules, rows=processed, feature_columns=features, excluded_columns=excluded,
+            feature_scales=feature_scales,
             before_count=len(rows), after_count=len(processed), filled_count=len(changed_indices),
             changed_indices=changed_indices, age_median=age_median,
             changed_ids=[rows[i]["PassengerId"] for i in changed_indices] if "PassengerId" in features else [],

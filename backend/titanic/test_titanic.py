@@ -91,3 +91,29 @@ class TitanicTests(unittest.TestCase):
         for invalid in (features, ["Survived"], ["unknown"]):
             response = self.client.post("/titanic/preprocess", json={"excluded_columns": invalid})
             self.assertEqual(response.status_code, 422)
+
+    def test_measurement_scales_and_analysis_choice(self):
+        columns = self.client.get("/titanic/diagnosis").json()
+        scales = {item["column"]: item["measurement_scale"] for item in columns}
+        self.assertEqual(set(scales), set(self.original[0]))
+        self.assertEqual(scales["Pclass"], "ordinal")
+        for name in ["Age", "SibSp", "Parch", "Fare"]:
+            self.assertEqual(scales[name], "ratio")
+        for name in ["PassengerId", "Survived", "Name", "Sex", "Ticket", "Cabin", "Embarked"]:
+            self.assertEqual(scales[name], "nominal")
+
+        default = self.client.post("/titanic/preprocess", json={}).json()
+        self.assertEqual(default["feature_scales"]["Pclass"], "ordinal")
+        rules = {"pclass_scale": "nominal", "excluded_columns": ["Name"]}
+        result = self.client.post("/titanic/preprocess", json=rules).json()
+        self.assertEqual(result["feature_scales"]["Pclass"], "nominal")
+        self.assertEqual(set(result["feature_scales"]), set(result["feature_columns"]))
+        self.assertNotIn("Survived", result["feature_scales"])
+        self.assertEqual(result["changed_indices"], [])
+        self.assertEqual([r["Pclass"] for r in result["rows"]], [r["Pclass"] for r in self.original])
+        rules["excluded_columns"] = ["Pclass"]
+        excluded = self.client.post("/titanic/preprocess", json=rules).json()
+        self.assertNotIn("Pclass", excluded["feature_scales"])
+        for invalid in ("interval", "ratio"):
+            response = self.client.post("/titanic/preprocess", json={"pclass_scale": invalid})
+            self.assertEqual(response.status_code, 422)

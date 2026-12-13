@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { FeatureScales, ScaleLabel, ScaleSettings, type ClassScale, type Scale } from "./titanic-scales";
 import { Choice, columnLabel, labels, PassengerTable, type Passenger } from "./titanic-tables";
 
 const types = { integer: "정수", decimal: "실수", text: "문자열" };
 const ageMethods = { keep: "유지", median: "중앙값으로 대체" };
 const recommendedExclusions = ["PassengerId", "Name", "Ticket", "Cabin"];
 const checkboxClass = "size-4 shrink-0 cursor-pointer accent-foreground disabled:cursor-default";
-type Rules = { Age: "keep" | "median"; excluded_columns: string[] };
+type Rules = { pclass_scale: ClassScale; Age: "keep" | "median"; excluded_columns: string[] };
 type Diagnosis = {
   column: string;
+  measurement_scale: Scale;
   data_type: keyof typeof types;
   missing_count: number;
   missing_percent: number;
@@ -26,6 +28,7 @@ type Result = {
   excluded_columns: string[];
   filled_count: number;
   feature_columns: string[];
+  feature_scales: Record<string, Scale>;
   changed_indices: number[];
   age_median: number | null;
 };
@@ -59,6 +62,7 @@ function Results({ result }: { result: Result }) {
           </div>
         ))}
       </dl>
+      <FeatureScales features={result.feature_scales} />
       {result.excluded_columns.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-muted-foreground">제외한 열</span>
@@ -87,7 +91,7 @@ function Results({ result }: { result: Result }) {
 export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
   const [diagnosis, setDiagnosis] = useState<Diagnosis[] | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [rules, setRules] = useState<Rules>({ Age: "keep", excluded_columns: [] });
+  const [rules, setRules] = useState<Rules>({ pclass_scale: "ordinal", Age: "keep", excluded_columns: [] });
   const [hideExcluded, setHideExcluded] = useState(false);
   const excluded = rules.excluded_columns;
   const selectedCount = (diagnosis?.length ?? 1) - 1 - excluded.length;
@@ -127,7 +131,7 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
 
   function edit() {
     if (!result) return;
-    setRules({ Age: result.rules.Age, excluded_columns: result.excluded_columns });
+    setRules({ pclass_scale: result.rules.pclass_scale, Age: result.rules.Age, excluded_columns: result.excluded_columns });
     setHideExcluded(false);
     setEditing(true);
     requestAnimationFrame(() => {
@@ -149,6 +153,14 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
               <p role="alert">진단 정보를 불러오지 못했습니다. <Button variant="link" onClick={() => { setLoadError(false); loadDiagnosis(); }}>다시 시도</Button></p>
             ) : !diagnosis ? <p role="status">데이터 진단 중…</p> : (
               <>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4">
+                  <div>
+                    <h3 className="font-semibold">측정 척도 · 명–서–등–비 (NOIR)</h3>
+                    <p className="mt-1 break-keep text-muted-foreground">원본에는 등간척도가 없습니다. 객실 등급은 분석 목적에 따라 순서를 반영하거나 그룹만 구분할 수 있습니다.</p>
+                  </div>
+                  <ScaleSettings value={rules.pclass_scale} excluded={excluded.includes("Pclass")} disabled={pending}
+                    onSave={pclass_scale => setRules({ ...rules, pclass_scale })} />
+                </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p aria-live="polite" className="text-muted-foreground tabular-nums">
                     전체 {diagnosis.length}개 · <strong className="text-foreground">선택 피처 {selectedCount}개</strong> · 제외 {excluded.length}개 · 정답 1개
@@ -167,12 +179,12 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
                   <table className="w-full text-left tabular-nums">
                     <caption className="sr-only">학습 데이터 진단</caption>
                     <thead className="bg-secondary/60 max-md:sr-only">
-                      <tr>{["사용", "컬럼", "자료형", "결측 건수·비율", "이상치 후보", "처리 방법"].map(text => (
+                      <tr>{["사용", "컬럼", "자료형", "측정 척도", "결측 건수·비율", "이상치 후보", "처리 방법"].map(text => (
                         <th key={text} scope="col" className="p-3 font-semibold whitespace-nowrap">{text}</th>
                       ))}</tr>
                     </thead>
                     <tbody>
-                      {diagnosis.map(({ column, data_type, missing_count, missing_percent, outlier_count, lower_bound, upper_bound }) => {
+                      {diagnosis.map(({ column, data_type, measurement_scale, missing_count, missing_percent, outlier_count, lower_bound, upper_bound }) => {
                         const omitted = excluded.includes(column);
                         if (omitted && hideExcluded) return null;
                         return (
@@ -192,6 +204,13 @@ export function TitanicPreprocessing({ onApplied }: { onApplied: () => void }) {
                               )}
                             </th>
                             <td className="text-muted-foreground">{types[data_type]}</td>
+                            <td>
+                              <span className="md:hidden">측정 척도 · </span>
+                              <ScaleLabel scale={measurement_scale} />
+                              {column === "Pclass" && !omitted && rules.pclass_scale === "nominal" && (
+                                <span className="block text-xs font-medium">분석 시 명목</span>
+                              )}
+                            </td>
                             <td><span className="md:hidden">결측 </span>{missing_count}건 · {missing_percent}%</td>
                             <td>
                               <span className="md:hidden">이상치 후보 </span>{outlier_count === null ? "—" : `${outlier_count}건`}

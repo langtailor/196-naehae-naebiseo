@@ -3,9 +3,13 @@ from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 
+Scale = Literal["nominal", "ordinal", "interval", "ratio"]
+
+
 class PreprocessingRules(BaseModel):
     model_config = ConfigDict(extra="forbid")
     Age: Literal["keep", "median"] = "keep"
+    pclass_scale: Literal["ordinal", "nominal"] = "ordinal"
     excluded_columns: list[str] = Field(default_factory=list)
     # Keep accepting requests from the original Cabin dropdown.
     Cabin: Literal["keep", "exclude"] = "keep"
@@ -13,6 +17,7 @@ class PreprocessingRules(BaseModel):
 
 class ColumnDiagnosis(BaseModel):
     column: str
+    measurement_scale: Scale
     data_type: Literal["integer", "decimal", "text"]
     missing_count: int
     missing_percent: float
@@ -32,6 +37,7 @@ class PreprocessingResult(BaseModel):
     rules: PreprocessingRules
     rows: list[dict[str, str]]
     feature_columns: list[str]
+    feature_scales: dict[str, Scale]
     excluded_columns: list[str]
     before_count: int
     after_count: int
