@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
+import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -141,7 +142,8 @@ export function TitanicDashboard() {
   }
 
   return (
-    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pt-4 pb-6">
+    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pb-6">
+      <DetailBreadcrumb title="타이타닉" />
       <TitanicHero current={current} onSelect={setCurrent} />
       <section
         aria-labelledby="titanic-dashboard-title"
