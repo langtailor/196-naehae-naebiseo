@@ -3,7 +3,7 @@
   align-items: center;
   gap: 8px;
   width: min(1240px, 100% - 96px);
-  min-height: 98px;
+  min-height: calc(var(--site-header-height) - 1px); /* Header bottom border */
   margin-inline: auto;
   font-family: Inter, Pretendard, "Noto Sans KR", Arial, sans-serif;
   font-synthesis: none;

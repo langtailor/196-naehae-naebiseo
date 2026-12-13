@@ -6,6 +6,8 @@
 
 :root {
   color-scheme: light;
+  --site-header-height: 99px;
+  --content-min-height: calc(100dvh - var(--site-header-height));
   --background: #f7f7f7;
   --foreground: #171717;
   --card: var(--background);

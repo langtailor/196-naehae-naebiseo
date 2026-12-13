@@ -145,7 +145,7 @@ export function TitanicDashboard() {
       <TitanicHero current={current} onSelect={setCurrent} />
       <section
         aria-labelledby="titanic-dashboard-title"
-        className="mt-6 rounded-3xl border border-border bg-card p-4 text-foreground sm:p-5"
+        className="mt-6 min-h-(--content-min-height) rounded-3xl border border-border bg-card p-4 text-foreground sm:p-5"
       >
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <div className="flex items-center gap-3">

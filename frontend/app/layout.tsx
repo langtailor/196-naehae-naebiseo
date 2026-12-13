@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="flex min-h-svh flex-col">
         <SiteNavigation />
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div className="flex min-h-(--content-min-height) flex-col">{children}</div>
         <SiteFooter />
       </body>
     </html>
