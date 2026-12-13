@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { MemberChat } from "@/components/chat";
 import { HomeFooter } from "@/components/home-footer";
 import hero from "@/public/logo/langkeep_education_hero.png";
@@ -54,28 +55,41 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="mt-12 grid justify-items-center gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            <Link
-              href="/titanic"
-              className="group flex w-60 flex-col items-center rounded-2xl px-2.5 pb-4 transition duration-200 hover:bg-background hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 dark:hover:bg-white/5"
-            >
-              <h3 className="flex items-center text-base font-bold group-hover:text-primary">
-                <Image src="/images/타이타닉/titanic-icon.png" alt="" width={72} height={72} />
-                타이타닉 전략패턴
-              </h3>
+          <Link
+            href="/titanic"
+            className="group mx-auto mt-12 flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-[14px] bg-[#ededed] text-left transition duration-200 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 lg:ml-0 dark:bg-[#303030]"
+          >
+            <div className="bg-[#eaeaea] dark:bg-neutral-300">
               <Image
                 src="/images/타이타닉/titanic-line-art.webp"
                 alt=""
-                width={220}
-                height={124}
-                className="rounded-lg grayscale"
+                width={880}
+                height={495}
+                sizes="(max-width: 429px) calc(100vw - 32px), 397px"
+                className="w-full mix-blend-multiply grayscale"
               />
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                타이타닉 승객의 생존 여부 예측<br />
-                머신러닝 모델별 정확도 비교
+            </div>
+            <div className="flex flex-1 flex-col items-start px-[18px] pt-2 pb-6">
+              <div className="flex items-center gap-3 text-[11px]">
+                <Image src="/images/타이타닉/titanic-icon.png" alt="" width={48} height={48} className="-mx-3" />
+                <span className="font-bold">머신러닝</span>
+                <span className="text-muted-foreground">실습 프로젝트</span>
+              </div>
+              <h3 className="text-lg font-bold tracking-tight">타이타닉 전략패턴</h3>
+              <p className="mt-2 text-[13px] leading-[22px] break-keep text-muted-foreground">
+                타이타닉 승객의 정보를 바꿔 생존 여부를 모의 예측하고, 머신러닝 모델별 정확도를 비교해 보세요.
               </p>
-            </Link>
-          </div>
+              <ul className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                {["승객 데이터", "생존 예측", "모델 비교"].map((tag) => (
+                  <li key={tag} className="rounded bg-background px-2 py-1">{tag}</li>
+                ))}
+              </ul>
+              <span className="mt-auto flex items-center gap-2 pt-6 text-[13px] font-semibold underline underline-offset-2">
+                프로젝트 상세보기
+                <ArrowRight aria-hidden="true" className="size-3.5 transition-transform motion-safe:group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         </section>
         <MemberChat />
       </main>
