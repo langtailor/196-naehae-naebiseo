@@ -57,9 +57,9 @@ export default function HomePage() {
           </div>
           <Link
             href="/titanic"
-            className="group mx-auto mt-12 flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-[14px] bg-[#ededed] text-left transition duration-200 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 lg:ml-0 dark:bg-[#303030]"
+            className="group mx-auto mt-12 flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-[14px] bg-white text-left text-[#171717] transition duration-200 hover:bg-[#ededed] hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 lg:ml-0"
           >
-            <div className="bg-[#eaeaea] dark:bg-neutral-300">
+            <div className="bg-white transition-colors duration-200 group-hover:bg-[#eaeaea]">
               <Image
                 src="/images/타이타닉/titanic-line-art.webp"
                 alt=""
@@ -73,15 +73,15 @@ export default function HomePage() {
               <div className="flex items-center gap-3 text-[11px]">
                 <Image src="/images/타이타닉/titanic-icon.png" alt="" width={48} height={48} className="-mx-3" />
                 <span className="font-bold">머신러닝</span>
-                <span className="text-muted-foreground">실습 프로젝트</span>
+                <span className="text-neutral-500">실습 프로젝트</span>
               </div>
               <h3 className="text-lg font-bold tracking-tight">타이타닉 전략패턴</h3>
-              <p className="mt-2 text-[13px] leading-[22px] break-keep text-muted-foreground">
+              <p className="mt-2 text-[13px] leading-[22px] break-keep text-neutral-500">
                 타이타닉 승객의 정보를 바꿔 생존 여부를 모의 예측하고, 머신러닝 모델별 정확도를 비교해 보세요.
               </p>
               <ul className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
                 {["승객 데이터", "생존 예측", "모델 비교"].map((tag) => (
-                  <li key={tag} className="rounded bg-background px-2 py-1">{tag}</li>
+                  <li key={tag} className="rounded bg-[#f7f7f7] px-2 py-1">{tag}</li>
                 ))}
               </ul>
               <span className="mt-auto flex items-center gap-2 pt-6 text-[13px] font-semibold underline underline-offset-2">
