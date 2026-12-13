@@ -90,7 +90,7 @@ function TitanicHero({ current, onSelect }: { current: Step; onSelect: (step: St
                         onSelect(step);
                         event.currentTarget.closest("nav")?.scrollIntoView({ block: "start" });
                       }}
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-2 text-sm text-muted-foreground hover:bg-neutral-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground aria-[current=step]:bg-neutral-200 aria-[current=step]:font-semibold aria-[current=step]:text-foreground sm:min-h-10 dark:hover:bg-neutral-700 dark:aria-[current=step]:bg-neutral-600"
+                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-2xl px-2 text-sm text-muted-foreground hover:bg-neutral-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground aria-[current=step]:bg-neutral-200 aria-[current=step]:font-semibold aria-[current=step]:text-foreground sm:min-h-10 dark:hover:bg-neutral-700 dark:aria-[current=step]:bg-neutral-600"
                     >
                       <span className="tabular-nums">{step.number}</span>
                       {step.title}
@@ -145,7 +145,7 @@ export function TitanicDashboard() {
       <TitanicHero current={current} onSelect={setCurrent} />
       <section
         aria-labelledby="titanic-dashboard-title"
-        className="mt-6 min-h-(--content-min-height) rounded-3xl border border-border bg-card p-4 text-foreground sm:p-5"
+        className="mt-6 min-h-(--content-min-height) rounded-2xl border border-border bg-card p-4 text-foreground sm:p-5"
       >
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <div className="flex items-center gap-3">
@@ -246,7 +246,7 @@ export function TitanicDashboard() {
               <Button type="submit" size="lg" className="h-11 rounded-xl bg-foreground font-semibold text-background hover:bg-foreground/85">
                 생존 예측하기
               </Button>
-              <output className="grid gap-1 rounded-xl border border-border bg-card p-3 text-center">
+              <output className="grid gap-1 rounded-2xl border border-border bg-card p-3 text-center">
                 <span className="text-muted-foreground">{survived === null ? "예측 결과 예시" : "모의 예측 결과"}</span>
                 <strong className="text-2xl text-foreground">
                   {survived === false ? "생존하지 못함" : "생존"}

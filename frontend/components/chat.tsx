@@ -67,7 +67,7 @@ function Chat() {
               className={cn(
                 "leading-relaxed whitespace-pre-wrap",
                 mine
-                  ? "mt-6 mb-3 ml-auto w-fit max-w-[80%] rounded-xl bg-secondary px-3 py-2"
+                  ? "mt-6 mb-3 ml-auto w-fit max-w-[80%] rounded-2xl bg-secondary px-3 py-2"
                   : "mb-6",
               )}
             >

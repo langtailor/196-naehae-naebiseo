@@ -60,7 +60,7 @@ export function SiteNavigation() {
             sideOffset={12}
             collisionPadding={8}
             aria-label="도구 런처"
-            className="grid w-[min(21rem,calc(100vw-1rem))] grid-cols-3 rounded-2xl px-0 py-1.5"
+            className="grid w-[min(21rem,calc(100vw-1rem))] grid-cols-3 px-0 py-1.5"
           >
             <PopoverClose asChild>
               {loggedIn ? (

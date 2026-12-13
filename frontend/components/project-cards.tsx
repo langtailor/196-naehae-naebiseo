@@ -38,7 +38,7 @@ export function ProjectCards() {
       {projects.map((project) => (
         <article
           key={project.title}
-          className="group relative flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-[14px] bg-white text-left text-[#171717] transition duration-200 hover:bg-[#ededed] hover:shadow-lg focus-within:ring-2 focus-within:ring-ring motion-safe:hover:-translate-y-1"
+          className="group relative flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-2xl bg-white text-left text-[#171717] transition duration-200 hover:bg-[#ededed] hover:shadow-lg focus-within:ring-2 focus-within:ring-ring motion-safe:hover:-translate-y-1"
         >
           <div className="relative bg-white transition-colors duration-200 group-hover:bg-[#eaeaea]">
             <Image
@@ -81,7 +81,7 @@ export function ProjectCards() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogTitle>{project.title}</DialogTitle>
-                  <Image src={project.image} alt="" width={880} height={495} className="rounded-lg" />
+                  <Image src={project.image} alt="" width={880} height={495} className="rounded-2xl" />
                   <DialogDescription className="leading-relaxed break-keep">
                     자미두수의 12궁 명반을 읽어 보는 실습입니다. 같은 생년월일에 태어난 시간을 다르게 설정해 별의 위치와 궁별 해석을 비교해 볼 수 있도록 준비하고 있어요.
                   </DialogDescription>
