@@ -59,7 +59,10 @@ export default function HomePage() {
               href="/titanic"
               className="group flex w-60 flex-col items-center rounded-2xl px-2.5 pb-4 transition duration-200 hover:bg-background hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 dark:hover:bg-white/5"
             >
-              <Image src="/images/타이타닉/titanic-icon.png" alt="" width={72} height={72} />
+              <h3 className="flex items-center text-base font-bold group-hover:text-primary">
+                <Image src="/images/타이타닉/titanic-icon.png" alt="" width={72} height={72} />
+                타이타닉 전략패턴
+              </h3>
               <Image
                 src="/images/타이타닉/titanic-line-art.webp"
                 alt=""
@@ -67,8 +70,7 @@ export default function HomePage() {
                 height={124}
                 className="rounded-lg grayscale"
               />
-              <h3 className="mt-3 text-base font-bold group-hover:text-primary">타이타닉</h3>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">
                 타이타닉 승객의 생존 여부 예측<br />
                 머신러닝 모델별 정확도 비교
               </p>
