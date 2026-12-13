@@ -42,7 +42,7 @@ export function SiteNavigation() {
   }
 
   return (
-    <header className="border-b border-border bg-background">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <nav aria-label="상단 네비게이션" className={`container ${styles.navigation}`}>
         <Link href="/" aria-label="내비서 AI 에이전트 홈" className={styles.brand}>
           <Image src="/logo/langtailor-logo.webp" alt="" width={52} height={54} unoptimized />
