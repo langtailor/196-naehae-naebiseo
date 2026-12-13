@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MemberChat } from "@/components/chat";
 import { HomeFooter } from "@/components/home-footer";
 import hero from "@/public/logo/langkeep_education_hero.png";
@@ -33,6 +34,46 @@ export default function HomePage() {
             <br className="hidden sm:block" />
             내비서가 정해진 시간에 실행하고 결과를 알려드려요.
           </p>
+        </section>
+        <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28">
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+            <Image
+              src="/images/타이타닉/eab7c-teaching-taylor.webp"
+              alt=""
+              width={96}
+              height={128}
+              className="w-20 sm:w-24"
+            />
+            <div className="break-keep">
+              <h2 id="features-title" className="text-2xl font-bold tracking-tight sm:text-4xl">
+                내비서가 할 수 있는 일
+              </h2>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                내비서의 기능을 직접 체험해 보세요.<br />
+                카드를 선택하면 예시 데이터로 바로 시작할 수 있어요.
+              </p>
+            </div>
+          </div>
+          <div className="mt-12 grid justify-items-center gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <Link
+              href="/titanic"
+              className="group flex w-60 flex-col items-center rounded-2xl px-2.5 pb-4 transition duration-200 hover:bg-background hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1 dark:hover:bg-white/5"
+            >
+              <Image src="/images/타이타닉/titanic-icon.png" alt="" width={72} height={72} />
+              <Image
+                src="/images/타이타닉/titanic-line-art.webp"
+                alt=""
+                width={220}
+                height={124}
+                className="rounded-lg grayscale"
+              />
+              <h3 className="mt-3 text-base font-bold group-hover:text-primary">타이타닉</h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                타이타닉 승객의 생존 여부 예측<br />
+                머신러닝 모델별 정확도 비교
+              </p>
+            </Link>
+          </div>
         </section>
         <MemberChat />
       </main>

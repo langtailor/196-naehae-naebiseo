@@ -8,7 +8,6 @@ import { Grid2X2, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import titanicIcon from "@/public/logo/titanic-icon.png";
 import sajuIcon from "@/public/logo/saju-icon.png";
 
 const launcherItemClass = "group flex flex-col items-center rounded-xl py-2 text-[11px] font-medium leading-4";
@@ -79,7 +78,7 @@ export function SiteNavigation() {
             </PopoverClose>
             <PopoverClose asChild>
               <Link href="/titanic" className={launcherItemClass}>
-                <Image src={titanicIcon} alt="" sizes="68px" className={`${launcherIconClass} size-12`} />
+                <Image src="/images/타이타닉/titanic-icon.png" alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
                 타이타닉
               </Link>
             </PopoverClose>
