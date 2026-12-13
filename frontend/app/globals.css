@@ -8,7 +8,7 @@
   color-scheme: light;
   --background: #f7f7f7;
   --foreground: #171717;
-  --card: #ffffff;
+  --card: var(--background);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -32,7 +32,7 @@
   color-scheme: dark;
   --background: #242424;
   --foreground: #f5f5f5;
-  --card: #2e2e2e;
+  --card: var(--background);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -81,6 +81,7 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
     @apply bg-background text-foreground;
   }

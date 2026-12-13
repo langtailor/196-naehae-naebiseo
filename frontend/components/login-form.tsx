@@ -48,7 +48,7 @@ export function LoginForm() {
   if (loggedIn) return null;
 
   return (
-    <main className="grid min-h-svh place-items-center bg-muted/40 p-5">
+    <main className="grid min-h-svh place-items-center bg-background p-5">
       <form className="grid w-full max-w-sm gap-3 rounded-2xl border bg-card p-7 shadow-sm" onSubmit={submit}>
         <h1 className="text-2xl font-semibold">내비서 로그인</h1>
         <p className="mb-2 text-sm text-muted-foreground">등록된 이메일로 로그인하세요.</p>
