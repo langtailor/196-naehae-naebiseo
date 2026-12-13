@@ -18,7 +18,7 @@ const groups = [
       ["랭쿡", "https://langcook.com/", "랭쿡-쓰레드.webp"],
       ["랭킵", "https://langkeep.com/", "랭킵-옷핀.webp"],
       ["랭폴더", "https://langfolder.com/", "랭폴더-줄자.webp"],
-      ["랭퀀트", "https://langstock.com/", "랭퀀트-과녁.webp"],
+      ["랭퀀트", "https://langquants.com/", "랭퀀트-과녁.webp"],
     ],
   },
   {
