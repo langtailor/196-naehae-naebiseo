@@ -42,23 +42,23 @@ export function SiteNavigation() {
 
   return (
     <header className="border-b border-border bg-background font-sans">
-      <nav aria-label="상단 네비게이션" className="mx-auto flex min-h-16 w-[calc(100%-2rem)] max-w-[70rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
-        <Button asChild variant="ghost" className="h-auto gap-3 px-2 py-1">
-          <Link href="/" aria-label="내비서 홈">
+      <nav aria-label="상단 네비게이션" className="mx-auto flex min-h-16 w-[calc(100%-2rem)] max-w-[70rem] flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 sm:gap-x-4">
+        <Button asChild variant="ghost" className="h-auto gap-1.5 px-0 py-1 sm:gap-3 sm:px-2">
+          <Link href="/" aria-label="내비서 AI 에이전트 홈">
             <Image
               src="/logo/langtailor-logo.webp"
               alt=""
               width={256}
               height={265}
               unoptimized
-              className="size-11 shrink-0 object-contain"
+              className="size-8 shrink-0 object-contain sm:size-11"
             />
-            <span className="grid size-11 shrink-0 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
-              내비서
+            <span className="text-sm font-bold tracking-tight text-foreground sm:text-2xl lg:text-[40px] lg:leading-[44px]">
+              내비서 AI 에이전트
             </span>
           </Link>
         </Button>
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <Popover>
             <PopoverTrigger asChild>
               <Button type="button" variant="outline" size="icon" className="rounded-full" aria-label="도구 런처" title="도구 런처">
