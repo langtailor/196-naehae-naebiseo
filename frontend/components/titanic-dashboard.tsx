@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { Button } from "@/components/ui/button";
@@ -28,10 +29,10 @@ const CONTENTS = [
 ];
 
 const DATA_SUMMARY = [
-  { label: "학습 데이터", key: "count", unit: "명" },
-  { label: "테스트 데이터", key: "test_count", unit: "명" },
-  { label: "학습 데이터 생존자", key: "survivor_count", unit: "명" },
-  { label: "학습 데이터 생존율", key: "survival_rate", unit: "%" },
+  { label: "학습 데이터", key: "count", unit: "명", href: null },
+  { label: "테스트 데이터", key: "test_count", unit: "명", href: "/titanic/test" },
+  { label: "학습 데이터 생존자", key: "survivor_count", unit: "명", href: "/titanic/survivors" },
+  { label: "학습 데이터 생존율", key: "survival_rate", unit: "%", href: null },
 ] as const;
 type TitanicSummary = Record<(typeof DATA_SUMMARY)[number]["key"], number>;
 const MODEL_ACCURACY = [
@@ -178,7 +179,7 @@ export function TitanicDashboard() {
             <h2 tabIndex={-1} id="exploration" className="mb-4 scroll-mt-[calc(var(--site-header-height)+16px)] text-xl font-bold">01 데이터 탐색</h2>
             {summaryError && <p role="alert" className="mb-3 text-sm text-destructive">타이타닉 데이터 요약을 불러오지 못했습니다.</p>}
             <div aria-label="타이타닉 데이터 요약" role="group" aria-busy={!summary && !summaryError} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {DATA_SUMMARY.map(({ label, key, unit }) => {
+              {DATA_SUMMARY.map(({ label, key, unit, href }) => {
                 const content = (
                   <>
                     <span className="block text-sm text-muted-foreground">{label}</span>
@@ -192,6 +193,11 @@ export function TitanicDashboard() {
                     {content}
                     <ChevronDown aria-hidden="true" className={`absolute top-3 right-2 size-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
                   </button>
+                ) : summary && href ? (
+                  <Link key={key} href={href} aria-label={`${label} ${summary[key]}${unit} 목록 보기`}
+                    className="rounded-2xl border bg-muted p-3 hover:bg-secondary/40 focus-visible:outline-2">
+                    {content}
+                  </Link>
                 ) : <div key={key} className="rounded-2xl border bg-muted p-3">{content}</div>;
               })}
             </div>

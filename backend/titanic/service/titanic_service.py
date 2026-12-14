@@ -46,6 +46,19 @@ class TitanicService:
             "survival_rate": round(survivor_count * 100 / count, 2) if count else 0.0,
         }
 
+    def get_train_passengers(self) -> list[dict[str, Union[int, float, str, bool, None]]]:
+        return [
+            {
+                "passenger_id": int(row["PassengerId"]),
+                "name": row["Name"],
+                "gender": row["Sex"],
+                "age": float(row["Age"]) if row["Age"] else None,
+                "pclass": int(row["Pclass"]),
+                "survived": row["Survived"] == "1",
+            }
+            for row in read_train()
+        ]
+
     def train_page(self, column: str, query: str, missing: bool, page: int) -> TrainPage:
         rows = read_train()
         if column and column not in rows[0]:

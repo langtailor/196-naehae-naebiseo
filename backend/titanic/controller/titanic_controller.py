@@ -23,6 +23,16 @@ def get_train(column: str = "", query: str = "", missing: bool = False,
         raise HTTPException(status_code=422, detail="검색할 열을 확인해 주세요.") from error
 
 
+@router.get("/test")
+def get_test_passengers():
+    return None
+
+
+@router.get("/survivors")
+def get_survivors():
+    return None
+
+
 @router.get("/diagnosis")
 def get_diagnosis() -> list[ColumnDiagnosis]:
     return service.diagnose()
