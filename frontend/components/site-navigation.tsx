@@ -82,9 +82,9 @@ export function SiteNavigation() {
               )}
             </PopoverClose>
             <PopoverClose asChild>
-              <Link href="/titanic" className={launcherItemClass}>
+              <Link href="/feature" className={launcherItemClass}>
                 <Image src="/images/타이타닉/titanic-icon.png" alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
-                타이타닉
+                피처 작업
               </Link>
             </PopoverClose>
             <div className={launcherItemClass}>
