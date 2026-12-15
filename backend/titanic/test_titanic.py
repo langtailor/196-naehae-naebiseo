@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from .controller.titanic_controller import router
-from .service.titanic_service import read_train
+from .service.extract_service import read_train
 
 
 class TitanicTests(unittest.TestCase):

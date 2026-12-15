@@ -2,23 +2,29 @@ from typing import Union
 
 from fastapi import APIRouter, HTTPException, Query
 
-from ..model.titanic_model import ColumnDiagnosis, PreprocessingResult, PreprocessingRules, TrainPage
-from ..service.titanic_service import TitanicService
+from ..model.processing_model import ColumnDiagnosis, PreprocessingResult, PreprocessingRules, TrainPage
+from ..service.extract_service import DataSourceError, ExtractService
 
 router = APIRouter(prefix="/titanic")
-service = TitanicService()
+extract_service = ExtractService()
+DATA_ERROR_DETAIL = "타이타닉 데이터를 읽을 수 없습니다."
 
 
 @router.get("")
 def get_titanic() -> dict[str, Union[int, float]]:
-    return service.extract_train_data()
+    try:
+        return extract_service.extract_train_data()
+    except DataSourceError as error:
+        raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
 
 
 @router.get("/train")
 def get_train(column: str = "", query: str = "", missing: bool = False,
               page: int = Query(1, ge=1)) -> TrainPage:
     try:
-        return service.train_page(column, query, missing, page)
+        return extract_service.train_page(column, query, missing, page)
+    except DataSourceError as error:
+        raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
     except ValueError as error:
         raise HTTPException(status_code=422, detail="검색할 열을 확인해 주세요.") from error
 
@@ -35,12 +41,17 @@ def get_survivors():
 
 @router.get("/diagnosis")
 def get_diagnosis() -> list[ColumnDiagnosis]:
-    return service.diagnose()
+    try:
+        return extract_service.diagnose()
+    except DataSourceError as error:
+        raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
 
 
 @router.post("/preprocess")
 def preprocess(rules: PreprocessingRules) -> PreprocessingResult:
     try:
-        return service.preprocess(rules)
+        return extract_service.preprocess(rules)
+    except DataSourceError as error:
+        raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
     except ValueError as error:
         raise HTTPException(status_code=422, detail="분석에 사용할 피처를 확인해 주세요.") from error
