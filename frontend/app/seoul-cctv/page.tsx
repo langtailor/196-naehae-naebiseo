@@ -7,6 +7,7 @@ import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { DataExploration } from "./data-exploration";
 import { CollectionCards } from "./collection-cards";
 import { ProjectArchitecture } from "./project-architecture";
+import { DesignPatterns } from "./design-patterns";
 import { ProjectHero } from "@/components/project-hero";
 
 const steps = [
@@ -23,8 +24,9 @@ const steps = [
     guide: "같은 연도의 자료를 골라 자치구명을 맞춰 보세요. 경찰서 관할과 자치구 경계가 다르면 별도로 집계하고, 값이 비어 있는 지역은 0건인 지역과 구분하세요.",
   },
   { id: "architecture", number: "04", title: "프로젝트 아키텍처" },
+  { id: "patterns", number: "05", title: "추천 디자인 패턴" },
   {
-    id: "comparison", number: "05", title: "자치구별 지표 비교",
+    id: "comparison", number: "06", title: "자치구별 지표 비교",
     cards: [
       ["CCTV 밀도", "인구 1천 명당"],
       ["범죄 발생", "인구 1만 명당"],
@@ -34,7 +36,7 @@ const steps = [
     guide: "자치구별 CCTV 대수를 인구로 나눈 뒤 1,000을 곱해 비교해 보세요. 설치 대수와 범죄 발생 건수가 함께 변하더라도 두 지표만으로 인과관계를 판단할 수는 없습니다.",
   },
   {
-    id: "mapping", number: "06", title: "Folium 지도 시각화",
+    id: "mapping", number: "07", title: "Folium 지도 시각화",
     cards: [
       ["경계 데이터", "GeoJSON"],
       ["연결 기준", "자치구 코드"],
@@ -90,6 +92,8 @@ export default function SeoulCctvPage() {
               <DataExploration />
             ) : step.id === "architecture" ? (
               <ProjectArchitecture />
+            ) : step.id === "patterns" ? (
+              <DesignPatterns />
             ) : (
               <>
                 <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
