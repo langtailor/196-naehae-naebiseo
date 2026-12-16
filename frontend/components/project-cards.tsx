@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 
 const projects = [
   {
-    title: "타이타닉 전략패턴",
+    title: "내가 1912년에 타이타닉에 탑승했다면 살아남았을까?",
     category: "머신러닝",
     image: "/images/타이타닉/titanic-line-art.webp",
     icon: "/images/타이타닉/titanic-icon.png",

@@ -36,7 +36,7 @@ export function ProjectCard({
           <span aria-hidden="true">·</span>
           <span className="text-neutral-500">{source}</span>
         </div>
-        <h3 className="self-center text-center text-lg font-bold tracking-tight break-keep">{title}</h3>
+        <h3 className="self-center text-center text-lg font-bold tracking-tight text-balance break-keep">{title}</h3>
         <p className="mt-2 text-[13px] leading-[22px] break-keep text-neutral-500">{description}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
           {tags.map((tag) => (
