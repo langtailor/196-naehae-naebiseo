@@ -3,6 +3,7 @@ import csv
 
 import pandas as pd
 
+from ..model.processing_model import LearningResult, StrategyScore
 from ..model.titanic_model import TitanicModel
 from .extract_service import read_train, read_csv
 
@@ -89,6 +90,26 @@ class TitanicService:
             strategy.name: float(strategy.execute(self.train, self.label))
             for strategy in strategies
         }
+
+    def evaluate_strategies(self) -> LearningResult:
+        """Score all strategies and compare them with the majority-class baseline."""
+        self.preprocess()
+        scores = self.learning()
+        baseline_accuracy = float(self.label.value_counts(normalize=True).max())
+
+        return LearningResult(
+            baseline_accuracy=round(baseline_accuracy, 4),
+            scores=[
+                StrategyScore(
+                    strategy=name,
+                    accuracy=round(accuracy, 4),
+                    baseline_diff=round(accuracy - baseline_accuracy, 3),
+                )
+                for name, accuracy in sorted(
+                    scores.items(), key=lambda item: item[1], reverse=True
+                )
+            ],
+        )
 
     def postprocessing(
         self, strategy: LearningStrategy | None = None

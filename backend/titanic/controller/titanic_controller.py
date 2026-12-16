@@ -2,11 +2,16 @@ from typing import Union
 
 from fastapi import APIRouter, HTTPException, Query
 
-from ..model.processing_model import ColumnDiagnosis, PreprocessingResult, PreprocessingRules, TrainPage
+from ..model.processing_model import (
+    ColumnDiagnosis, LearningResult, PredictRequest, PredictResponse, PreprocessingResult, PreprocessingRules, TrainPage,
+)
 from ..service.extract_service import DataSourceError, ExtractService
+from ..service.predict_service import PredictService
+from ..service.titanic_service import TitanicService
 
 router = APIRouter(prefix="/titanic")
 extract_service = ExtractService()
+predict_service = PredictService()
 DATA_ERROR_DETAIL = "타이타닉 데이터를 읽을 수 없습니다."
 
 
@@ -47,6 +52,14 @@ def get_diagnosis() -> list[ColumnDiagnosis]:
         raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
 
 
+@router.get("/learning")
+def get_learning() -> LearningResult:
+    try:
+        return TitanicService().evaluate_strategies()
+    except DataSourceError as error:
+        raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
+
+
 @router.post("/preprocess")
 def preprocess(rules: PreprocessingRules) -> PreprocessingResult:
     try:
@@ -55,3 +68,11 @@ def preprocess(rules: PreprocessingRules) -> PreprocessingResult:
         raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
     except ValueError as error:
         raise HTTPException(status_code=422, detail="분석에 사용할 피처를 확인해 주세요.") from error
+    
+    
+@router.post("/predict")
+def predict(passenger: PredictRequest) -> PredictResponse:
+    try:
+        return predict_service.predict(passenger)
+    except DataSourceError as error:
+        raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error

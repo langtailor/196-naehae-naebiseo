@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { TrainExplorer } from "@/components/titanic-tables";
 import { TitanicPreprocessing } from "@/components/titanic-preprocessing";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import titanicHero from "@/assets/titanic-hero-pixel.png";
 
 const PROJECT_STEPS = [
@@ -35,12 +36,12 @@ const DATA_SUMMARY = [
   { label: "학습 데이터 생존율", key: "survival_rate", unit: "%", href: null },
 ] as const;
 type TitanicSummary = Record<(typeof DATA_SUMMARY)[number]["key"], number>;
-const MODEL_ACCURACY = [
-  { name: "Logistic Regression", accuracy: 79 },
-  { name: "Decision Tree", accuracy: 77 },
-  { name: "Random Forest", accuracy: 82 },
-  { name: "KNN", accuracy: 75 },
-];
+type StrategyScore = { strategy: string; accuracy: number; baseline_diff: number };
+type LearningResult = { baseline_accuracy: number; scores: StrategyScore[] };
+type LearningStatus = "idle" | "loading" | "done" | "error";
+const PCLASSES = [1, 2, 3] as const;
+type PredictRequest = { gender: "female" | "male"; age: number; pclass: (typeof PCLASSES)[number] };
+type PredictResponse = { survived: boolean; strategy: string };
 
 const fieldClass = "w-full rounded-xl bg-background text-base dark:bg-background";
 
@@ -108,9 +109,13 @@ export function TitanicDashboard() {
   const [hasResult, setHasResult] = useState(false);
   const [explorer, setExplorer] = useState<"initial" | "open" | "closed">("initial");
   const expanded = explorer === "open";
-  const [survived, setSurvived] = useState<boolean | null>(null);
+  const [prediction, setPrediction] = useState<PredictResponse | null>(null);
+  const [predicting, setPredicting] = useState(false);
+  const [predictError, setPredictError] = useState<string | null>(null);
   const [summary, setSummary] = useState<TitanicSummary | null>(null);
   const [summaryError, setSummaryError] = useState(false);
+  const [learning, setLearning] = useState<LearningResult | null>(null);
+  const [learningStatus, setLearningStatus] = useState<LearningStatus>("idle");
 
   useEffect(() => {
     let active = true;
@@ -129,8 +134,24 @@ export function TitanicDashboard() {
     return () => { active = false; };
   }, []);
 
+  function loadLearning() {
+    setLearningStatus("loading");
+    api<LearningResult>("/titanic/learning")
+      .then((data) => {
+        if (!data || !Number.isFinite(data.baseline_accuracy) || !Array.isArray(data.scores)) {
+          throw new Error("Invalid learning result");
+        }
+        setLearning(data);
+        setLearningStatus("done");
+      })
+      .catch(() => setLearningStatus("error"));
+  }
+
   function navigate(step: Step) {
     setCurrent(step);
+    if (step.id === "model" && (learningStatus === "idle" || learningStatus === "error")) {
+      loadLearning();
+    }
     requestAnimationFrame(() => {
       const section = document.getElementById(step.id);
       section?.focus({ preventScroll: true });
@@ -140,13 +161,30 @@ export function TitanicDashboard() {
 
   function predictSurvival(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const passenger = new FormData(event.currentTarget);
-    const age = Number(passenger.get("age"));
-    const cabin = passenger.get("cabin");
-    const isFemale = passenger.get("sex") === "female";
+    const form = new FormData(event.currentTarget);
+    const pclass = PCLASSES.find((value) => value === Number(form.get("pclass")));
+    if (pclass === undefined) {
+      setPredictError("객실 등급을 선택해 주세요.");
+      return;
+    }
+    const passenger: PredictRequest = {
+      gender: form.get("gender") === "male" ? "male" : "female",
+      age: Number(form.get("age")),
+      pclass,
+    };
 
-    // Preview the result states with a local rule until a model is connected.
-    setSurvived(age < 12 || (isFemale && cabin !== "3") || (cabin === "1" && age < 40));
+    setPredicting(true);
+    setPredictError(null);
+    api<PredictResponse>("/titanic/predict", passenger)
+      .then((data) => {
+        if (typeof data?.survived !== "boolean") throw new Error("Invalid prediction");
+        setPrediction(data);
+      })
+      .catch((error: unknown) => {
+        setPrediction(null);
+        setPredictError(error instanceof ApiError ? error.message : "생존 예측에 실패했습니다.");
+      })
+      .finally(() => setPredicting(false));
   }
 
   return (
@@ -211,20 +249,40 @@ export function TitanicDashboard() {
           <section id="model" tabIndex={-1} hidden={current.id !== "model"} aria-labelledby="model-accuracy-title" className="min-w-0 scroll-mt-[calc(var(--site-header-height)+16px)] rounded-2xl border border-border bg-muted p-4">
             <h2 className="mb-4 text-xl font-bold">04 모델 학습</h2>
             <h3 id="model-accuracy-title" className="text-lg font-bold">알고리즘 성능 비교</h3>
-            <p className="mt-1 text-sm text-muted-foreground">정확도 · 예시 데이터</p>
-            <ul className="mt-4 space-y-4">
-              {MODEL_ACCURACY.map(({ name, accuracy }) => (
-                <li key={name}>
-                  <div className="mb-1.5 flex justify-between gap-2 text-sm">
-                    <span>{name}</span>
-                    <span className="tabular-nums">{accuracy}%</span>
-                  </div>
-                  <div aria-hidden="true" className="h-2.5 rounded-full bg-border">
-                    <div className="h-full rounded-full bg-foreground" style={{ width: `${accuracy}%` }} />
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-1 text-sm text-muted-foreground">
+              5-fold 교차검증 정확도
+              {learning && ` · Baseline(다수 클래스) ${learning.baseline_accuracy.toFixed(4)}`}
+            </p>
+            {learningStatus === "loading" && <p role="status" className="mt-4 text-sm text-muted-foreground">알고리즘을 학습하고 있습니다…</p>}
+            {learningStatus === "error" && (
+              <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive">
+                모델 학습 결과를 불러오지 못했습니다.
+                <Button type="button" variant="outline" size="sm" onClick={loadLearning}>다시 시도</Button>
+              </div>
+            )}
+            {learning && (
+              <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card">
+                <Table className="tabular-nums">
+                  <TableCaption className="sr-only">전략별 정확도와 Baseline 대비 차이</TableCaption>
+                  <TableHeader className="bg-secondary/60">
+                    <TableRow>
+                      <TableHead scope="col" className="px-3">전략</TableHead>
+                      <TableHead scope="col" className="px-3 text-right">정확도</TableHead>
+                      <TableHead scope="col" className="px-3 text-right">Baseline 대비</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {learning.scores.map(({ strategy, accuracy, baseline_diff }) => (
+                      <TableRow key={strategy}>
+                        <TableHead scope="row" className="px-3 font-normal">{strategy}</TableHead>
+                        <TableCell className="px-3 text-right">{accuracy.toFixed(4)}</TableCell>
+                        <TableCell className="px-3 text-right">{baseline_diff >= 0 ? "+" : ""}{baseline_diff.toFixed(3)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
           </section>
 
           <section id="prediction" tabIndex={-1} hidden={current.id !== "prediction"} aria-labelledby="survival-prediction-title" className="min-w-0 scroll-mt-[calc(var(--site-header-height)+16px)] rounded-2xl border border-border bg-muted p-4">
@@ -234,7 +292,7 @@ export function TitanicDashboard() {
             <form onSubmit={predictSurvival} className="mt-3 grid gap-3 text-sm">
               <div className="grid gap-1.5">
                 <Label htmlFor="titanic-sex" className="font-normal">성별</Label>
-                <Select name="sex" defaultValue="female">
+                <Select name="gender" defaultValue="female">
                   <SelectTrigger id="titanic-sex" className={fieldClass}><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="female">여성</SelectItem>
@@ -248,7 +306,7 @@ export function TitanicDashboard() {
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="titanic-cabin" className="font-normal">객실 등급</Label>
-                <Select name="cabin" defaultValue="1">
+                <Select name="pclass" defaultValue="1">
                   <SelectTrigger id="titanic-cabin" className={fieldClass}><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="1">1등석</SelectItem>
@@ -257,14 +315,22 @@ export function TitanicDashboard() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button type="submit" size="lg" className="h-11 rounded-xl bg-foreground font-semibold text-background hover:bg-foreground/85">
-                생존 예측하기
+              <Button type="submit" size="lg" disabled={predicting} className="h-11 rounded-xl bg-foreground font-semibold text-background hover:bg-foreground/85">
+                {predicting ? "예측하는 중…" : "생존 예측하기"}
               </Button>
-              <output className="grid gap-1 rounded-2xl border border-border bg-card p-3 text-center">
-                <span className="text-muted-foreground">{survived === null ? "예측 결과 예시" : "모의 예측 결과"}</span>
-                <strong className="text-2xl text-foreground">
-                  {survived === false ? "생존하지 못함" : "생존"}
-                </strong>
+              <output aria-live="polite" className="grid gap-1 rounded-2xl border border-border bg-card p-3 text-center">
+                {predictError ? (
+                  <span role="alert" className="text-destructive">{predictError}</span>
+                ) : (
+                  <>
+                    <span className="text-muted-foreground">
+                      {prediction ? `${prediction.strategy} 모델 예측 결과` : "성별·나이·객실 등급을 입력하고 예측해 보세요"}
+                    </span>
+                    <strong className="text-2xl text-foreground">
+                      {prediction ? (prediction.survived ? "생존" : "생존하지 못함") : "—"}
+                    </strong>
+                  </>
+                )}
               </output>
             </form>
           </section>
