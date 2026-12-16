@@ -156,7 +156,7 @@ export function TitanicDashboard() {
               className="-m-4 w-20 shrink-0 drop-shadow-sm min-[375px]:w-[104px]"
             />
             <div>
-              <h1 id="titanic-dashboard-title" className="text-xl font-bold sm:text-2xl">타이타닉 생존자 예측</h1>
+              <h1 id="titanic-dashboard-title" className="text-xl font-bold text-balance break-keep sm:text-2xl">내가 1912년에 타이타닉에 탑승했다면 살아남았을까?</h1>
               <p className="text-sm text-muted-foreground">Titanic · Machine Learning Project</p>
             </div>
           </div>
