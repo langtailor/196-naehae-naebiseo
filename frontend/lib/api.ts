@@ -6,11 +6,13 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, body?: object): Promise<T> {
   const response = await fetch(`/api${path}`, {
-    ...(body && {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    }),
+    ...(body instanceof FormData
+      ? { method: "POST", body }
+      : body && {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
   }).catch(() => {
     throw new Error("백엔드에 연결할 수 없습니다.");
   });

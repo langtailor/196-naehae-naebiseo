@@ -21,3 +21,6 @@ venv/
 next-env.d.ts
 *.tsbuildinfo
 vault/
+
+# 피처 작업 업로드 파일
+backend/launcher/feature/data/

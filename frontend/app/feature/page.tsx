@@ -11,7 +11,7 @@ export default function FeaturePage() {
       >
         <header className="border-b border-border pb-4">
           <h1 id="feature-title" className="text-xl font-bold sm:text-2xl">피처 작업</h1>
-          <p className="mt-1 text-sm text-muted-foreground">피처 엔지니어링에 사용할 CSV 파일을 올려 주세요.</p>
+          <p className="mt-1 text-sm text-muted-foreground">피처 엔지니어링에 사용할 CSV 또는 엑셀(.xlsx) 파일을 올려 주세요.</p>
         </header>
         <FeatureUpload />
       </section>
