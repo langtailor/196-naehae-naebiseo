@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { Bell } from "lucide-react";
 import { CardActionLabel, cardActionClass, ProjectCard } from "@/components/project-card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const sources = [
   {
@@ -28,6 +30,12 @@ const sources = [
   },
 ];
 
+const fileGuide = [
+  ["범죄", "2025년", "crime.csv"],
+  ["CCTV", "2025년 말", "cctv.xlsx"],
+  ["인구", "2025년 4분기", "population.csv"],
+];
+
 export function CollectionCards() {
   return (
     <div className="grid justify-items-center gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -49,6 +57,33 @@ export function CollectionCards() {
           </a>
         </ProjectCard>
       ))}
+      <aside aria-labelledby="collection-notice" className="col-span-full w-full min-w-0 rounded-2xl border bg-card p-3 sm:p-5">
+        <h3 id="collection-notice" className="flex items-center gap-2 text-lg font-bold">
+          <Bell aria-hidden className="size-5" /> 알림
+        </h3>
+        <p className="mt-3 font-semibold break-keep">데이터 기준 연도는 2025년으로 통일하는 것을 추천합니다.</p>
+        <p className="mt-1 text-sm leading-6 break-keep text-muted-foreground">
+          이미 받은 CCTV 엑셀 파일에 2025년 열이 있다면 다시 내려받을 필요가 없습니다.
+        </p>
+        <Table aria-label="데이터별 적용 기준과 추천 파일명" className="mt-3 text-xs sm:text-sm max-sm:[&_th]:px-1 max-sm:[&_td]:px-1">
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col">데이터</TableHead>
+              <TableHead scope="col">적용 기준</TableHead>
+              <TableHead scope="col">추천 파일명</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {fileGuide.map(([name, period, filename]) => (
+              <TableRow key={filename}>
+                <TableCell>{name}</TableCell>
+                <TableCell className="whitespace-normal break-keep">{period}</TableCell>
+                <TableCell><code className="rounded bg-secondary px-1 py-0.5">{filename}</code></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </aside>
     </div>
   );
 }
