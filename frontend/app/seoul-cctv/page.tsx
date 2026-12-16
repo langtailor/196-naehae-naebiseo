@@ -11,26 +11,26 @@ import { DataPreparation, DistrictComparison } from "./district-analysis";
 import { DataExploration } from "./data-exploration";
 import { CollectionCards } from "./collection-cards";
 import { ProjectArchitecture } from "./project-architecture";
-import { DesignPatterns } from "./design-patterns";
+import { DesignPatterns, AgentOutlook } from "./design-patterns";
 import { OptimizationAlgorithms } from "./optimization-algorithms";
 import { ProjectHero } from "@/components/project-hero";
 
 const steps = [
   { id: "collection", number: "01", title: "데이터 수집" },
   { id: "exploration", number: "02", title: "데이터 탐색" },
-  { id: "preparation", number: "03", title: "데이터 진단 및 전처리" },
-  { id: "architecture", number: "04", title: "프로젝트 아키텍처" },
-  { id: "patterns", number: "05", title: "추천 디자인 패턴" },
-  { id: "optimization", number: "06", title: "Strategy 패턴에 추가할 최적화 알고리즘" },
-  { id: "geocoding", number: "07", title: "Geocoding API를 이용" },
-  { id: "comparison", number: "08", title: "자치구별 지표 비교" },
+  { id: "geocoding", number: "03", title: "Geocoding API 실습 (선택)" },
+  { id: "preparation", number: "04", title: "데이터 진단 및 전처리" },
+  { id: "comparison", number: "05", title: "자치구별 지표 비교" },
+  { id: "architecture", number: "06", title: "프로젝트 아키텍처" },
+  { id: "patterns", number: "07", title: "추천 디자인 패턴" },
+  { id: "optimization", number: "08", title: "Strategy 패턴에 추가할 최적화 알고리즘" },
   { id: "mapping", number: "09", title: "Folium 지도 시각화" },
 ] as const;
 
 const groups = [
   { title: "데이터 준비", steps: steps.slice(0, 3) },
-  { title: "설계와 최적화", steps: steps.slice(3, 6) },
-  { title: "분석과 시각화", steps: steps.slice(6) },
+  { title: "데이터 분석 및 설계", steps: steps.slice(3, 6) },
+  { title: "최적화 및 시각화", steps: steps.slice(6) },
 ];
 
 export default function SeoulCctvPage() {
@@ -84,22 +84,25 @@ export default function SeoulCctvPage() {
             ) : step.id === "comparison" ? (
               <DistrictComparison />
             ) : (
-              <figure className="mx-auto max-w-3xl">
+              <div className="mx-auto max-w-3xl space-y-6">
                 <SimulationForm />
-                <a href="/images/seoul-data/dashboard.svg" target="_blank" rel="noopener noreferrer" aria-label="대시보드 예시 원본 크기로 보기 (새 탭)">
-                  <Image
-                    src="/images/seoul-data/dashboard.svg"
-                    alt="2027년 서울시 CCTV 배분 시뮬레이션 예시. 25개 구에 5,000대를 설치하는 6가지 전략의 지도와 자치구별 배분 결과, 정책별 비교 영역"
-                    width={768}
-                    height={710}
-                    unoptimized
-                    className="w-full rounded-2xl"
-                  />
-                </a>
-                <figcaption className="mt-3 text-sm leading-6 break-keep text-muted-foreground">
-                  화면 구성 예시입니다. 이미지의 5,000대는 예시 수치이며, 본 실습의 목표는 1,000대입니다. 이미지를 선택하면 새 탭에서 확대해 볼 수 있습니다.
-                </figcaption>
-              </figure>
+                <figure>
+                  <a href="/images/seoul-data/dashboard.svg" target="_blank" rel="noopener noreferrer" aria-label="대시보드 예시 원본 크기로 보기 (새 탭)">
+                    <Image
+                      src="/images/seoul-data/dashboard.svg"
+                      alt="2027년 서울시 CCTV 배분 시뮬레이션 예시. 25개 구에 1,000대를 설치하는 6가지 전략의 지도와 자치구별 배분 결과, 정책별 비교 영역"
+                      width={768}
+                      height={710}
+                      unoptimized
+                      className="w-full rounded-2xl"
+                    />
+                  </a>
+                  <figcaption className="mt-3 text-sm leading-6 break-keep text-muted-foreground">
+                    2027년 배분안의 화면 예시입니다. 지도를 선택하면 새 탭에서 확대할 수 있습니다.
+                  </figcaption>
+                </figure>
+                <AgentOutlook />
+              </div>
             )}
           </section>
         ))}

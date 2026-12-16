@@ -16,8 +16,19 @@ const folders = {
   controller: ["seoul_controller.py"],
 };
 
+const additions = `backend/seoul/
+├── adapter/
+│   ├── geocoding_adapter.py
+│   └── google_maps_adapter.py
+└── service/
+    ├── extract_service.py
+    ├── preprocessing_service.py
+    ├── geocoding_service.py
+    ├── aggregation_service.py
+    └── visualization_service.py`;
+
 const roles = [
-  { name: "Builder", icon: Settings2, task: "배분 조건 구성", example: "CCTV 1,000대와 자치구별 배분 조건을 정리합니다." },
+  { name: "Builder", icon: Settings2, task: "배분 조건 구성", example: "05의 치안 수요 점수와 총 1,000대, 구별 10~150대 조건을 묶습니다." },
   { name: "Strategy", icon: GitFork, task: "배분 알고리즘 실행", example: "균등 배분이나 인구 비례 배분 등 선택한 방식으로 구별 대수를 계산합니다." },
   { name: "Handler", icon: ListChecks, task: "제약조건 검증", example: "배분안이 예산과 자치구별 제한, 형평성 기준을 충족하는지 확인합니다." },
 ];
@@ -77,6 +88,13 @@ export function ProjectArchitecture() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="min-w-0 space-y-3 rounded-2xl border p-4 text-sm leading-6 lg:col-span-2">
+        <h3 className="font-semibold">03 선택 실습을 연결할 때 · Adapter</h3>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <pre className="overflow-x-auto rounded-2xl bg-neutral-800 p-4 text-xs leading-6 text-neutral-100 sm:text-sm"><code>{additions}</code></pre>
+          <p>경찰서 이름으로 위치를 조회할 때만 이 파일들을 추가합니다. GeocodingService는 GeocodingAdapter에 조회를 요청하고, GoogleMapsAdapter는 결과를 주소·위도·경도로 정리합니다. 카카오맵이나 네이버 지도로 바꿀 때도 어댑터만 교체하면 집계와 배분 로직을 유지할 수 있습니다.</p>
+        </div>
       </section>
     </div>
   );

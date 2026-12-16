@@ -31,9 +31,9 @@ const sources = [
 ];
 
 const fileGuide = [
-  ["범죄", "2025년", "crime.csv"],
-  ["CCTV", "2025년 말", "cctv.xlsx"],
-  ["인구", "2025년 4분기", "population.csv"],
+  ["범죄", "2021년", "crime.csv"],
+  ["CCTV", "2021년 누적", "cctv.xlsx"],
+  ["인구", "2021년", "population.csv"],
 ];
 
 export function CollectionCards() {
@@ -61,9 +61,9 @@ export function CollectionCards() {
         <h3 id="collection-notice" className="flex items-center gap-2 text-lg font-bold">
           <Bell aria-hidden className="size-5" /> 알림
         </h3>
-        <p className="mt-3 font-semibold break-keep">데이터 기준 연도는 2025년으로 통일하는 것을 추천합니다.</p>
+        <p className="mt-3 font-semibold break-keep">2021년 자료로 2027년의 가상 배분안을 설계합니다.</p>
         <p className="mt-1 text-sm leading-6 break-keep text-muted-foreground">
-          이미 받은 CCTV 엑셀 파일에 2025년 열이 있다면 다시 내려받을 필요가 없습니다.
+          세 자료의 공통 기준은 2021년입니다. 당시의 수요가 유지된다고 가정하고 서울 25개 구에 신규 CCTV 1,000대를 배분해 보세요.
         </p>
         <Table aria-label="데이터별 적용 기준과 추천 파일명" className="mt-3 text-xs sm:text-sm max-sm:[&_th]:px-1 max-sm:[&_td]:px-1">
           <TableHeader>

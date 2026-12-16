@@ -60,13 +60,12 @@ export function OptimizationAlgorithms() {
         </div>
         <div className="rounded-2xl border bg-muted p-4">
           <h4 className="font-semibold">목적함수</h4>
-          <div role="math" aria-label="25개 자치구의 기대 범죄 감소 효과 합계 최대화" className="my-5 text-center font-serif text-lg sm:text-xl">
+          <div role="math" aria-label="25개 자치구의 가중 치안 수요 충족도 합계 최대화" className="my-5 text-center font-serif text-lg sm:text-xl">
             Maximize　<DistrictSum /> 𝑓<sub>𝑖</sub>(𝑥<sub>𝑖</sub>)
           </div>
-          <p>𝑓<sub>𝑖</sub>(𝑥<sub>𝑖</sub>)는 𝑖번째 자치구에 CCTV를 𝑥<sub>𝑖</sub>대 추가했을 때 기대하는 범죄 감소 효과입니다.</p>
+          <p>실습에서는 𝑓<sub>𝑖</sub>(𝑥<sub>𝑖</sub>)를 05의 구별 치안 수요 점수에 추가 설치 대수를 곱한 값으로 둡니다.</p>
         </div>
-        <p>범죄·CCTV·인구 자료 세 가지를 한 해 기준으로 비교하는 것만으로는 CCTV의 범죄 감소 효과를 신뢰성 있게 추정하기 어렵습니다.
-          첫 실습에서는 <strong>치안 수요 충족도</strong>를 최대화합니다. 이후 여러 해의 자료로 설치 효과를 검증한 뒤 범죄 감소 효과를 최대화하는 모델로 확장합니다.</p>
+        <p>이 기준에서는 25개 구에 10대씩 먼저 배분하고 남은 750대를 수요 점수가 높은 구부터 150대 한도까지 채우면 됩니다. 이 점수는 배분 우선순위를 나타냅니다. 실제 범죄 감소 효과는 별도의 검증이 필요합니다.</p>
       </section>
     </div>
   );

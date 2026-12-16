@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 710" width="768" height="710" lang="ko">
   <title>2027 서울시 CCTV 배분 시뮬레이션 예시</title>
-  <desc>25개 자치구, 5,000대, 6가지 배분 전략을 가정한 화면입니다. 지도와 수치는 실제 분석 결과가 아닙니다.</desc>
+  <desc>25개 자치구, 1,000대, 6가지 배분 전략을 가정한 화면입니다. 지도와 수치는 실제 분석 결과가 아닙니다.</desc>
   <defs>
     <style>
       text { font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; fill: #eee; font-size: 14px }
@@ -22,7 +22,7 @@
     <rect x="511" y="57" width="240" height="70" rx="9"/>
   </g>
   <text x="27" y="80" class="sub">분석 대상</text><text x="27" y="112" class="value">25개 구</text>
-  <text x="274" y="80" class="sub">신규 설치 목표</text><text x="274" y="112" class="value">5,000대</text>
+  <text x="274" y="80" class="sub">신규 설치 목표</text><text x="274" y="112" class="value">1,000대</text>
   <text x="521" y="80" class="sub">배분 전략</text><text x="521" y="112" class="value">6종</text>
   <rect x="17" y="139" width="734" height="413" rx="16" fill="#232323" stroke="#414141"/>
   <rect x="86" y="139" width="596" height="413" fill="white"/>

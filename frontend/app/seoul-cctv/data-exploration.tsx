@@ -79,7 +79,7 @@ export function DataExploration() {
 
       <h3 className="mt-8 border-t pt-6 text-lg font-semibold">데이터별 프로파일링</h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        01의 공개 파일을 기준으로 집계한 예시입니다. 범죄 자료가 2021년까지여서 세 자료의 공통 기간 중 가장 최근인 2021년을 비교합니다. 2025년으로 분석하려면 해당 연도의 범죄 자료가 추가로 필요합니다.
+        범죄 자료는 2021년까지 있어 세 파일의 공통 기간 중 가장 최근인 2021년을 사용합니다. 지역 열에 자치구가 있으면 04로, 경찰서 이름만 있다면 03으로 이동하세요.
       </p>
       <div className="mt-4 grid gap-3 lg:grid-cols-3">
         {profiles.map(({ name, label, icon: Icon, period, shape, key, fields, missing, sample, guide }) => (
