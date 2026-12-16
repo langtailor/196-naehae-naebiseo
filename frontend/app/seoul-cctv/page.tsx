@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Geocoding } from "./geocoding";
+import { SimulationForm } from "./simulation-form";
 import { useState } from "react";
 import { Cctv } from "lucide-react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
@@ -97,6 +98,7 @@ export default function SeoulCctvPage() {
               <Geocoding />
             ) : step.id === "mapping" ? (
               <figure className="mx-auto max-w-3xl">
+                <SimulationForm />
                 <a href="/images/seoul-data/dashboard.svg" target="_blank" rel="noopener noreferrer" aria-label="대시보드 예시 원본 크기로 보기 (새 탭)">
                   <Image
                     src="/images/seoul-data/dashboard.svg"
