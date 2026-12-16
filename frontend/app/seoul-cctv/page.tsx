@@ -51,7 +51,8 @@ const steps = [
 
 const groups = [
   { title: "데이터 준비", steps: steps.slice(0, 3) },
-  { title: "분석과 시각화", steps: steps.slice(3) },
+  { title: "설계와 최적화", steps: steps.slice(3, 6) },
+  { title: "분석과 시각화", steps: steps.slice(6) },
 ];
 
 export default function SeoulCctvPage() {

@@ -50,7 +50,7 @@ export function ProjectHero<T extends ProjectStep>({
         hidden={!open}
         className="mt-3 scroll-mt-44 rounded-2xl border border-border bg-white p-4 dark:bg-[#2e2e2e]"
       >
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className={`grid grid-cols-1 gap-4 ${groups.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
           {groups.map(({ title, steps }) => (
             <div key={title}>
               <p className="mb-2 px-2 text-sm font-semibold">{title}</p>
