@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { Geocoding } from "./geocoding";
 import { useState } from "react";
 import { Cctv } from "lucide-react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
@@ -27,8 +29,9 @@ const steps = [
   { id: "architecture", number: "04", title: "프로젝트 아키텍처" },
   { id: "patterns", number: "05", title: "추천 디자인 패턴" },
   { id: "optimization", number: "06", title: "Strategy 패턴에 추가할 최적화 알고리즘" },
+  { id: "geocoding", number: "07", title: "Geocoding API를 이용" },
   {
-    id: "comparison", number: "07", title: "자치구별 지표 비교",
+    id: "comparison", number: "08", title: "자치구별 지표 비교",
     cards: [
       ["CCTV 밀도", "인구 1천 명당"],
       ["범죄 발생", "인구 1만 명당"],
@@ -37,16 +40,7 @@ const steps = [
     ],
     guide: "자치구별 CCTV 대수를 인구로 나눈 뒤 1,000을 곱해 비교해 보세요. 설치 대수와 범죄 발생 건수가 함께 변하더라도 두 지표만으로 인과관계를 판단할 수는 없습니다.",
   },
-  {
-    id: "mapping", number: "08", title: "Folium 지도 시각화",
-    cards: [
-      ["경계 데이터", "GeoJSON"],
-      ["연결 기준", "자치구 코드"],
-      ["색상 기준", "인구 대비 지표"],
-      ["지역별 정보", "툴팁"],
-    ],
-    guide: "Folium에서 자치구 경계와 지표를 연결해 단계구분도를 만들어 보세요. CCTV 밀도와 범죄 발생률을 각각 지도에 표시하고 지역별 분포를 비교해 보세요.",
-  },
+  { id: "mapping", number: "09", title: "Folium 지도 시각화" },
 ] as const;
 
 const groups = [
@@ -99,6 +93,24 @@ export default function SeoulCctvPage() {
               <DesignPatterns />
             ) : step.id === "optimization" ? (
               <OptimizationAlgorithms />
+            ) : step.id === "geocoding" ? (
+              <Geocoding />
+            ) : step.id === "mapping" ? (
+              <figure className="mx-auto max-w-3xl">
+                <a href="/images/seoul-data/dashboard.svg" target="_blank" rel="noopener noreferrer" aria-label="대시보드 예시 원본 크기로 보기 (새 탭)">
+                  <Image
+                    src="/images/seoul-data/dashboard.svg"
+                    alt="2027년 서울시 CCTV 배분 시뮬레이션 예시. 25개 구에 5,000대를 설치하는 6가지 전략의 지도와 자치구별 배분 결과, 정책별 비교 영역"
+                    width={768}
+                    height={710}
+                    unoptimized
+                    className="w-full rounded-2xl"
+                  />
+                </a>
+                <figcaption className="mt-3 text-sm leading-6 break-keep text-muted-foreground">
+                  화면 구성 예시입니다. 이미지의 5,000대는 예시 수치이며, 본 실습의 목표는 1,000대입니다. 이미지를 선택하면 새 탭에서 확대해 볼 수 있습니다.
+                </figcaption>
+              </figure>
             ) : (
               <>
                 <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
