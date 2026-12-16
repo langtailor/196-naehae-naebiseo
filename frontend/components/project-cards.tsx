@@ -14,7 +14,7 @@ const projects = [
     href: "/titanic",
   },
   {
-    title: "서울 CCTV · 범죄 현황 분석",
+    title: "내가 서울시장이라면 CCTV 1,000대를 어디에 배분할까?",
     category: "데이터 분석",
     image: "/images/seoul-cctv.png",
     description: "서울시 자치구별 범죄 발생 현황과 경찰서별 검거 지표를 분석하고, Folium으로 지도에 시각화해 보세요.",

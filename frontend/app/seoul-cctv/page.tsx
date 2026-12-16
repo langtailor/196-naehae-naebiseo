@@ -73,7 +73,7 @@ export default function SeoulCctvPage() {
               <Cctv aria-hidden className="size-10 min-[375px]:size-12" strokeWidth={1.6} />
             </span>
             <div>
-              <h1 id="seoul-cctv-title" className="text-xl font-bold break-keep sm:text-2xl">서울 CCTV · 범죄 현황 분석</h1>
+              <h1 id="seoul-cctv-title" className="text-xl font-bold text-balance break-keep sm:text-2xl">내가 서울시장이라면 CCTV 1,000대를 어디에 배분할까?</h1>
               <p className="text-sm text-muted-foreground">Seoul CCTV · Data Analysis Project</p>
             </div>
           </div>
