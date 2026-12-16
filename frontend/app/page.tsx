@@ -33,7 +33,7 @@ export default function HomePage() {
           내비서가 정해진 시간에 실행하고 결과를 알려드려요.
         </p>
       </section>
-      <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28">
+      <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28 lg:w-[calc(100vw-3rem)] lg:max-w-[1240px] lg:self-center">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
           <Image
             src="/images/타이타닉/eab7c-teaching-taylor.webp"
