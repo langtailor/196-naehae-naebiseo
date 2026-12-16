@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Cctv } from "lucide-react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
+import { DataPreparation, DistrictComparison } from "./district-analysis";
 import { DataExploration } from "./data-exploration";
 import { CollectionCards } from "./collection-cards";
 import { ProjectArchitecture } from "./project-architecture";
@@ -17,30 +18,12 @@ import { ProjectHero } from "@/components/project-hero";
 const steps = [
   { id: "collection", number: "01", title: "데이터 수집" },
   { id: "exploration", number: "02", title: "데이터 탐색" },
-  {
-    id: "preparation", number: "03", title: "데이터 진단 및 전처리",
-    cards: [
-      ["기준 시점", "연도 통일"],
-      ["지역 표기", "자치구명 정리"],
-      ["수치 변환", "쉼표 제거"],
-      ["병합 결과", "누락·중복 확인"],
-    ],
-    guide: "같은 연도의 자료를 골라 자치구명을 맞춰 보세요. 경찰서 관할과 자치구 경계가 다르면 별도로 집계하고, 값이 비어 있는 지역은 0건인 지역과 구분하세요.",
-  },
+  { id: "preparation", number: "03", title: "데이터 진단 및 전처리" },
   { id: "architecture", number: "04", title: "프로젝트 아키텍처" },
   { id: "patterns", number: "05", title: "추천 디자인 패턴" },
   { id: "optimization", number: "06", title: "Strategy 패턴에 추가할 최적화 알고리즘" },
   { id: "geocoding", number: "07", title: "Geocoding API를 이용" },
-  {
-    id: "comparison", number: "08", title: "자치구별 지표 비교",
-    cards: [
-      ["CCTV 밀도", "인구 1천 명당"],
-      ["범죄 발생", "인구 1만 명당"],
-      ["경찰서별 검거율", "검거 ÷ 발생 × 100"],
-      ["비교 기준", "동일 기간·지역"],
-    ],
-    guide: "자치구별 CCTV 대수를 인구로 나눈 뒤 1,000을 곱해 비교해 보세요. 설치 대수와 범죄 발생 건수가 함께 변하더라도 두 지표만으로 인과관계를 판단할 수는 없습니다.",
-  },
+  { id: "comparison", number: "08", title: "자치구별 지표 비교" },
   { id: "mapping", number: "09", title: "Folium 지도 시각화" },
 ] as const;
 
@@ -88,6 +71,8 @@ export default function SeoulCctvPage() {
               <CollectionCards />
             ) : step.id === "exploration" ? (
               <DataExploration />
+            ) : step.id === "preparation" ? (
+              <DataPreparation />
             ) : step.id === "architecture" ? (
               <ProjectArchitecture />
             ) : step.id === "patterns" ? (
@@ -96,7 +81,9 @@ export default function SeoulCctvPage() {
               <OptimizationAlgorithms />
             ) : step.id === "geocoding" ? (
               <Geocoding />
-            ) : step.id === "mapping" ? (
+            ) : step.id === "comparison" ? (
+              <DistrictComparison />
+            ) : (
               <figure className="mx-auto max-w-3xl">
                 <SimulationForm />
                 <a href="/images/seoul-data/dashboard.svg" target="_blank" rel="noopener noreferrer" aria-label="대시보드 예시 원본 크기로 보기 (새 탭)">
@@ -113,18 +100,6 @@ export default function SeoulCctvPage() {
                   화면 구성 예시입니다. 이미지의 5,000대는 예시 수치이며, 본 실습의 목표는 1,000대입니다. 이미지를 선택하면 새 탭에서 확대해 볼 수 있습니다.
                 </figcaption>
               </figure>
-            ) : (
-              <>
-                <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                  {step.cards.map(([label, value]) => (
-                    <div key={label} className="rounded-2xl border bg-muted p-3 break-keep">
-                      <dt className="text-sm text-muted-foreground">{label}</dt>
-                      <dd className="mt-1 text-lg font-bold sm:text-xl">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-5 text-sm leading-6 break-keep text-muted-foreground">{step.guide}</p>
-              </>
             )}
           </section>
         ))}
