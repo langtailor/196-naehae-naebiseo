@@ -4,21 +4,13 @@ import { useState } from "react";
 import { Cctv } from "lucide-react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
+import { DataExploration } from "./data-exploration";
 import { CollectionCards } from "./collection-cards";
 import { ProjectHero } from "@/components/project-hero";
 
 const steps = [
   { id: "collection", number: "01", title: "데이터 수집" },
-  {
-    id: "exploration", number: "02", title: "데이터 탐색",
-    cards: [
-      ["CCTV 설치 현황", "설치 대수"],
-      ["주민등록인구", "인구수"],
-      ["범죄 발생 현황", "발생 건수"],
-      ["경찰서별 검거 현황", "검거 건수"],
-    ],
-    guide: "서울시 자치구별 CCTV 설치 대수와 인구를 살펴보세요. 범죄 발생과 검거 자료는 자치구 기준인지 경찰서 관할 기준인지 먼저 확인하세요.",
-  },
+  { id: "exploration", number: "02", title: "데이터 탐색" },
   {
     id: "preparation", number: "03", title: "데이터 진단 및 전처리",
     cards: [
@@ -92,6 +84,8 @@ export default function SeoulCctvPage() {
             <h2 className="mb-4 text-xl font-bold">{step.number} {step.title}</h2>
             {step.id === "collection" ? (
               <CollectionCards />
+            ) : step.id === "exploration" ? (
+              <DataExploration />
             ) : (
               <>
                 <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
