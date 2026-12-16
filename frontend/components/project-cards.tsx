@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ProjectCard, cardActionClass, CardActionLabel } from "./project-card";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const projects = [
@@ -32,15 +32,6 @@ const projects = [
   },
 ];
 
-const actionClass = "mt-auto flex cursor-pointer items-center gap-2 pt-6 text-[13px] font-semibold underline underline-offset-2 after:absolute after:inset-0";
-
-const actionLabel = (
-  <>
-    프로젝트 상세보기
-    <ArrowRight aria-hidden="true" className="size-3.5 transition-transform motion-safe:group-hover:translate-x-1" />
-  </>
-);
-
 function ProjectImage({ src }: { src: string }) {
   // The Seoul reference includes the entire card. Show only its top illustration.
   const fullCard = src === "/images/seoul-cctv.png";
@@ -64,59 +55,47 @@ export function ProjectCards() {
   return (
     <div className="mt-12 grid justify-center gap-6 md:grid-cols-[repeat(2,minmax(0,397px))] md:justify-start lg:grid-cols-[repeat(3,minmax(0,397px))]">
       {projects.map((project) => (
-        <article
+        <ProjectCard
           key={project.title}
-          className="group relative flex min-h-[512px] w-full max-w-[397px] flex-col overflow-hidden rounded-2xl bg-white text-left text-[#171717] transition duration-200 hover:bg-[#ededed] hover:shadow-lg focus-within:ring-2 focus-within:ring-ring motion-safe:hover:-translate-y-1"
+          {...project}
+          visual={
+            <div className="relative bg-white transition-colors duration-200 group-hover:bg-[#eaeaea]">
+              <div className="mix-blend-multiply grayscale">
+                <ProjectImage src={project.image} />
+              </div>
+              {project.icon && (
+                <Image
+                  src={project.icon}
+                  alt=""
+                  width={104}
+                  height={104}
+                  className="absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm"
+                />
+              )}
+            </div>
+          }
         >
-          <div className="relative bg-white transition-colors duration-200 group-hover:bg-[#eaeaea]">
-            <div className="mix-blend-multiply grayscale">
-              <ProjectImage src={project.image} />
-            </div>
-            {project.icon && (
-              <Image
-                src={project.icon}
-                alt=""
-                width={104}
-                height={104}
-                className="absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm"
-              />
-            )}
-          </div>
-          <div className="flex flex-1 flex-col items-start px-[18px] pt-2 pb-6">
-            <div className="flex h-12 items-center self-center gap-3 text-[11px]">
-              <span className="font-bold">{project.category}</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-neutral-500">실습 프로젝트</span>
-            </div>
-            <h3 className="self-center text-center text-lg font-bold tracking-tight break-keep">{project.title}</h3>
-            <p className="mt-2 text-[13px] leading-[22px] break-keep text-neutral-500">{project.description}</p>
-            <ul className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-              {project.tags.map((tag) => (
-                <li key={tag} className="rounded bg-[#f7f7f7] px-2 py-1">{tag}</li>
-              ))}
-            </ul>
-            {project.href ? (
-              <Link href={project.href} className={actionClass} aria-label={`${project.title} 프로젝트 상세보기`}>
-                {actionLabel}
-              </Link>
-            ) : (
-              <Dialog>
-                <DialogTrigger className={actionClass} aria-label={`${project.title} 프로젝트 상세보기`}>
-                  {actionLabel}
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogTitle>{project.title}</DialogTitle>
-                  <div className="overflow-hidden rounded-2xl bg-white">
-                    <ProjectImage src={project.image} />
-                  </div>
-                  <DialogDescription className="leading-relaxed break-keep">
-                    {project.detail}
-                  </DialogDescription>
-                </DialogContent>
-              </Dialog>
-            )}
-          </div>
-        </article>
+          {project.href ? (
+            <Link href={project.href} className={cardActionClass} aria-label={`${project.title} 프로젝트 상세보기`}>
+              <CardActionLabel>프로젝트 상세보기</CardActionLabel>
+            </Link>
+          ) : (
+            <Dialog>
+              <DialogTrigger className={cardActionClass} aria-label={`${project.title} 프로젝트 상세보기`}>
+                <CardActionLabel>프로젝트 상세보기</CardActionLabel>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogTitle>{project.title}</DialogTitle>
+                <div className="overflow-hidden rounded-2xl bg-white">
+                  <ProjectImage src={project.image} />
+                </div>
+                <DialogDescription className="leading-relaxed break-keep">
+                  {project.detail}
+                </DialogDescription>
+              </DialogContent>
+            </Dialog>
+          )}
+        </ProjectCard>
       ))}
     </div>
   );

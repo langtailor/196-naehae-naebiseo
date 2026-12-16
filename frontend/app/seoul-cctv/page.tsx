@@ -4,11 +4,13 @@ import { useState } from "react";
 import { Cctv } from "lucide-react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
+import { CollectionCards } from "./collection-cards";
 import { ProjectHero } from "@/components/project-hero";
 
 const steps = [
+  { id: "collection", number: "01", title: "데이터 수집" },
   {
-    id: "exploration", number: "01", title: "데이터 탐색",
+    id: "exploration", number: "02", title: "데이터 탐색",
     cards: [
       ["CCTV 설치 현황", "설치 대수"],
       ["주민등록인구", "인구수"],
@@ -18,7 +20,7 @@ const steps = [
     guide: "서울시 자치구별 CCTV 설치 대수와 인구를 살펴보세요. 범죄 발생과 검거 자료는 자치구 기준인지 경찰서 관할 기준인지 먼저 확인하세요.",
   },
   {
-    id: "preparation", number: "02", title: "데이터 진단 및 전처리",
+    id: "preparation", number: "03", title: "데이터 진단 및 전처리",
     cards: [
       ["기준 시점", "연도 통일"],
       ["지역 표기", "자치구명 정리"],
@@ -28,7 +30,7 @@ const steps = [
     guide: "같은 연도의 자료를 골라 자치구명을 맞춰 보세요. 경찰서 관할과 자치구 경계가 다르면 별도로 집계하고, 값이 비어 있는 지역은 0건인 지역과 구분하세요.",
   },
   {
-    id: "comparison", number: "03", title: "자치구별 지표 비교",
+    id: "comparison", number: "04", title: "자치구별 지표 비교",
     cards: [
       ["CCTV 밀도", "인구 1천 명당"],
       ["범죄 발생", "인구 1만 명당"],
@@ -38,7 +40,7 @@ const steps = [
     guide: "자치구별 CCTV 대수를 인구로 나눈 뒤 1,000을 곱해 비교해 보세요. 설치 대수와 범죄 발생 건수가 함께 변하더라도 두 지표만으로 인과관계를 판단할 수는 없습니다.",
   },
   {
-    id: "mapping", number: "04", title: "Folium 지도 시각화",
+    id: "mapping", number: "05", title: "Folium 지도 시각화",
     cards: [
       ["경계 데이터", "GeoJSON"],
       ["연결 기준", "자치구 코드"],
@@ -50,8 +52,8 @@ const steps = [
 ] as const;
 
 const groups = [
-  { title: "데이터 준비", steps: steps.slice(0, 2) },
-  { title: "분석과 시각화", steps: steps.slice(2) },
+  { title: "데이터 준비", steps: steps.slice(0, 3) },
+  { title: "분석과 시각화", steps: steps.slice(3) },
 ];
 
 export default function SeoulCctvPage() {
@@ -88,15 +90,21 @@ export default function SeoulCctvPage() {
         {steps.map(step => (
           <section key={step.id} id={step.id} hidden={step.id !== current.id} className="mt-5">
             <h2 className="mb-4 text-xl font-bold">{step.number} {step.title}</h2>
-            <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {step.cards.map(([label, value]) => (
-                <div key={label} className="rounded-2xl border bg-muted p-3 break-keep">
-                  <dt className="text-sm text-muted-foreground">{label}</dt>
-                  <dd className="mt-1 text-lg font-bold sm:text-xl">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-5 text-sm leading-6 break-keep text-muted-foreground">{step.guide}</p>
+            {step.id === "collection" ? (
+              <CollectionCards />
+            ) : (
+              <>
+                <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                  {step.cards.map(([label, value]) => (
+                    <div key={label} className="rounded-2xl border bg-muted p-3 break-keep">
+                      <dt className="text-sm text-muted-foreground">{label}</dt>
+                      <dd className="mt-1 text-lg font-bold sm:text-xl">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-5 text-sm leading-6 break-keep text-muted-foreground">{step.guide}</p>
+              </>
+            )}
           </section>
         ))}
       </section>
