@@ -19,7 +19,7 @@ const projects = [
     image: "/images/seoul-cctv.png",
     description: "서울시 자치구별 범죄 발생 현황과 경찰서별 검거 지표를 분석하고, Folium으로 지도에 시각화해 보세요.",
     tags: ["Python", "Folium", "공공데이터"],
-    detail: "서울시 자치구별 CCTV 설치 현황과 범죄 발생 건수를 지도에서 비교하고, 경찰서별 검거 지표를 살펴보는 Python 실습을 준비하고 있어요.",
+    href: "/seoul-cctv",
   },
   {
     title: "사주한입 · AI 운세 해석",

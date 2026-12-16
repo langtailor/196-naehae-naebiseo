@@ -3,7 +3,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { ProjectHero } from "@/components/project-hero";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,65 +45,6 @@ type PredictRequest = { gender: "female" | "male"; age: number; pclass: (typeof 
 type PredictResponse = { survived: boolean; strategy: string };
 
 const fieldClass = "w-full rounded-xl bg-background text-base dark:bg-background";
-
-function TitanicHero({ current, hasResult, onSelect }: { current: Step; hasResult: boolean; onSelect: (step: Step) => void }) {
-  const [open, setOpen] = useState(false);
-  const Icon = open ? X : Menu;
-
-  return (
-    <div>
-      <Image
-        src={titanicHero}
-        alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
-        priority
-        className="block h-auto w-full rounded-2xl"
-      />
-      <div className="mt-3 flex justify-end">
-        <Button
-          type="button"
-          aria-expanded={open}
-          aria-controls="titanic-contents"
-          onClick={() => setOpen(!open)}
-          className="h-[42px] cursor-pointer rounded-2xl bg-foreground px-4 text-[13px] font-semibold text-background hover:bg-foreground/85"
-        >
-          <Icon aria-hidden="true" />
-          {open ? "목차 닫기" : "목차 보기"}
-        </Button>
-      </div>
-      <nav
-        id="titanic-contents"
-        aria-label="타이타닉 목차"
-        hidden={!open}
-        className="mt-3 scroll-mt-44 rounded-2xl border border-border bg-white p-4 dark:bg-[#2e2e2e]"
-      >
-        <div className="grid gap-4 sm:grid-cols-2">
-          {CONTENTS.map(({ title, steps }) => (
-            <div key={title}>
-              <p className="mb-2 px-2 text-sm font-semibold">{title}</p>
-              <ol>
-                {steps.map((step) => (
-                  <li key={step.number}>
-                    <button
-                      type="button"
-                      aria-current={current === step ? "step" : undefined}
-                      aria-controls={step.id === "results" && !hasResult ? undefined : step.id}
-                      disabled={step.id === "results" && !hasResult}
-                      onClick={() => onSelect(step)}
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-2xl disabled:cursor-default disabled:opacity-50 px-2 text-sm text-muted-foreground hover:bg-neutral-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground aria-[current=step]:bg-neutral-200 aria-[current=step]:font-semibold aria-[current=step]:text-foreground sm:min-h-10 dark:hover:bg-neutral-700 dark:aria-[current=step]:bg-neutral-600"
-                    >
-                      <span className="tabular-nums">{step.number}</span>
-                      {step.title}{step.id === "results" && !hasResult && " (적용 후)"}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-      </nav>
-    </div>
-  );
-}
 
 export function TitanicDashboard() {
   const [current, setCurrent] = useState<Step>(PROJECT_STEPS[0]);
@@ -190,7 +132,16 @@ export function TitanicDashboard() {
   return (
     <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pb-6">
       <DetailBreadcrumb title="타이타닉" />
-      <TitanicHero current={current} hasResult={hasResult} onSelect={navigate} />
+      <ProjectHero
+        image={titanicHero}
+        alt="서로를 끌어안은 두 사람과 밤바다에서 침몰하는 타이타닉호를 그린 픽셀 아트"
+        name="타이타닉"
+        contentsId="titanic-contents"
+        groups={CONTENTS}
+        current={current}
+        onSelect={navigate}
+        disabledStep={hasResult ? undefined : { id: "results", suffix: " (적용 후)" }}
+      />
       <section
         aria-labelledby="titanic-dashboard-title"
         className="mt-6 min-h-(--content-min-height) rounded-2xl border border-border bg-card p-4 text-foreground sm:p-5"
