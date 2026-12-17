@@ -18,7 +18,7 @@ const stack = [
 export function ProgramFlow() {
   return (
     <>
-      <p>같은 날 태어나도 생시가 다르면 어떤 글자가 바뀔까요? 02에서 가상 생년월일시를 선택하고 05에서 사주팔자를 비교한 뒤 08에서 리포트를 확인하고 09에서 홈 화면에 설치해 보세요. 이 화면은 미리 준비한 예제로 전통 명리 규칙과 AI의 역할을 구분하는 실습입니다.</p>
+      <p>같은 날 태어나도 생시가 다르면 어떤 글자가 바뀔까요? 02에서 가상 생년월일시를 선택하고 05에서 사주팔자를 비교한 뒤 08에서 리포트를 확인하고 09에서 홈 화면에 설치해 보세요. 이 화면은 가상 생년월일시로 전통 명리 규칙과 AI의 역할을 구분하는 실습입니다.</p>
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <section className="rounded-2xl border p-4">
           <h3 className="mb-4 text-base font-semibold">프로그램 실행 흐름</h3>
@@ -71,7 +71,7 @@ const lessons = {
   architecture: {
     intro: "분석과 해석을 분리한 REST API 설계 예시입니다. 브라우저는 FastAPI에만 요청하고 Gemini 키는 서버에서 관리합니다.",
     rows: [
-      ["Next.js → FastAPI", "POST /saju/analyze 요청에 양력 날짜, 생시, 시간대와 분석 연도를 담습니다."],
+      ["Next.js → FastAPI", "POST /saju/analyze 요청에 양력 날짜와 생시를 담습니다. 한국 표준시와 2027년 세운을 기준으로 계산합니다."],
       ["FastAPI → Rule Engine", "날짜를 검증하고 만세력에서 간지를 얻습니다. 규칙 엔진이 오행 분포, 십성, 세운을 계산합니다."],
       ["FastAPI → Gemini 또는 Mock", "POST /saju/report 단계에서는 원본 생년월일시를 빼고 해석에 필요한 분석 결과만 전달합니다."],
       ["JSON → Next.js", "서버가 응답 구조를 검증한 뒤 총운과 세부 운세를 화면에 전달합니다. 응답 출처도 함께 표시합니다."],
@@ -109,9 +109,9 @@ export function GeminiGuide() {
   return (
     <>
       <h3 className="text-base font-semibold">Gemini API 실습 준비</h3>
-      <p><a className="font-semibold underline underline-offset-4" href="https://aistudio.google.com/api-keys?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>에서 키를 발급받고 FastAPI 서버에 SDK와 환경변수를 설정합니다. 키는 브라우저와 저장소에 노출하지 마세요.</p>
+      <p><a className="font-semibold underline underline-offset-4" href="https://aistudio.google.com/api-keys?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>에서 키를 발급받고 FastAPI 서버에 환경변수를 설정합니다. 키는 브라우저와 저장소에 노출하지 마세요.</p>
       <div className="grid gap-3 sm:grid-cols-2">
-        {[["SDK 설치", "pip install google-genai"], ["서버 환경변수", "GEMINI_API_KEY=발급받은_API_KEY"]].map(([label, code]) => (
+        {[["무료 프로젝트의 모델 ID", "GEMINI_FREE_MODEL=무료_모델_ID"], ["서버 환경변수", "GEMINI_API_KEY=발급받은_API_KEY"]].map(([label, code]) => (
           <div key={label} className="min-w-0 rounded-2xl bg-neutral-900 p-4 text-neutral-100">
             <p className="mb-2 text-xs text-neutral-300">{label}</p><code className="break-all">{code}</code>
           </div>

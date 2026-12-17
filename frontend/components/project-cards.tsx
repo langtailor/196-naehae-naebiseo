@@ -21,13 +21,13 @@ const projects = [
     href: "/seoul-cctv",
   },
   {
-    title: "내 생년월일시에는 어떤 사주가 담겨 있을까?",
+    title: "AI는 나에 대해 얼마나 알 수 있을까?",
     category: "규칙 기반 AI",
     image: "/images/사주한입/saju-line-art.webp",
     icon: "/images/사주한입/사주-아이콘.png",
-    description: "생년월일시를 바꿔 사주팔자와 음양오행이 어떻게 달라지는지 살펴보고, 계산된 결과를 AI로 해석해 보세요.",
-    tags: ["만세력", "음양오행", "AI 해석"],
-    href: "/saju",
+    description: "사주팔자부터 성격 유형, 타로, 궁합까지 다양한 알고리즘과 생성형 AI를 결합해 나를 탐색해 보세요.",
+    tags: ["Rule Engine", "Gemini API", "PWA"],
+    href: "/persona",
   },
 ];
 

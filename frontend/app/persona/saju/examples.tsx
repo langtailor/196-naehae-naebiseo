@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export const examples = [
@@ -8,16 +9,54 @@ export const examples = [
 
 type Sample = (typeof examples)[number];
 
+async function request<T>(path: string, body: object): Promise<T> {
+  const response = await fetch("/api/persona/saju/" + path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error("Persona API");
+  return response.json();
+}
+
 export function SamplePicker({ sample, onSelect }: { sample: Sample; onSelect: (value: Sample) => void }) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
   return (
     <>
       <p>가상의 양력 생년월일시를 선택하세요. 앞의 두 예시는 생시만, 뒤의 두 예시는 날짜만 다릅니다. 선택한 예시는 05와 08에 함께 적용됩니다.</p>
       <div role="group" aria-label="양력 생년월일시 예시" className="flex flex-wrap gap-2">
         {examples.map(item => (
           <Button key={item.date + item.time} aria-pressed={sample === item} variant={sample === item ? "default" : "outline"}
-            onClick={() => onSelect(item)}>{item.date} · {item.time}</Button>
+            disabled={pending} onClick={() => { setError(false); onSelect(item); }}>{item.date} · {item.time}</Button>
         ))}
       </div>
+      <form key={sample.date + sample.time} className="space-y-3 rounded-2xl border p-4" onSubmit={async event => {
+        event.preventDefault();
+        if (pending) return;
+        const form = new FormData(event.currentTarget);
+        setPending(true);
+        setError(false);
+        try {
+          onSelect(await request<Sample>("analyze", Object.fromEntries(form)));
+        } catch {
+          setError(true);
+        } finally {
+          setPending(false);
+        }
+      }}>
+        <p className="font-semibold">가상 생년월일시 직접 입력</p>
+        <fieldset disabled={pending} className="flex min-w-0 flex-wrap items-end gap-3">
+          <label className="grid gap-1">양력 생년월일
+            <input className="h-10 rounded-lg border bg-background px-3" name="date" type="date" defaultValue={sample.date} min="1970-01-01" max="2020-12-31" required />
+          </label>
+          <label className="grid gap-1">생시
+            <input className="h-10 rounded-lg border bg-background px-3" name="time" type="time" defaultValue={sample.time} required />
+          </label>
+          <Button type="submit">{pending ? "계산 중…" : "만세력 계산"}</Button>
+        </fieldset>
+        <p className="text-muted-foreground">1970~2020년 · 한국 표준시 기준으로 자정에 날짜가 바뀝니다. 출생지와 서머타임 보정은 생략합니다.</p>
+        {error && <p role="alert">계산하지 못했습니다. 날짜와 Persona API 연결을 확인하세요. 이전 결과를 유지합니다.</p>}
+      </form>
       <p className="text-muted-foreground" aria-live="polite">선택한 입력 · {sample.date} {sample.time} (한국 표준시) · 일간 {sample.stem}</p>
     </>
   );
@@ -34,7 +73,7 @@ export function Analysis({ sample, annual }: { sample: Sample; annual?: boolean 
           {[
             ["01 일간 추출", sample.stem, sample.date + " · " + sample.time],
             ["02 정미년 분해", "丁火 · 未土", "천간 정화와 미토의 본기 기토(己)를 비교 대상으로 선택합니다."],
-            ["03 십성 판정", sample.annual, "일간이 화를 생하고 토를 극합니다. 음양에 따라 두 십성이 정해집니다."],
+            ["03 십성 판정", sample.annual, "일간과 정화·기토의 오행 관계와 음양을 비교해 두 십성을 정합니다."],
           ].map(([label, value, note]) => (
             <li key={label} className="rounded-2xl border bg-muted p-4">
               <p className="text-muted-foreground">{label}</p><p className="my-2 text-lg font-semibold">{value}</p><p>{note}</p>
@@ -83,18 +122,47 @@ export function Analysis({ sample, annual }: { sample: Sample; annual?: boolean 
 const monthly = ["올해의 관심사 적기", "작은 목표 고르기", "첫 시도 기록하기", "동료 의견 듣기", "습관 점검하기", "상반기 돌아보기", "휴식 일정 잡기", "새 기술 익히기", "작은 결과 공유하기", "지출 기록 살피기", "고마운 사람에게 연락하기", "한 해의 변화 정리하기"];
 
 export function Report({ sample }: { sample: Sample }) {
-  const report = {
+  const mock = {
     overview: sample.focus,
     career: "진행 중인 일에서 이번 주에 완성할 부분을 한 가지 골라 보세요.",
     money: "새 계획에 필요한 비용을 먼저 기록해 보세요.",
     relationships: "가까운 사람과 서로의 계획을 이야기해 보세요.",
     monthly,
   };
+  const [generated, setGenerated] = useState<typeof mock | null>(null);
+  const [status, setStatus] = useState("");
+  const [pending, setPending] = useState(false);
+  const report = generated ?? mock;
+
   return (
     <section className="space-y-3 rounded-2xl border bg-muted p-4">
-      <h3 className="text-lg font-semibold">2027년 신년운세 리포트 · Mock</h3>
+      <h3 className="text-lg font-semibold">2027년 신년운세 리포트 · {generated ? "Gemini" : "Mock"}</h3>
       <p>가상 예시 · {sample.stem} · {sample.annual}</p>
-      <p className="text-muted-foreground">이 화면은 외부 API를 호출하지 않습니다. 미리 작성한 연습용 문구이며 실제 미래를 예측하지 않습니다.</p>
+      <p className="text-muted-foreground">{generated ? "Gemini가 생성한 자기 탐색용 문구입니다." : "미리 작성한 연습용 문구입니다."} 실제 미래를 예측하지 않습니다.</p>
+      <form className="space-y-3" onSubmit={async event => {
+        event.preventDefault();
+        if (pending) return;
+        setPending(true);
+        setStatus("");
+        try {
+          const data = await request<typeof mock | null>("report", {
+            date: sample.date, time: sample.time, fictional_adult_practice: true,
+          });
+          setGenerated(data);
+          if (!data) setStatus("무료 모델을 사용할 수 없어 Mock 예시로 표시합니다.");
+        } catch {
+          setStatus("Persona API에 연결하지 못했습니다. 기존 리포트를 유지합니다.");
+        } finally {
+          setPending(false);
+        }
+      }}>
+        <label className="flex items-start gap-2">
+          <input required type="checkbox" className="mt-1" disabled={pending} />
+          만 18세 이상이며 가상 데이터를 사용했습니다. 오행 분포와 십성만 Gemini에 전송합니다.
+        </label>
+        <Button disabled={pending} type="submit">{pending ? "생성 중…" : "Gemini 해석 요청"}</Button>
+        <p role="status">{status}</p>
+      </form>
       <dl className="grid gap-3 sm:grid-cols-2">
         {[["총운", report.overview], ["직업운", report.career], ["재물운", report.money], ["인간관계운", report.relationships]].map(([label, value]) => (
           <div key={label} className="rounded-2xl border bg-card p-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>
@@ -103,7 +171,7 @@ export function Report({ sample }: { sample: Sample }) {
       <details>
         <summary className="cursor-pointer font-semibold">월별 운세 · 1월~12월</summary>
         <ol className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {monthly.map((item, i) => <li key={item}>{i + 1}월 · {item}</li>)}
+          {report.monthly.map((item, i) => <li key={i}>{i + 1}월 · {item}</li>)}
         </ol>
       </details>
       <details>

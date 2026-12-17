@@ -110,9 +110,9 @@ export function SiteNavigation() {
               </Link>
             </PopoverClose>
             <PopoverClose asChild>
-              <Link href="/saju" className={launcherItemClass}>
+              <Link href="/persona" className={launcherItemClass}>
                 <Image src="/images/사주한입/사주-아이콘.png" alt="" width={62} height={62} className={`${launcherIconClass} my-0.5 size-11`} />
-                재미사주
+                Persona
               </Link>
             </PopoverClose>
           </PopoverContent>

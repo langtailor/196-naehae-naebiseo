@@ -7,7 +7,11 @@ if (!backendUrl) {
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${backendUrl}/:path*` }];
+    const personaUrl = process.env.PERSONA_API_URL ?? "http://127.0.0.1:8081";
+    return [
+      { source: "/api/persona/:path*", destination: `${personaUrl}/:path*` },
+      { source: "/api/:path*", destination: `${backendUrl}/:path*` },
+    ];
   },
 };
 
