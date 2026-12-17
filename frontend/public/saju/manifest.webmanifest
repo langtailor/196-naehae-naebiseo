@@ -1,0 +1,16 @@
+{
+  "id": "/saju",
+  "name": "사주한입 · 내비서",
+  "short_name": "사주한입",
+  "description": "만세력과 규칙 기반 AI로 사주팔자를 탐색하는 실습",
+  "lang": "ko",
+  "start_url": "/saju",
+  "scope": "/saju",
+  "display": "standalone",
+  "theme_color": "#10213d",
+  "background_color": "#f7f7f7",
+  "icons": [
+    { "src": "/saju/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/saju/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

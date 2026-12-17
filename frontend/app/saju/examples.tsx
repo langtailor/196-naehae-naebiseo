@@ -11,7 +11,7 @@ type Sample = (typeof examples)[number];
 export function SamplePicker({ sample, onSelect }: { sample: Sample; onSelect: (value: Sample) => void }) {
   return (
     <>
-      <p>가상의 양력 생년월일시를 선택하세요. 앞의 두 예시는 생시만, 뒤의 두 예시는 날짜만 다릅니다. 선택한 예시는 05·08·09에 함께 적용됩니다.</p>
+      <p>가상의 양력 생년월일시를 선택하세요. 앞의 두 예시는 생시만, 뒤의 두 예시는 날짜만 다릅니다. 선택한 예시는 05와 08에 함께 적용됩니다.</p>
       <div role="group" aria-label="양력 생년월일시 예시" className="flex flex-wrap gap-2">
         {examples.map(item => (
           <Button key={item.date + item.time} aria-pressed={sample === item} variant={sample === item ? "default" : "outline"}

@@ -12,13 +12,13 @@ const pipeline = [
 const stack = [
   ["Frontend", "Next.js, TypeScript"], ["Backend", "Python, FastAPI"],
   ["Algorithm", "Rule-based Algorithm"], ["Knowledge Base", "JSON"],
-  ["LLM", "Gemini API 무료 티어"], ["디자인 패턴", "Adapter, Builder, Strategy, Facade"], ["배포", "Vercel"],
+  ["LLM", "Gemini API 무료 티어"], ["디자인 패턴", "Adapter, Builder, Strategy, Facade"], ["배포", "Vercel · PWA"],
 ];
 
 export function ProgramFlow() {
   return (
     <>
-      <p>같은 날 태어나도 생시가 다르면 어떤 글자가 바뀔까요? 02에서 가상 생년월일시를 선택하고 05에서 사주팔자를 비교해 보세요. 이 화면은 미리 준비한 예제로 전통 명리 규칙과 AI의 역할을 구분하는 실습입니다.</p>
+      <p>같은 날 태어나도 생시가 다르면 어떤 글자가 바뀔까요? 02에서 가상 생년월일시를 선택하고 05에서 사주팔자를 비교한 뒤 08에서 리포트를 확인하고 09에서 홈 화면에 설치해 보세요. 이 화면은 미리 준비한 예제로 전통 명리 규칙과 AI의 역할을 구분하는 실습입니다.</p>
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <section className="rounded-2xl border p-4">
           <h3 className="mb-4 text-base font-semibold">프로그램 실행 흐름</h3>

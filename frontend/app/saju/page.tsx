@@ -6,6 +6,7 @@ import hero from "@/assets/saju-hero-pixel.png";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { ProjectHero } from "@/components/project-hero";
 import { Analysis, examples, Report, SamplePicker } from "./examples";
+import { PwaLesson } from "./pwa-lesson";
 import { Lesson, ProgramFlow, GeminiGuide } from "./lessons";
 
 const steps = [
@@ -16,14 +17,14 @@ const steps = [
   { id: "pillars", number: "05", title: "사주팔자와 십성 분석" },
   { id: "architecture", number: "06", title: "프로젝트 아키텍처" },
   { id: "patterns", number: "07", title: "추천 디자인 패턴" },
-  { id: "annual", number: "08", title: "2027년 세운 분석 알고리즘" },
-  { id: "report", number: "09", title: "Gemini API 기반 신년운세" },
+  { id: "annual", number: "08", title: "2027년 세운 분석과 Gemini 신년운세" },
+  { id: "pwa", number: "09", title: "PWA 설치와 배포" },
 ] as const;
 
 const groups = [
   { title: "입력과 만세력", steps: steps.slice(0, 3) },
   { title: "규칙 분석과 설계", steps: steps.slice(3, 6) },
-  { title: "디자인 패턴과 AI 해석", steps: steps.slice(6) },
+  { title: "설계와 AI 해석·배포", steps: steps.slice(6) },
 ];
 
 export default function SajuPage() {
@@ -59,8 +60,14 @@ export default function SajuPage() {
             {(id === "birth" || id === "pillars") && <SamplePicker sample={sample} onSelect={setSample} />}
             {id === "pillars" && <Analysis sample={sample} />}
             {(id === "calendar" || id === "rules" || id === "architecture" || id === "patterns") && <Lesson topic={id} />}
-            {id === "annual" && <Analysis sample={sample} annual />}
-            {id === "report" && <><GeminiGuide /><Report sample={sample} /></>}
+            {id === "annual" && (
+              <>
+                <Analysis sample={sample} annual />
+                <GeminiGuide />
+                <Report sample={sample} />
+              </>
+            )}
+            {id === "pwa" && <PwaLesson />}
           </section>
         ))}
       </section>
