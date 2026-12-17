@@ -1,11 +1,13 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import styles from "./site-navigation.module.css";
 import { Grid2X2, LogOut, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { api } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -20,6 +22,7 @@ function subscribeTheme(onChange: () => void) {
 }
 
 export function SiteNavigation() {
+  const router = useRouter();
   const loggedIn = useAppStore((state) => state.loggedIn);
   const setLoggedIn = useAppStore((state) => state.setLoggedIn);
   const dark = useSyncExternalStore(
@@ -28,6 +31,25 @@ export function SiteNavigation() {
     () => false,
   );
   const themeLabel = dark ? "라이트 모드로 전환" : "다크 모드로 전환";
+
+  useEffect(() => {
+    // Google 로그인 후 돌아오면 백엔드의 로그인 쿠키로 상태를 확인한다.
+    api<{ email: string }>("/auth/me")
+      .then(() => setLoggedIn(true))
+      .catch(() => setLoggedIn(false));
+  }, [setLoggedIn]);
+
+  function logout() {
+    api<{ ok: boolean }>("/auth/logout", {})
+      .then((result) => {
+        if (!result.ok) return;
+        setLoggedIn(false);
+        router.push("/");
+      })
+      .catch(() => {
+        // 로그아웃이 실패하면 로그인 상태를 유지한다.
+      });
+  }
 
   function toggleTheme() {
     const nextDark = !dark;
@@ -64,7 +86,7 @@ export function SiteNavigation() {
           >
             <PopoverClose asChild>
               {loggedIn ? (
-                <button type="button" className={launcherItemClass} onClick={() => setLoggedIn(false)}>
+                <button type="button" className={launcherItemClass} onClick={logout}>
                   <LogOut aria-hidden="true" className={`${launcherIconClass} my-2 size-8`} />
                   로그아웃
                 </button>

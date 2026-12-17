@@ -1,18 +1,10 @@
-from datetime import datetime
-import os
 from pathlib import Path
 import re
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from supabase import create_client
-
-try:
-    from supabase_auth.errors import AuthApiError
-except ImportError:
-    from gotrue.errors import AuthApiError
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
@@ -21,11 +13,13 @@ if __package__:
 else:
     from titanic.controller.titanic_controller import router as titanic_router
     from launcher.feature.controller.feature_controller import router as feature_router
+    from launcher.login.controller.login_controller import router as login_router
 
 app = FastAPI()
 app.include_router(titanic_router)
 if not __package__:
     app.include_router(feature_router)
+    app.include_router(login_router)
 FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", "https://naebiseo.com", "https://www.naebiseo.com"]
 app.add_middleware(
     CORSMiddleware,
@@ -86,83 +80,8 @@ CURRENCY_QUESTION = re.compile(
 )
 
 
-class LoginRequest(BaseModel):
-    email: str
-    password: str
-
-
 class Question(BaseModel):
     question: str
-
-
-def _create_supabase_client():
-    supabase_url = (os.getenv("SUPABASE_URL") or "").strip()
-    supabase_key = (
-        os.getenv("SUPABASE_KEY")
-        or os.getenv("SUPABASE_PUBLISHABLE_KEY")
-        or os.getenv("SUPABASE_ANON_KEY")
-        or ""
-    ).strip()
-    if not supabase_url or not supabase_key:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Supabase 환경변수(SUPABASE_URL, SUPABASE_KEY)가 설정되지 않았습니다.",
-        )
-    return create_client(supabase_url, supabase_key)
-
-
-@app.post("/login")
-def login(data: LoginRequest):
-    email = data.email.strip()
-    password = data.password
-    if not email or not password:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="이메일과 비밀번호를 입력하세요.",
-        )
-
-    # 프론트에서 넘어온 이메일 과 진입시간을 작성하는 로그
-    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 로그인 요청 이메일: {email}", flush=True)
-
-    supabase = _create_supabase_client()
-    try:
-        response = supabase.auth.sign_in_with_password(
-            {
-                "email": email,
-                "password": password,
-            }
-        )
-    except AuthApiError as e:
-        print(
-            f"[Supabase AuthApiError] status={getattr(e, 'status', None)} message={e}",
-            flush=True,
-        )
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="아이디 또는 비밀번호가 올바르지 않거나 승인되지 않은 계정입니다.",
-        )
-    except HTTPException:
-        raise
-    except Exception as e:
-        print(f"[로그인 서버 오류] {type(e).__name__}: {e}", flush=True)
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="로그인 확인 중 오류가 발생했습니다.",
-        )
-
-    if not response or not response.user or not response.session:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="아이디 또는 비밀번호가 올바르지 않습니다.",
-        )
-
-    return {
-        "ok": True,
-        "user": {
-            "id": response.user.id,
-            "email": response.user.email,
-        },
-    }
 
 
 @app.post("/chat")

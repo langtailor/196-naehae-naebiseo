@@ -1,69 +1,35 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { api } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 
-type LoginResponse = { ok: boolean; user?: { email?: string } };
+type LoginFormProps = { failed: boolean };
 
-export function LoginForm() {
+export function LoginForm({ failed }: LoginFormProps) {
   const router = useRouter();
   const loggedIn = useAppStore((state) => state.loggedIn);
-  const setLoggedIn = useAppStore((state) => state.setLoggedIn);
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    if (loggedIn) router.replace("/");
+    if (loggedIn) router.replace("/admin");
   }, [loggedIn, router]);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending) return;
-    const fields = new FormData(event.currentTarget);
-    setError("");
-    setPending(true);
-
-    try {
-      const result = await api<LoginResponse>("/login", {
-        email: fields.get("email"),
-        password: fields.get("password"),
-      });
-      if (result?.ok !== true || !result.user?.email) {
-        throw new Error("로그인에 실패했습니다.");
-      }
-      setLoggedIn(true);
-    } catch (error) {
-      setError(error instanceof Error ? error.message : "로그인에 실패했습니다.");
-    } finally {
-      setPending(false);
-    }
-  }
 
   if (loggedIn) return null;
 
   return (
     <main className="grid flex-1 place-items-center bg-background p-5">
-      <form className="grid w-full max-w-sm gap-3 rounded-2xl border bg-card p-7 shadow-sm" onSubmit={submit}>
+      <section className="grid w-full max-w-sm gap-3 rounded-2xl border bg-card p-7 shadow-sm">
         <h1 className="text-2xl font-semibold">내비서 로그인</h1>
-        <p className="mb-2 text-sm text-muted-foreground">등록된 이메일로 로그인하세요.</p>
-        <Label htmlFor="email" className="font-normal">이메일</Label>
-        <Input id="email" name="email" type="email" autoComplete="username"
-          placeholder="example@email.com" required />
-        <Label htmlFor="password" className="font-normal">비밀번호</Label>
-        <Input id="password" name="password" type="password"
-          autoComplete="current-password" required />
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <Button type="submit" disabled={pending}>
-          {pending ? "로그인 중…" : "로그인"}
+        <p className="mb-2 text-sm text-muted-foreground">Google 계정으로 로그인하세요.</p>
+        {failed && <p role="alert" className="text-sm text-destructive">Google 로그인에 실패했습니다. 다시 시도하세요.</p>}
+        <Button asChild>
+          {/* OAuth 는 페이지 이동이 필요하므로 백엔드 주소로 직접 이동한다. */}
+          <a href="/api/auth/google">Google로 로그인</a>
         </Button>
         <Link href="/" className="justify-self-center text-sm underline underline-offset-4">홈으로</Link>
-      </form>
+      </section>
     </main>
   );
 }
