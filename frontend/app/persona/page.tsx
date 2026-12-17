@@ -24,7 +24,7 @@ export default function PersonaPage() {
                 width={1536}
                 height={1024}
                 unoptimized
-                className="block aspect-[3/2] h-auto w-full bg-[#f4f4f4] object-cover"
+                className="block aspect-[3/2] h-auto w-full bg-[#f4f4f4] object-cover transition-[filter] duration-200 group-hover:brightness-[0.918]"
               />
               <div className="min-h-24 px-[18px] pt-[17px] pb-[22px]">
                 <div className="flex items-center justify-between gap-2">
@@ -39,7 +39,10 @@ export default function PersonaPage() {
             </>
           );
           return (
-            <li key={id} className="overflow-hidden rounded-2xl bg-white text-[#171717] shadow-[0_4px_14px_#0002]">
+            <li
+              key={id}
+              className="group overflow-hidden rounded-2xl bg-white text-[#171717] shadow-[0_4px_14px_#0002] transition duration-200 hover:bg-[#ededed] hover:shadow-lg motion-safe:hover:-translate-y-1"
+            >
               {available ? (
                 <Link href="/persona/saju" className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-600">
                   {card}
