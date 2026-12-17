@@ -9,3 +9,4 @@ xgboost-cpu
 openpyxl
 python-multipart
 googlemaps
+folium
