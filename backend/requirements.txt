@@ -5,7 +5,7 @@ python-dotenv
 scikit-learn 
 pandas 
 seaborn
-xgboost
+xgboost-cpu
 openpyxl
 python-multipart
 googlemaps
