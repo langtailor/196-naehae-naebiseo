@@ -16,6 +16,7 @@ const projects = [
     title: "내가 서울시장이라면 CCTV 1,000대를 어디에 배분할까?",
     category: "데이터 분석",
     image: "/images/seoul-cctv.png",
+    icon: "/images/seoul-data/CCTV.png",
     description: "서울시 자치구별 범죄 발생 현황과 경찰서별 검거 지표를 분석하고, Folium으로 지도에 시각화해 보세요.",
     tags: ["Python", "Folium", "공공데이터"],
     href: "/seoul-cctv",
@@ -68,7 +69,7 @@ export function ProjectCards() {
                   alt=""
                   width={104}
                   height={104}
-                  className="absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm"
+                  className={`absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm ${project.href === "/seoul-cctv" ? "scale-[0.67]" : ""}`}
                 />
               )}
             </div>

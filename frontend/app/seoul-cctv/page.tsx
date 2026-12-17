@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Geocoding } from "./geocoding";
 import { SimulationForm } from "./simulation-form";
 import { useState } from "react";
-import { Cctv } from "lucide-react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { DataPreparation, DistrictComparison } from "./district-analysis";
@@ -54,9 +53,13 @@ export default function SeoulCctvPage() {
       <section aria-labelledby="seoul-cctv-title" className="mt-6 min-h-(--content-min-height) rounded-2xl border border-border bg-card p-4 text-foreground sm:p-5">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center text-primary min-[375px]:size-[72px]">
-              <Cctv aria-hidden className="size-10 min-[375px]:size-12" strokeWidth={1.6} />
-            </span>
+            <Image
+              src="/images/seoul-data/CCTV.png"
+              alt=""
+              width={104}
+              height={104}
+              className="-m-4 w-20 shrink-0 scale-[0.67] drop-shadow-sm min-[375px]:w-[104px]"
+            />
             <div>
               <h1 id="seoul-cctv-title" className="text-xl font-bold text-balance break-keep sm:text-2xl">내가 서울시장이라면 CCTV 1,000대를 어디에 배분할까?</h1>
               <p className="text-sm text-muted-foreground">Seoul CCTV · Data Analysis Project</p>
