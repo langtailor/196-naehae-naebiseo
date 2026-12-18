@@ -31,18 +31,18 @@ export const familySeats = [
     color: "#aebb62", path: "M10 390 L300 240 305 335 455 450 500 410 600 510 415 515 200 610 10 530 Z",
   },
   {
-    name: "랭폴더", role: "지식관리자", room: "자료실",
+    name: "랭폴더", role: "지식관리실", room: "지식관리실",
     intro: "로컬 문서와 프로젝트 지식을 정리합니다.",
     icon: "/images/랭패밀리-아이콘/랭폴더-줄자.webp", href: "https://langfolder.com/",
     x: 1400, y: 515, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses",
-    color: "#a7bfd1", path: "M1360 248 L1660 390 1660 530 1470 610 1240 535 1260 420 1360 365 Z",
+    color: "#8751bc", path: "M1360 248 L1660 390 1660 530 1470 610 1215 505 1315 440 1315 365 1360 340 Z",
   },
   {
     name: "랭퀀트", role: "투자자", room: "분석실",
     intro: "시장 데이터와 투자 전략을 분석합니다.",
     icon: "/images/랭패밀리-아이콘/랭퀀트-과녁.webp", href: "https://langquants.com/",
     x: 1195, y: 396, hair: "#503936", shirt: "#347369", style: "bob", accessory: "tie",
-    color: "#a7bfd1", path: "M1060 106 L1360 248 1360 365 1260 420 1240 535 1025 365 1045 280 Z",
+    color: "#a7bfd1", path: "M1060 106 L1360 248 1360 340 1315 365 1315 440 1215 505 1025 365 1045 280 Z",
   },
   {
     name: "내비서", role: "랭테일러 비서", room: "비서실",
