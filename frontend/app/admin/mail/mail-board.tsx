@@ -16,15 +16,12 @@ export interface Mail {
   sent_at: string;
 }
 
-const PAGE_SIZE = 20;
+const DEMO_PAGE_SIZE = 10;
 const BLOCK_SIZE = 10;
-
-// 메일 API를 연결하기 전이라 목록은 비어 있다. 연결하면 백엔드 응답으로 채운다.
-const mails: Mail[] = [];
 
 type Mode = "list" | "write";
 
-export function MailBoard({ demo = false }: { demo?: boolean }) {
+export function MailBoard({ demo = false, mails = [] }: { demo?: boolean; mails?: Mail[] }) {
   const [mode, setMode] = useState<Mode>("list");
 
   return (
@@ -53,20 +50,20 @@ export function MailBoard({ demo = false }: { demo?: boolean }) {
         </div>
       </header>
       {demo && <p className="mt-4 text-sm text-muted-foreground">데모에서는 메일 작성을 연습할 수 있습니다. 실제 발송은 관리자만 가능합니다.</p>}
-      {mode === "list" ? <MailList /> : <MailWrite demo={demo} />}
+      {mode === "list" ? <MailList mails={mails} pageSize={demo ? DEMO_PAGE_SIZE : 20} /> : <MailWrite demo={demo} />}
     </>
   );
 }
 
-function MailList() {
+function MailList({ mails, pageSize }: { mails: Mail[]; pageSize: number }) {
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<number | null>(null);
 
-  const totalPages = Math.max(1, Math.ceil(mails.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(mails.length / pageSize));
   const blockStart = Math.floor((page - 1) / BLOCK_SIZE) * BLOCK_SIZE + 1;
   const blockEnd = Math.min(blockStart + BLOCK_SIZE - 1, totalPages);
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, index) => blockStart + index);
-  const visible = mails.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const visible = mails.slice((page - 1) * pageSize, page * pageSize);
 
   const goTo = (next: number) => {
     setPage(next);
@@ -91,11 +88,11 @@ function MailList() {
                   aria-expanded={open}
                   aria-controls={`mail-body-${mail.id}`}
                   onClick={() => setOpenId(open ? null : mail.id)}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm hover:bg-muted/50"
+                  className="grid w-full grid-cols-[1fr_auto_auto] items-center gap-x-3 gap-y-1 px-4 py-3 text-left text-sm hover:bg-muted/50 aria-expanded:bg-muted sm:grid-cols-[7rem_1fr_auto_auto]"
                 >
-                  <span className="w-28 shrink-0 truncate text-muted-foreground">{mail.sender}</span>
-                  <span className="min-w-0 flex-1 truncate font-medium">{mail.subject}</span>
-                  <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">{mail.sent_at}</span>
+                  <span className="truncate text-muted-foreground">{mail.sender}</span>
+                  <span className="col-span-3 row-start-2 font-medium break-keep sm:col-span-1 sm:row-auto">{mail.subject}</span>
+                  <span className="text-xs text-muted-foreground">{mail.sent_at}</span>
                   <ChevronDown aria-hidden="true" className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
                 </button>
                 <div id={`mail-body-${mail.id}`} hidden={!open} className="whitespace-pre-wrap bg-muted/30 px-4 py-3 text-sm">
@@ -111,9 +108,9 @@ function MailList() {
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="이전 10페이지"
-          disabled={blockStart === 1}
-          onClick={() => goTo(blockStart - 1)}
+          aria-label="이전 페이지"
+          disabled={page === 1}
+          onClick={() => goTo(page - 1)}
         >
           <ChevronLeft aria-hidden="true" />
         </Button>
@@ -133,9 +130,9 @@ function MailList() {
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="다음 10페이지"
-          disabled={blockEnd === totalPages}
-          onClick={() => goTo(blockEnd + 1)}
+          aria-label="다음 페이지"
+          disabled={page === totalPages}
+          onClick={() => goTo(page + 1)}
         >
           <ChevronRight aria-hidden="true" />
         </Button>

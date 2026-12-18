@@ -1,3 +1,4 @@
+import { demoMessages } from "./messages";
 import { AdminGuard } from "@/components/admin-guard";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { MailBoard } from "../../admin/mail/mail-board";
@@ -11,7 +12,7 @@ export default function DemoMailPage() {
           aria-labelledby="admin-mail-title"
           className="min-h-(--content-min-height) rounded-2xl border border-border bg-card p-4 text-foreground sm:p-5"
         >
-          <MailBoard demo />
+          <MailBoard demo mails={demoMessages} />
         </section>
       </AdminGuard>
     </main>
