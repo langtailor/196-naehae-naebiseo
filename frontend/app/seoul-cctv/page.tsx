@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Geocoding } from "./geocoding";
 import { SimulationForm } from "./simulation-form";
+import { SeoulMap } from "./seoul-map";
 import { useState } from "react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
@@ -90,18 +91,9 @@ export default function SeoulCctvPage() {
               <div className="mx-auto max-w-3xl space-y-6">
                 <SimulationForm />
                 <figure>
-                  <a href="/images/seoul-data/dashboard.svg" target="_blank" rel="noopener noreferrer" aria-label="대시보드 예시 원본 크기로 보기 (새 탭)">
-                    <Image
-                      src="/images/seoul-data/dashboard.svg"
-                      alt="2027년 서울시 CCTV 배분 시뮬레이션 예시. 25개 구에 1,000대를 설치하는 6가지 전략의 지도와 자치구별 배분 결과, 정책별 비교 영역"
-                      width={768}
-                      height={710}
-                      unoptimized
-                      className="w-full rounded-2xl"
-                    />
-                  </a>
+                  <SeoulMap />
                   <figcaption className="mt-3 text-sm leading-6 break-keep text-muted-foreground">
-                    2027년 배분안의 화면 예시입니다. 지도를 선택하면 새 탭에서 확대할 수 있습니다.
+                    Folium 지도와 같은 자치구별 지표입니다. 범죄·검거는 2021년, CCTV·인구는 2025년 기준입니다.
                   </figcaption>
                 </figure>
                 <AgentOutlook />
