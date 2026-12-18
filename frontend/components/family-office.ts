@@ -22,8 +22,8 @@ export const familySeats = [
     color: "#aebb62", path: "M300 240 L490 157 500 410 455 450 305 335 Z",
   },
   {
-    name: "랭킵", role: "교사", room: "AI 강의실",
-    intro: "AI 강의와 실습 자료, 학생 프로젝트를 관리합니다.",
+    name: "랭킵", role: "AI 연구원", room: "AI 연구실",
+    intro: "AI 모델을 실험하고 연구 결과를 강의와 학생 프로젝트에 활용합니다.",
     icon: "/images/랭패밀리-아이콘/랭킵-옷핀.webp", href: "https://langkeep.com/",
     x: 342, y: 515, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses",
     color: "#314e73", path: "M10 390 L300 240 305 335 455 450 500 410 600 510 755 610 470 785 10 530 Z",

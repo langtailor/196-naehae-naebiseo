@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, X } from "lucide-react";
 import office from "@/assets/agent-office.webp";
+import android from "@/assets/lab-android.webp";
 import { OfficeViewport } from "./office-viewport";
 import { OfficeAvatar } from "./office-avatar";
 import { familySeats } from "./family-office";
@@ -51,7 +52,20 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office} alt="공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실" priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           {demo && (
+            <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
+              className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
+          )}
+          {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
+              {/* Neural network display on the angled whiteboard. */}
+              <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
+                <rect width="76" height="54" rx="2" fill="#102f46" />
+                <path d="M10 14 38 9 66 27 38 45 10 14M10 40 38 9M10 40 38 45M10 14 38 27 10 40M38 27H66"
+                  stroke="#55bbdf" strokeWidth="2" fill="none" />
+                {[[10,14],[10,40],[38,9],[38,27],[38,45],[66,27]].map(([x,y]) => (
+                  <circle key={y + "-" + x} cx={x} cy={y} r="4" fill="#81fff1" />
+                ))}
+              </g>
               {familySeats.map(seat => (
                 <path key={seat.name} d={seat.path}
                   className="cursor-pointer fill-transparent transition-colors hover:fill-white/15"
