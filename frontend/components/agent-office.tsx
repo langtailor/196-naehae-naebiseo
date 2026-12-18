@@ -81,7 +81,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           {demo && <OfficeTools />}
           <ul>
             {agents.map(agent => {
-              const label = "role" in agent && agent.name !== "내비서" ? `${agent.name} · ${agent.role}` : agent.name;
+              const label = "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const mail = agent.name === "메일관리자";
               const content = (
                 <>
