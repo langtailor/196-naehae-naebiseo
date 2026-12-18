@@ -1,10 +1,11 @@
+import os
 from pathlib import Path
 import re
-
+import resend
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
@@ -12,12 +13,17 @@ if __package__:
     from .titanic.controller.titanic_controller import router as titanic_router
     from .seoul.controller.map_controller import router as seoul_map_router
     from .seoul.controller.seoul_controller import router as seoul_allocation_router
+
+    def require_login(request: Request) -> None:
+        # 패키지 실행에서는 로그인 라우터가 없으므로 메일 발송을 막는다.
+        raise HTTPException(status_code=503, detail="로그인을 확인할 수 없어 메일을 보낼 수 없습니다.")
 else:
     from titanic.controller.titanic_controller import router as titanic_router
     from seoul.controller.map_controller import router as seoul_map_router
     from seoul.controller.seoul_controller import router as seoul_allocation_router
     from launcher.feature.controller.feature_controller import router as feature_router
     from launcher.login.controller.login_controller import router as login_router
+    from launcher.login.controller.login_controller import me as require_login
 
 app = FastAPI()
 app.include_router(titanic_router)
@@ -34,81 +40,36 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-CAPITALS = {
-    "한국": "서울",
-    "대한민국": "서울",
-    "미국": "워싱턴 D.C.",
-    "일본": "도쿄",
-    "중국": "베이징",
-}
 
-PLANETS = {
-    "수성": "1번째",
-    "금성": "2번째",
-    "지구": "3번째",
-    "화성": "4번째",
-    "목성": "5번째",
-    "토성": "6번째",
-    "천왕성": "7번째",
-    "해왕성": "8번째",
-}
-
-CURRENCIES = {
-    "한국": "원",
-    "미국": "달러",
-    "일본": "엔",
-    "중국": "위안",
-    "영국": "파운드",
-}
-
-# 수도와 화폐 질문에 공통으로 쓰는 질문 끝맺음
-QUESTION_END = (
-    r"(?:\s*[는은가])?\s*"
-    r"(?:어딘가|어디(?:야|예요|인가|인가요|입니까|인지\s*알려\s*줘)?|"
-    r"뭔가|뭐(?:야|예요|죠|인가요)?|무엇(?:인가|인가요|입니까)?|알려\s*줘)?"
-    r"\s*[?!.]*"
-)
-
-CAPITAL_QUESTION = re.compile(
-    r"(대한민국|한국|미국|일본|중국)(?:\s*의)?\s*수도" + QUESTION_END
-)
-
-PLANET_QUESTION = re.compile(
-    r"(수성|금성|지구|화성|목성|토성|천왕성|해왕성)(?:\s*[는은])?\s*"
-    r"(?:몇\s*번째(?:\s*행성)?(?:\s*(?:야|예요|인가|인가요|입니까))?|"
-    r"어디(?:야|예요|인가요|입니까|인지\s*알려\s*줘)?|"
-    r"뭐(?:야|예요|죠)?|알려\s*줘)?\s*[?!.]*"
-)
-
-CURRENCY_QUESTION = re.compile(
-    r"(대한민국|한국|미국|일본|중국|영국)(?:\s*의)?\s*(?:화폐\s*단위|화폐|통화)"
-    + QUESTION_END
-)
+resend.api_key = os.getenv("RESEND_API_KEY")
+# 인증한 도메인 주소가 없으면 Resend 테스트 주소로 보낸다(계정 주인에게만 발송 가능).
+RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "onboarding@resend.dev")
 
 
-class Question(BaseModel):
-    question: str
+class SendEmailRequest(BaseModel):
+    recipient: str = Field(min_length=3, max_length=320, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    subject: str = Field(min_length=1, max_length=200)
+    body: str = Field(min_length=1, max_length=20000)
 
 
-@app.post("/chat")
-def chat(data: Question):
-    question = data.question.strip()
+class SendEmailResult(BaseModel):
+    id: str
 
-    match = CAPITAL_QUESTION.fullmatch(question)
-    if match:
-        country = match.group(1)
-        return {"answer": f"{CAPITALS[country]}입니다."}
 
-    match = PLANET_QUESTION.fullmatch(question)
-    if match:
-        planet = match.group(1)
-        return {"answer": f"태양에서 {PLANETS[planet]} 행성입니다."}
+@app.post("/send-email")
+def send_email(data: SendEmailRequest, request: Request) -> SendEmailResult:
+    # 로그인한 관리자만 보낼 수 있다. 로그인이 없으면 401을 그대로 돌려준다.
+    require_login(request)
+    if not resend.api_key:
+        raise HTTPException(status_code=500, detail="메일 발송 설정(RESEND_API_KEY)이 없습니다.")
+    try:
+        sent = resend.Emails.send({
+            "from": RESEND_FROM_EMAIL,
+            "to": [data.recipient],
+            "subject": data.subject,
+            "text": data.body,
+        })
+    except resend.exceptions.ResendError as error:
+        raise HTTPException(status_code=502, detail=f"메일을 보내지 못했습니다: {error}") from error
+    return SendEmailResult(id=sent["id"])
 
-    match = CURRENCY_QUESTION.fullmatch(question)
-    if match:
-        country = match.group(1)
-        if country == "대한민국":
-            country = "한국"
-        return {"answer": f"{CURRENCIES[country]}입니다."}
-
-    return {"answer": "해당 정보가 없습니다."}

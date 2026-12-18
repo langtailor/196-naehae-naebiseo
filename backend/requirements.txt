@@ -10,3 +10,4 @@ openpyxl
 python-multipart
 googlemaps
 folium
+resend
