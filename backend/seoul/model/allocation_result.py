@@ -1,4 +1,22 @@
-class AllocationResult:
+from pydantic import BaseModel
 
-    def __init__(self):
-        pass
+from .allocation_request import AllocationStrategy
+
+
+class DistrictAllocation(BaseModel):
+    district: str
+    current_cctv: int
+    added_cctv: int
+    current_arrest_rate: float
+    expected_arrest_rate: float
+
+
+class AllocationResult(BaseModel):
+    year: int
+    total: int
+    minimum: int
+    maximum: int
+    strategy: AllocationStrategy
+    current_arrest_rate: float
+    expected_arrest_rate: float
+    districts: list[DistrictAllocation]
