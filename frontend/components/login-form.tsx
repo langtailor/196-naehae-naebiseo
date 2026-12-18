@@ -10,13 +10,17 @@ import { api } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 
 const rememberedIdKey = "naebiseo-demo-id";
+const defaultId = "tester";
+
 function restoreId(form: HTMLFormElement | null) {
   if (!form) return;
   try {
     const saved = localStorage.getItem(rememberedIdKey);
-    if (saved === null || saved === "neabiseo") return;
-    form.querySelector<HTMLInputElement>("#username")!.value = saved;
-    form.querySelector<HTMLInputElement>("#remember")!.checked = !!saved;
+    if (saved === null) return;
+    const username = saved === "naebiseo" || saved === "neabiseo" ? defaultId : saved;
+    form.querySelector<HTMLInputElement>("#username")!.value = username;
+    form.querySelector<HTMLInputElement>("#remember")!.checked = !!username;
+    if (username !== saved) saveId(username);
   } catch {
     // 브라우저의 저장소 사용이 차단되면 기본값을 유지한다.
   }
@@ -71,7 +75,7 @@ export function LoginForm({ error }: { error?: string }) {
         <h1 className="text-2xl font-semibold">내비서 로그인</h1>
         <form ref={restoreId} onSubmit={submit} className="grid gap-3" method="post">
           <Label htmlFor="username">아이디</Label>
-          <Input id="username" name="username" defaultValue="tester" autoComplete="off" placeholder="tester" required />
+          <Input id="username" name="username" defaultValue={defaultId} autoComplete="off" placeholder={defaultId} required />
           <Label htmlFor="password">비밀번호</Label>
           <Input id="password" name="password" type="password" autoComplete="off" placeholder="비밀번호를 입력하세요" required />
           <Label className="my-1 cursor-pointer">
