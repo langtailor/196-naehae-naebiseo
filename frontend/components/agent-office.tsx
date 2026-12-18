@@ -43,14 +43,18 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
   const mailHref = demo ? "/demo/mail" : "/admin/mail";
   return (
     <section aria-labelledby="agent-office-title">
-      <div className="mb-3 flex items-center justify-between">
-        <h1 id="agent-office-title" className="text-base font-bold sm:text-xl">
-          <span className="mr-2 text-primary" aria-hidden>✦</span>{demo ? "랭패밀리 사무실" : "에이전트 사무실"}
-        </h1>
-        <Link href={mailHref} className={`flex items-center gap-1 text-sm font-semibold hover:underline ${demo ? "" : "min-[900px]:hidden"}`}>
-          <Mail size={15} /> 메일 관리
-        </Link>
-      </div>
+      {demo ? (
+        <h1 id="agent-office-title" className="sr-only">랭패밀리 사무실</h1>
+      ) : (
+        <div className="mb-3 flex items-center justify-between">
+          <h1 id="agent-office-title" className="text-base font-bold sm:text-xl">
+            <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 사무실
+          </h1>
+          <Link href={mailHref} className="flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
+            <Mail size={15} /> 메일 관리
+          </Link>
+        </div>
+      )}
       <OfficeViewport transparent={demo}>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office}
