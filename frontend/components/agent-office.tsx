@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, X } from "lucide-react";
 import office from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
+import kitchenShelf from "@/assets/kitchen-shelf.webp";
 import { OfficeViewport } from "./office-viewport";
 import { OfficeAvatar } from "./office-avatar";
 import { familySeats } from "./family-office";
@@ -52,8 +53,12 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office} alt="공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실" priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           {demo && (
-            <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
-              className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
+            <>
+              <Image src={kitchenShelf} alt="레시피 주방의 요리도구 진열장" unoptimized
+                className="pointer-events-none absolute top-[16.5%] left-[27.1%] w-[9.9%] origin-left -skew-y-[7deg]" />
+              <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
+                className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
+            </>
           )}
           {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">

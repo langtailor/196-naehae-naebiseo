@@ -18,7 +18,7 @@ export const familySeats = [
     name: "랭쿡", role: "요리사", room: "레시피 주방",
     intro: "반복해서 쓸 수 있는 AI 개발 레시피를 정리합니다.",
     icon: "/images/랭패밀리-아이콘/랭쿡-쓰레드.webp", href: "https://langcook.com/",
-    x: 427, y: 405, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron",
+    x: 521, y: 380, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron",
     color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
   },
   {
