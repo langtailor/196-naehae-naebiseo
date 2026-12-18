@@ -53,12 +53,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
       <OfficeViewport transparent={demo}>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office}
-            alt={demo ? "중앙에 랭테일러 로고, 아래쪽에 게스트 회의실이 있는 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
+            alt={demo ? "중앙에 테일러버드 트로피, 아래쪽에 게스트 회의실이 있는 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
             priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
-          {demo && (
-            <Image src="/logo/langtailor-logo.webp" alt="" width={104} height={108} unoptimized
-              className="pointer-events-none absolute bottom-[50.5%] left-1/2 h-auto w-[6.2%] -translate-x-1/2" />
-          )}
           {demo && (
             <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
               className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
