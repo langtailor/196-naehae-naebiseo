@@ -154,6 +154,18 @@ interface SendEmailResult {
   id: string;
 }
 
+const demoSubject = "[테스트 메일] 하루를 시작하며 읽는 철학자의 문장 10선";
+const demoBody = `성찰하지 않는 삶은 살 가치가 없다. — 소크라테스
+나는 생각한다. 그러므로 나는 존재한다. — 데카르트
+인간은 생각하는 갈대다. — 파스칼
+천 리 길도 발밑에서 시작된다. — 노자
+세 사람이 함께 걸으면 그중에 반드시 나의 스승이 있다. — 공자
+사람을 괴롭히는 것은 사건 자체가 아니라 그 사건에 대한 판단이다. — 에픽테토스
+우리에게 주어진 시간이 짧은 것이 아니라 우리가 많은 시간을 낭비하는 것이다. — 세네카
+그대 자신의 지성을 사용할 용기를 가져라. — 칸트
+살아갈 이유가 있는 사람은 거의 어떤 어려움도 견딜 수 있다. — 니체
+내 언어의 한계는 내 세계의 한계다. — 비트겐슈타인`;
+
 function MailWrite({ demo }: { demo: boolean }) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -161,7 +173,10 @@ function MailWrite({ demo }: { demo: boolean }) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (demo) return;
+    if (demo) {
+      setMessage("데모 모드에서는 메일이 전송되지 않습니다.");
+      return;
+    }
     const form = event.currentTarget;
     const data = new FormData(form);
     const request: SendEmailRequest = {
@@ -185,25 +200,28 @@ function MailWrite({ demo }: { demo: boolean }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 pt-4">
+    <form onSubmit={handleSubmit} noValidate={demo} className="space-y-4 pt-4">
       <div className="space-y-1.5">
         <Label htmlFor="mail-recipient">받는 사람</Label>
         <Input id="mail-recipient" name="recipient" type="email" required placeholder="name@example.com" />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="mail-subject">제목</Label>
-        <Input id="mail-subject" name="subject" required />
+        <Input id="mail-subject" name="subject" defaultValue={demo ? demoSubject : ""} required />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="mail-body">내용</Label>
-        <Textarea id="mail-body" name="body" required className="min-h-64" />
+        <Textarea id="mail-body" name="body" defaultValue={demo ? demoBody : ""} required className="min-h-64" />
       </div>
       <div className="flex items-center justify-end gap-3">
-        {message && (
+        {!demo && message && (
           <p role="alert" className={`text-sm ${failed ? "text-destructive" : "text-muted-foreground"}`}>{message}</p>
         )}
-        <Button type="submit" disabled={demo || sending}>{sending ? "보내는 중…" : "보내기"}</Button>
+        <Button type="submit" disabled={sending}>{sending ? "보내는 중…" : "보내기"}</Button>
       </div>
+      {demo && message && (
+        <p role="alert" className="text-right text-sm font-medium text-red-700 dark:text-red-400">{message}</p>
+      )}
     </form>
   );
 }
