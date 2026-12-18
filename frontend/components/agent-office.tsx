@@ -83,16 +83,24 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               const mail = agent.name === "메일관리자";
               const content = (
                 <>
+                  {"workstation" in agent && (
+                    <Image src={agent.workstation} alt="홀로그램과 코드 모니터 앞에서 작업하는 개발자"
+                      unoptimized className="h-auto w-full drop-shadow-md" />
+                  )}
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
                   <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md">
                     <span className="size-1.5 rounded-full bg-emerald-400" />
                     {label}
                     {mail && <ArrowUpRight size={13} />}
                   </span>
-                  <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{agent.room}</span>
+                  {!("workstation" in agent) && (
+                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{agent.room}</span>
+                  )}
                 </>
               );
-              const marker = "flex h-[5cqw] w-[6cqw] items-end justify-center";
+              const marker = "workstation" in agent
+                ? "flex w-[18cqw] justify-center"
+                : "flex h-[5cqw] w-[6cqw] items-end justify-center";
               return (
                 <li key={agent.name}
                   className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"

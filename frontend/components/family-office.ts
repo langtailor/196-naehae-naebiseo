@@ -1,10 +1,12 @@
+import productLab from "@/assets/product-lab.webp";
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
-    name: "랭테일러", role: "총괄 매니저", room: "총괄실",
-    intro: "교육, 도입 진단, PoC와 맞춤 제작을 총괄합니다.",
+    name: "랭테일러", role: "제품 개발실", room: "제품 개발실",
+    intro: "업무에 필요한 AI 제품을 설계하고, 시제품을 개발해 성능을 검증합니다.",
     icon: "/images/랭패밀리-아이콘/랭테일러-바늘.webp", href: "https://langtailor.com/",
-    x: 835, y: 300, hair: "#403239", shirt: "#334768", style: "short", accessory: "tie",
+    x: 835, y: 276, workstation: productLab,
     color: "#09524b", path: "M610 106 L835 0 1060 106 1045 280 910 350 755 350 630 280 Z",
   },
   {
