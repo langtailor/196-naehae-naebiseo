@@ -106,7 +106,7 @@ export function SiteNavigation() {
             <PopoverClose asChild>
               <Link href="/feature" className={launcherItemClass}>
                 <Image src="/images/타이타닉/titanic-icon.png" alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
-                피처 작업
+                파일업로드
               </Link>
             </PopoverClose>
             <PopoverClose asChild>
