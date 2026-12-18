@@ -11,15 +11,18 @@ load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 if __package__:
     from .titanic.controller.titanic_controller import router as titanic_router
     from .seoul.controller.map_controller import router as seoul_map_router
+    from .seoul.controller.allocation_controller import router as seoul_allocation_router
 else:
     from titanic.controller.titanic_controller import router as titanic_router
     from seoul.controller.map_controller import router as seoul_map_router
+    from seoul.controller.allocation_controller import router as seoul_allocation_router
     from launcher.feature.controller.feature_controller import router as feature_router
     from launcher.login.controller.login_controller import router as login_router
 
 app = FastAPI()
 app.include_router(titanic_router)
 app.include_router(seoul_map_router)
+app.include_router(seoul_allocation_router)
 if not __package__:
     app.include_router(feature_router)
     app.include_router(login_router)
