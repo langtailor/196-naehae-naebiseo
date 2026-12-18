@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Geocoding } from "./geocoding";
-import { SimulationForm } from "./simulation-form";
+import { SimulationForm, type AllocationResult } from "./simulation-form";
 import { SeoulMap } from "./seoul-map";
 import { useState } from "react";
 import hero from "@/assets/seoul-cctv-hero-pixel.png";
@@ -35,6 +35,7 @@ const groups = [
 
 export default function SeoulCctvPage() {
   const [current, setCurrent] = useState<(typeof steps)[number]>(steps[0]);
+  const [allocation, setAllocation] = useState<AllocationResult | null>(null);
 
   return (
     <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pb-6">
@@ -89,8 +90,8 @@ export default function SeoulCctvPage() {
               <DistrictComparison />
             ) : (
               <div className="space-y-6">
-                <SimulationForm />
-                <SeoulMap />
+                <SimulationForm result={allocation} onResult={setAllocation} />
+                <SeoulMap allocation={allocation} />
                 <div className="mx-auto max-w-3xl">
                   <AgentOutlook />
                 </div>

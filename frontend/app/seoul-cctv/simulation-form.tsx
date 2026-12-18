@@ -5,17 +5,29 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "@/lib/api";
 
 type AllocationStrategy = "equal" | "proportional" | "weighted" | "greedy" | "integer_programming" | "genetic";
 type SliderName = "total" | "minimum" | "maximum";
 
-interface AllocationParams {
+export interface DistrictAllocation {
+  district: string;
+  current_cctv: number;
+  added_cctv: number;
+  current_arrest_rate: number;
+  expected_arrest_rate: number;
+}
+
+export interface AllocationResult {
   year: number;
   total: number;
   minimum: number;
   maximum: number;
   strategy: AllocationStrategy;
+  current_arrest_rate: number;
+  expected_arrest_rate: number;
+  districts: DistrictAllocation[];
 }
 
 const DEFAULT_YEAR = 2027;
@@ -24,7 +36,7 @@ const DEFAULT_SLIDERS: Record<SliderName, number> = { total: 1000, minimum: 10, 
 
 const sliders: { name: SliderName; label: string; min: number; max: number; step: number }[] = [
   { name: "total", label: "신규 설치 목표(대)", min: 1, max: 5000, step: 1 },
-  { name: "minimum", label: "자치구별 최소(대)", min: 0, max: 200, step: 1 },
+  { name: "minimum", label: "자치구별 최소(대)", min: 1, max: 200, step: 1 },
   { name: "maximum", label: "자치구별 최대(대)", min: 1, max: 200, step: 1 },
 ];
 
@@ -39,8 +51,21 @@ const strategies: { value: AllocationStrategy; label: string }[] = [
 
 const strategyLabel = (value: AllocationStrategy) => strategies.find(item => item.value === value)?.label ?? value;
 
-export function SimulationForm() {
+const toInputs = (values: Record<SliderName, number>) =>
+  ({ total: String(values.total), minimum: String(values.minimum), maximum: String(values.maximum) });
+
+// 직접 입력값은 1 이상, 슬라이더 최댓값 이하의 정수만 허용한다
+const isValidInput = (text: string, min: number, max: number) => {
+  const value = Number(text);
+  return text.trim() !== "" && Number.isInteger(value) && value >= min && value <= max;
+};
+
+export function SimulationForm({ result, onResult }: {
+  result: AllocationResult | null;
+  onResult: (result: AllocationResult) => void;
+}) {
   const [values, setValues] = useState(DEFAULT_SLIDERS);
+  const [inputs, setInputs] = useState(() => toInputs(DEFAULT_SLIDERS));
   const [strategy, setStrategy] = useState<AllocationStrategy>(DEFAULT_STRATEGY);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
@@ -58,6 +83,7 @@ export function SimulationForm() {
       onChange={clearMessage}
       onReset={() => {
         setValues(DEFAULT_SLIDERS);
+        setInputs(toInputs(DEFAULT_SLIDERS));
         setStrategy(DEFAULT_STRATEGY);
         clearMessage();
       }}
@@ -67,8 +93,9 @@ export function SimulationForm() {
         setPending(true);
         clearMessage();
         try {
-          const result = await api<AllocationParams>("/seoul/allocation", { year, ...values, strategy });
-          setMessage(`전송 완료 · ${result.year}년 · ${result.total.toLocaleString("ko-KR")}대 · 구별 ${result.minimum}~${result.maximum}대 · ${strategyLabel(result.strategy)}`);
+          const next = await api<AllocationResult>("/seoul/allocation", { year, ...values, strategy });
+          if (!Array.isArray(next?.districts)) throw new Error("배분 결과를 확인하지 못했습니다.");
+          onResult(next);
         } catch (error) {
           setFailed(true);
           setMessage(error instanceof Error ? error.message : "요청을 처리하지 못했습니다.");
@@ -92,29 +119,51 @@ export function SimulationForm() {
           <Label htmlFor="allocation-year">배분 연도</Label>
           <Input id="allocation-year" type="number" inputMode="numeric" name="year" defaultValue={DEFAULT_YEAR} min={1} max={9999} required />
         </div>
-        {sliders.map(({ name, label, min, max, step }) => (
-          <div key={name} className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <Label id={`allocation-${name}-label`}>{label}</Label>
-              <output aria-labelledby={`allocation-${name}-label`} className="tabular-nums font-semibold">
-                {values[name].toLocaleString("ko-KR")}
-              </output>
-            </div>
-            <div className="flex h-9 items-center">
-              <Slider
-                aria-label={label}
-                value={[values[name]]}
+        {sliders.map(({ name, label, min, max, step }) => {
+          const invalid = !isValidInput(inputs[name], min, max);
+          return (
+            <div key={name} className="space-y-2">
+              <Label htmlFor={`allocation-${name}`}>{label}</Label>
+              <div className="flex h-9 items-center">
+                <Slider
+                  aria-label={label}
+                  value={[values[name]]}
+                  min={min}
+                  max={max}
+                  step={step}
+                  onValueChange={([value]) => {
+                    setValues(current => ({ ...current, [name]: value }));
+                    setInputs(current => ({ ...current, [name]: String(value) }));
+                    clearMessage();
+                  }}
+                />
+              </div>
+              <Input
+                id={`allocation-${name}`}
+                type="number"
+                inputMode="numeric"
+                value={inputs[name]}
                 min={min}
                 max={max}
                 step={step}
-                onValueChange={([value]) => {
-                  setValues(current => ({ ...current, [name]: value }));
-                  clearMessage();
+                required
+                aria-invalid={invalid}
+                aria-describedby={invalid ? `allocation-${name}-error` : undefined}
+                className="h-8 tabular-nums"
+                onChange={event => {
+                  const text = event.target.value;
+                  setInputs(current => ({ ...current, [name]: text }));
+                  if (isValidInput(text, min, max)) setValues(current => ({ ...current, [name]: Number(text) }));
                 }}
               />
+              {invalid && (
+                <p id={`allocation-${name}-error`} className="text-xs text-destructive">
+                  {min}~{max.toLocaleString("ko-KR")} 사이의 정수를 입력하세요.
+                </p>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
         <div className="space-y-2">
           <Label htmlFor="allocation-strategy">배분 전략</Label>
           <Select value={strategy} onValueChange={value => {
@@ -129,8 +178,53 @@ export function SimulationForm() {
           </Select>
         </div>
       </div>
-      <p className="text-xs leading-5 text-muted-foreground">서울 25개 구 · 입력값만 확인하며 아래 지도는 바뀌지 않습니다.</p>
+      <p className="text-xs leading-5 text-muted-foreground">
+        서울 25개 구 · 전송하면 예상 검거율이 가장 높아지도록 구별 신규 CCTV를 배분해 아래 표와 지도에 표시합니다.
+        검거율 효과는 인구 1천 명당 CCTV와 검거율의 로그 회귀로 가정한 실습용 추정치입니다.
+      </p>
       <p role={failed ? "alert" : "status"} className={`rounded-2xl bg-card p-3 empty:hidden ${failed ? "text-destructive" : ""}`}>{message}</p>
+      {result && !failed && <AllocationTable result={result} />}
     </form>
+  );
+}
+
+const formatRate = (value: number) => `${value.toFixed(2)}%`;
+
+function AllocationTable({ result }: { result: AllocationResult }) {
+  const districts = [...result.districts].sort((a, b) => b.added_cctv - a.added_cctv);
+  const change = result.expected_arrest_rate - result.current_arrest_rate;
+
+  return (
+    <section aria-label="구별 배분 결과" className="space-y-3 rounded-2xl bg-card p-3 sm:p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="font-semibold">
+          {result.year}년 · {strategyLabel(result.strategy)} · {result.total.toLocaleString("ko-KR")}대 (구별 {result.minimum}~{result.maximum}대)
+        </h4>
+        <p className="tabular-nums">
+          서울 예상 검거율 {formatRate(result.current_arrest_rate)} → <strong>{formatRate(result.expected_arrest_rate)}</strong>
+          <span className="ml-1 text-muted-foreground">(+{change.toFixed(2)}%p)</span>
+        </p>
+      </div>
+      <div className="max-h-96 overflow-y-auto rounded-2xl border">
+        <Table>
+          <TableHeader className="sticky top-0 bg-secondary">
+            <TableRow>
+              {["순위", "자치구", "현재 CCTV", "신규 배분", "예상 검거율"].map(label => <TableHead key={label}>{label}</TableHead>)}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {districts.map((item, index) => (
+              <TableRow key={item.district}>
+                <TableCell className="tabular-nums">{index + 1}</TableCell>
+                <TableCell>{item.district}</TableCell>
+                <TableCell className="tabular-nums">{item.current_cctv.toLocaleString("ko-KR")}대</TableCell>
+                <TableCell className="font-semibold tabular-nums">+{item.added_cctv.toLocaleString("ko-KR")}대</TableCell>
+                <TableCell className="tabular-nums">{formatRate(item.current_arrest_rate)} → {formatRate(item.expected_arrest_rate)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </section>
   );
 }

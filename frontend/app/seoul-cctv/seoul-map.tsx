@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { ChartPicker, heatmaps, scatterplots } from "./district-analysis";
+import type { AllocationResult } from "./simulation-form";
 
 interface DistrictMap {
   district: string;
@@ -16,9 +17,12 @@ interface DistrictMap {
   boundary: number[][];
 }
 
-type MetricKey = "crime_count" | "crime_per_10k" | "arrest_count" | "cctv_count" | "population";
+type MetricKey = "added_cctv" | "crime_count" | "crime_per_10k" | "arrest_count" | "cctv_count" | "population";
+type Metric = { key: MetricKey; label: string; unit: string; digits: number };
 
-const METRICS: { key: MetricKey; label: string; unit: string; digits: number }[] = [
+const ADDED_METRIC: Metric = { key: "added_cctv", label: "신규 배분", unit: "대", digits: 0 };
+
+const METRICS: Metric[] = [
   { key: "crime_count", label: "범죄 건수 (2021)", unit: "건", digits: 0 },
   { key: "crime_per_10k", label: "인구 1만 명당 범죄", unit: "건", digits: 1 },
   { key: "arrest_count", label: "검거 건수 (2021)", unit: "건", digits: 0 },
@@ -40,7 +44,7 @@ const TABS = [
   { id: "heatmap", label: "유형별 히트맵" },
 ] as const;
 
-export function SeoulMap() {
+export function SeoulMap({ allocation }: { allocation: AllocationResult | null }) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("map");
 
   return (
@@ -62,7 +66,7 @@ export function SeoulMap() {
         ))}
       </div>
       <div role="tabpanel" id="seoul-panel-map" aria-labelledby="seoul-tab-map" hidden={tab !== "map"}>
-        <MapPanel />
+        <MapPanel allocation={allocation} />
       </div>
       <div role="tabpanel" id="seoul-panel-scatter" aria-labelledby="seoul-tab-scatter" hidden={tab !== "scatter"} className="text-sm leading-6 break-keep">
         <ChartPicker charts={scatterplots} title="상관관계 비교 항목" />
@@ -74,10 +78,16 @@ export function SeoulMap() {
   );
 }
 
-function MapPanel() {
+function MapPanel({ allocation }: { allocation: AllocationResult | null }) {
   const [districts, setDistricts] = useState<DistrictMap[] | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [metric, setMetric] = useState(METRICS[0]);
+  // 새 배분 결과가 오면 사용자가 다시 고를 때까지 신규 배분 지표를 보여 준다
+  const [choice, setChoice] = useState<{ metric: Metric; allocation: AllocationResult | null }>({ metric: METRICS[0], allocation: null });
+  const metrics = allocation ? [ADDED_METRIC, ...METRICS] : METRICS;
+  const metric = allocation && choice.allocation !== allocation ? ADDED_METRIC
+    : metrics.includes(choice.metric) ? choice.metric : METRICS[0];
+  const added = new Map(allocation?.districts.map((item) => [item.district, item.added_cctv]));
+  const valueOf = (district: DistrictMap, key: MetricKey) => key === "added_cctv" ? added.get(district.district) ?? 0 : district[key];
   const [selected, setSelected] = useState<DistrictMap | null>(null);
 
   useEffect(() => {
@@ -115,7 +125,7 @@ function MapPanel() {
   if (loadError) return <p role="alert" className="text-sm text-destructive">서울 지도 데이터를 불러오지 못했습니다.</p>;
   if (!districts || !projection) return <p role="status" className="text-sm text-muted-foreground">지도를 불러오는 중입니다.</p>;
 
-  const values = districts.map((district) => district[metric.key]);
+  const values = districts.map((district) => valueOf(district, metric.key));
   // 자신보다 작은 구의 비율로 5분위를 정해 구 사이 차이가 고르게 보이게 한다
   const colorOf = (value: number) =>
     REDS[Math.floor((values.filter((other) => other < value).length * REDS.length) / values.length)];
@@ -134,11 +144,11 @@ function MapPanel() {
               <path
                 key={district.district}
                 d={`M${district.boundary.map(([lng, lat]) => projection.point(lng, lat).join(",")).join("L")}Z`}
-                fill={colorOf(district[metric.key])}
+                fill={colorOf(valueOf(district, metric.key))}
                 stroke="#ffffff"
                 strokeWidth={1.5}
                 tabIndex={0}
-                aria-label={`${district.district} ${metric.label} ${formatValue(district[metric.key], metric.unit, metric.digits)}`}
+                aria-label={`${district.district} ${metric.label} ${formatValue(valueOf(district, metric.key), metric.unit, metric.digits)}`}
                 className="cursor-pointer outline-none"
                 onMouseEnter={() => setSelected(district)}
                 onFocus={() => setSelected(district)}
@@ -166,25 +176,25 @@ function MapPanel() {
             {selected ? selected.district : <span className="font-normal text-muted-foreground">지도에서 구를 가리키세요.</span>}
           </p>
           <ul className="space-y-1">
-            {METRICS.map((item) => {
-              const max = Math.max(...districts.map((district) => district[item.key]));
+            {metrics.map((item) => {
+              const max = Math.max(1, ...districts.map((district) => valueOf(district, item.key)));
               const active = item.key === metric.key;
               return (
                 <li key={item.key}>
                   <button
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setMetric(item)}
+                    onClick={() => setChoice({ metric: item, allocation })}
                     className={`w-full rounded-lg p-2 text-left text-sm transition-colors hover:bg-muted ${active ? "bg-muted font-semibold" : ""}`}
                   >
                     <span className="mb-1.5 flex justify-between gap-2">
                       <span>{item.label}</span>
-                      <span className="tabular-nums">{selected ? formatValue(selected[item.key], item.unit, item.digits) : "—"}</span>
+                      <span className="tabular-nums">{selected ? formatValue(valueOf(selected, item.key), item.unit, item.digits) : "—"}</span>
                     </span>
                     <span aria-hidden="true" className="block h-2 rounded-full bg-slate-200 dark:bg-background">
                       <span
                         className={`block h-full rounded-full transition-[width] duration-300 ${active ? "bg-[#de2d26]" : "bg-slate-500 dark:bg-primary"}`}
-                        style={{ width: `${selected ? (selected[item.key] / max) * 100 : 0}%` }}
+                        style={{ width: `${selected ? (valueOf(selected, item.key) / max) * 100 : 0}%` }}
                       />
                     </span>
                   </button>
