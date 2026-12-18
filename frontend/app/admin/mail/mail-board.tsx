@@ -24,7 +24,7 @@ const mails: Mail[] = [];
 
 type Mode = "list" | "write";
 
-export function MailBoard() {
+export function MailBoard({ demo = false }: { demo?: boolean }) {
   const [mode, setMode] = useState<Mode>("list");
 
   return (
@@ -52,7 +52,8 @@ export function MailBoard() {
           </Button>
         </div>
       </header>
-      {mode === "list" ? <MailList /> : <MailWrite />}
+      {demo && <p className="mt-4 text-sm text-muted-foreground">데모에서는 메일 작성을 연습할 수 있습니다. 실제 발송은 관리자만 가능합니다.</p>}
+      {mode === "list" ? <MailList /> : <MailWrite demo={demo} />}
     </>
   );
 }
@@ -153,13 +154,14 @@ interface SendEmailResult {
   id: string;
 }
 
-function MailWrite() {
+function MailWrite({ demo }: { demo: boolean }) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const [sending, setSending] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (demo) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const request: SendEmailRequest = {
@@ -200,7 +202,7 @@ function MailWrite() {
         {message && (
           <p role="alert" className={`text-sm ${failed ? "text-destructive" : "text-muted-foreground"}`}>{message}</p>
         )}
-        <Button type="submit" disabled={sending}>{sending ? "보내는 중…" : "보내기"}</Button>
+        <Button type="submit" disabled={demo || sending}>{sending ? "보내는 중…" : "보내기"}</Button>
       </div>
     </form>
   );

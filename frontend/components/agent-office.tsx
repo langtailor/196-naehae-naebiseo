@@ -6,6 +6,7 @@ interface AgentCard {
   room: string;
   section?: string;
   href?: string;
+  demoHref?: string;
 }
 
 function AgentCardBody({ agent }: { agent: AgentCard }) {
@@ -35,7 +36,7 @@ const AGENT_ROWS: AgentCard[][] = [
     { name: "게이머", room: "미니게임" },
     { name: "필름 사진작가", room: "암실" },
     { name: "도슨트", room: "사진 갤러리", section: "샵" },
-    { name: "메일관리자", room: "메일 관리", href: "/admin/mail" },
+    { name: "메일관리자", room: "메일 관리", href: "/admin/mail", demoHref: "/demo/mail" },
     { name: "디자이너", room: "작업실" },
     { name: "헤드헌터", room: "포트 프로필", section: "프로필" },
     { name: "우체통", room: "우편함", section: "우편함" },
@@ -55,21 +56,25 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
       <div className="mt-3 space-y-4">
         {AGENT_ROWS.map((row, index) => (
           <ul key={index} className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {row.map((agent) => (
-              <li key={agent.name}>
-                <p className="mb-1.5 h-5 text-sm text-white/60">{agent.section}</p>
-                {agent.href && !demo ? (
-                  <Link
-                    href={agent.href}
-                    className="block rounded-2xl transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9b949]"
-                  >
+            {row.map((agent) => {
+              const href = demo ? agent.demoHref : agent.href;
+              return (
+                <li key={agent.name}>
+                  <p className="mb-1.5 h-5 text-sm text-white/60">{agent.section}</p>
+                  {href ? (
+                    <Link
+                      href={href}
+                      aria-label={agent.name}
+                      className="block rounded-2xl transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9b949]"
+                    >
+                      <AgentCardBody agent={agent} />
+                    </Link>
+                  ) : (
                     <AgentCardBody agent={agent} />
-                  </Link>
-                ) : (
-                  <AgentCardBody agent={agent} />
-                )}
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
           </ul>
         ))}
       </div>
