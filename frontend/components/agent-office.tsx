@@ -47,7 +47,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <Mail size={15} /> 메일 관리
         </Link>
       </div>
-      <OfficeViewport>
+      <OfficeViewport transparent={demo}>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office} alt="공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실" priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           {demo && (
