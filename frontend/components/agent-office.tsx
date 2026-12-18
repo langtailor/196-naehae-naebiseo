@@ -8,6 +8,7 @@ import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { OfficeViewport } from "./office-viewport";
+import { OfficeTools } from "./office-tools";
 import { OfficeAvatar } from "./office-avatar";
 import { familySeats } from "./family-office";
 
@@ -77,6 +78,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               ))}
             </svg>
           )}
+          {demo && <OfficeTools />}
           <ul>
             {agents.map(agent => {
               const label = "role" in agent && agent.name !== "내비서" ? `${agent.name} · ${agent.role}` : agent.name;

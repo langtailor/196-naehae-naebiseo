@@ -1,3 +1,4 @@
+import { aiTools } from "@/lib/ai-tools";
 import Image from "next/image";
 import { AtSign, Mail, NotebookPen } from "lucide-react";
 
@@ -44,15 +45,7 @@ const groups = [
   },
   {
     title: "AI 도구",
-    links: [
-      ["ChatGPT", "https://chatgpt.com/", "chatgpt.svg"],
-      ["Claude", "https://claude.ai/", "claude.svg"],
-      ["Gemini", "https://gemini.google.com/", "gemini.svg"],
-      ["Grok", "https://grok.com/", "grok.svg"],
-      ["Hugging Face", "https://huggingface.co/langtailor", "huggingface.svg"],
-      ["Higgsfield", "https://higgsfield.ai/", "higgsfield.png"],
-      ["Ollama", "https://ollama.com/", "ollama.svg"],
-    ],
+    links: aiTools,
   },
 ] as const;
 
