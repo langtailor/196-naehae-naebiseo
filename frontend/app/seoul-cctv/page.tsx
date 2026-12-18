@@ -88,15 +88,12 @@ export default function SeoulCctvPage() {
             ) : step.id === "comparison" ? (
               <DistrictComparison />
             ) : (
-              <div className="mx-auto max-w-3xl space-y-6">
+              <div className="space-y-6">
                 <SimulationForm />
-                <figure>
-                  <SeoulMap />
-                  <figcaption className="mt-3 text-sm leading-6 break-keep text-muted-foreground">
-                    Folium 지도와 같은 자치구별 지표입니다. 범죄·검거는 2021년, CCTV·인구는 2025년 기준입니다.
-                  </figcaption>
-                </figure>
-                <AgentOutlook />
+                <SeoulMap />
+                <div className="mx-auto max-w-3xl">
+                  <AgentOutlook />
+                </div>
               </div>
             )}
           </section>

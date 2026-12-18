@@ -80,19 +80,19 @@ export function DataPreparation() {
   );
 }
 
-const scatterplots = [
+export const scatterplots = [
   { label: "범죄 유형 간 관계", image: pairs, note: "강도·살인·폭력의 발생 지수를 비교합니다. 대각선은 구별 지수의 분포이고 나머지는 두 유형의 관계입니다. 강도와 폭력의 상관계수는 +0.78입니다." },
   { label: "인구·CCTV와 발생", image: counts, note: "살인과 강도의 발생 지수를 인구수, CCTV 대수와 비교합니다. 강도 발생 지수와의 상관계수는 인구수 +0.30, CCTV 대수 +0.66입니다." },
   { label: "인구·CCTV와 검거율", image: rates, note: "살인·폭력 검거율(%)과 인구수, CCTV 대수를 비교합니다. CCTV 대수와 살인 검거율의 상관계수는 +0.02로 선형 관계가 거의 보이지 않습니다." },
   { label: "인구 보정 전후", image: density, note: "CCTV 대수와 5대 범죄 발생 건수의 상관계수는 +0.61입니다. 인구 1천 명당 CCTV 대수와 1만 명당 발생 건수로 바꾸면 +0.66입니다." },
 ];
 
-const heatmaps = [
+export const heatmaps = [
   { label: "유형별 검거율", image: clearance, note: "전체 검거율 순으로 정렬했습니다. 단위는 %이며 색상은 100%에서 가장 밝아집니다. 100%를 넘는 8개 셀도 수치는 그대로 표시합니다." },
   { label: "유형별 발생 지수", image: intensity, note: "유형별 최댓값을 1로 두고 밝을수록 발생 건수가 많게 표시했습니다. 종합은 다섯 지수의 단순 평균이며 이 값이 큰 구부터 정렬했습니다." },
 ];
 
-function ChartPicker({ charts, title }: {
+export function ChartPicker({ charts, title }: {
   charts: { label: string; image: StaticImageData; note: string }[];
   title: string;
 }) {

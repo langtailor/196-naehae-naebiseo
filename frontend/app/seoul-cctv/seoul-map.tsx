@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
+import { ChartPicker, heatmaps, scatterplots } from "./district-analysis";
 
 interface DistrictMap {
   district: string;
@@ -33,7 +34,47 @@ function formatValue(value: number, unit: string, digits: number) {
   return `${value.toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits })}${unit}`;
 }
 
+const TABS = [
+  { id: "map", label: "자치구 지도" },
+  { id: "scatter", label: "범죄 상관관계" },
+  { id: "heatmap", label: "유형별 히트맵" },
+] as const;
+
 export function SeoulMap() {
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("map");
+
+  return (
+    <div className="space-y-4">
+      <div role="tablist" aria-label="지도와 분석 그래프" className="flex gap-1 overflow-x-auto border-b border-border">
+        {TABS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            id={`seoul-tab-${id}`}
+            aria-selected={tab === id}
+            aria-controls={`seoul-panel-${id}`}
+            onClick={() => setTab(id)}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm whitespace-nowrap transition-colors ${tab === id ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id="seoul-panel-map" aria-labelledby="seoul-tab-map" hidden={tab !== "map"}>
+        <MapPanel />
+      </div>
+      <div role="tabpanel" id="seoul-panel-scatter" aria-labelledby="seoul-tab-scatter" hidden={tab !== "scatter"} className="text-sm leading-6 break-keep">
+        <ChartPicker charts={scatterplots} title="상관관계 비교 항목" />
+      </div>
+      <div role="tabpanel" id="seoul-panel-heatmap" aria-labelledby="seoul-tab-heatmap" hidden={tab !== "heatmap"} className="text-sm leading-6 break-keep">
+        <ChartPicker charts={heatmaps} title="히트맵 지표" />
+      </div>
+    </div>
+  );
+}
+
+function MapPanel() {
   const [districts, setDistricts] = useState<DistrictMap[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [metric, setMetric] = useState(METRICS[0]);
@@ -167,6 +208,9 @@ export function SeoulMap() {
           <span>경찰서 위치</span>
         </div>
       </div>
+      <p className="text-sm leading-6 break-keep text-muted-foreground">
+        Folium 지도와 같은 자치구별 지표입니다. 범죄·검거는 2021년, CCTV·인구는 2025년 기준입니다.
+      </p>
     </div>
   );
 }
