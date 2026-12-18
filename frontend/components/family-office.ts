@@ -17,10 +17,10 @@ export const familySeats = [
     color: "#314e73", path: "M1470 610 L1240 535 1070 510 920 610 1200 785 Z",
   },
   {
-    name: "랭쿡", role: "요리사", room: "레시피 주방",
-    intro: "반복해서 쓸 수 있는 AI 개발 레시피를 정리합니다.",
+    name: "랭쿡", role: "컴포넌트 조달실", room: "컴포넌트 조달실",
+    intro: "제품 개발에 필요한 컴퓨터 부품과 기계 부품을 조달하고 재고를 관리합니다.",
     icon: "/images/랭패밀리-아이콘/랭쿡-쓰레드.webp", href: "https://langcook.com/",
-    x: 534, y: 674, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron",
+    x: 578, y: 670, hair: "#834a30", shirt: "#347b94", style: "bun", accessory: "glasses",
     color: "#314e73", path: "M200 610 L415 515 600 510 755 610 470 785 Z",
   },
   {
