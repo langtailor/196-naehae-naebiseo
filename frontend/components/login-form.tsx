@@ -14,7 +14,7 @@ function restoreId(form: HTMLFormElement | null) {
   if (!form) return;
   try {
     const saved = localStorage.getItem(rememberedIdKey);
-    if (saved === null) return;
+    if (saved === null || saved === "neabiseo") return;
     form.querySelector<HTMLInputElement>("#username")!.value = saved;
     form.querySelector<HTMLInputElement>("#remember")!.checked = !!saved;
   } catch {
@@ -71,7 +71,7 @@ export function LoginForm({ error }: { error?: string }) {
         <h1 className="text-2xl font-semibold">내비서 로그인</h1>
         <form ref={restoreId} onSubmit={submit} className="grid gap-3" method="post">
           <Label htmlFor="username">아이디</Label>
-          <Input id="username" name="username" defaultValue="neabiseo" autoComplete="off" placeholder="neabiseo" required />
+          <Input id="username" name="username" defaultValue="tester" autoComplete="off" placeholder="tester" required />
           <Label htmlFor="password">비밀번호</Label>
           <Input id="password" name="password" type="password" autoComplete="off" placeholder="비밀번호를 입력하세요" required />
           <Label className="my-1 cursor-pointer">

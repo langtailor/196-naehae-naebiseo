@@ -3,10 +3,13 @@ import secrets
 import time
 from threading import Lock
 
+from httpx import HTTPError
+from postgrest.exceptions import APIError
 from supabase import ClientOptions, create_client
 from supabase_auth import SyncMemoryStorage, User
 from supabase_auth.errors import AuthError
 
+from launcher.login.service.password_hash import verify_password
 from launcher.login.model.login_model import DemoLogin, LoginUser
 
 
@@ -58,11 +61,18 @@ class LoginService:
         self._lock = Lock()
 
     def start_demo(self, data: DemoLogin) -> str:
-        password = os.getenv("NAEBISEO_DEMO_PASSWORD")
-        if not password or not password.strip():
-            raise LoginConfigError("서버에 데모 비밀번호가 설정되지 않았습니다.")
-        matches = secrets.compare_digest(data.password.get_secret_value().encode(), password.encode())
-        if data.username != "neabiseo" or not matches:
+        url = (os.getenv("SUPABASE_URL") or "").strip()
+        secret = (os.getenv("SUPABASE_SECRET_KEY") or "").strip()
+        if not url or not secret:
+            raise LoginConfigError("서버의 데모 로그인 설정이 필요합니다.")
+        try:
+            db = create_client(url, secret)
+            rows = (db.table("users").select("username,password_hash")
+                    .eq("username", data.username).limit(2).execute().data)
+        except (APIError, HTTPError) as error:
+            raise LoginConfigError("데모 계정을 조회하지 못했습니다. 서버의 DB 연결과 권한을 확인하세요.") from error
+        encoded = rows[0]["password_hash"] if len(rows) == 1 and rows[0]["username"] == data.username else None
+        if not verify_password(data.password.get_secret_value(), encoded):
             raise LoginFailedError()
         token = secrets.token_urlsafe(32)
         with self._lock:
