@@ -26,30 +26,30 @@ const agents = [
 export function AgentOffice({ demo = false }: { demo?: boolean }) {
   const mailHref = demo ? "/demo/mail" : "/admin/mail";
   return (
-    <section aria-labelledby="agent-office-title" className="overflow-hidden rounded-2xl bg-[#100e18] text-white">
-      <div className="relative">
-        <h1 id="agent-office-title" className="absolute top-4 left-5 z-10 text-base font-bold sm:text-xl">
-          <span className="mr-2 text-[#ffcc59]" aria-hidden>✦</span>에이전트 사무실
+    <section aria-labelledby="agent-office-title">
+      <div className="mb-3 flex items-center justify-between">
+        <h1 id="agent-office-title" className="text-base font-bold sm:text-xl">
+          <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 사무실
         </h1>
-        <Link href={mailHref} className="absolute top-4 right-4 z-10 flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
+        <Link href={mailHref} className="flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
           <Mail size={15} /> 메일 관리
         </Link>
       </div>
       <OfficeViewport>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
-          <Image src={office} alt="회의실을 중심으로 카페, 갤러리, 작업실과 우편실이 이어지는 도트 사무실" priority unoptimized className="block h-auto w-full" />
+          <Image src={office} alt="회의실을 중심으로 카페, 갤러리, 작업실과 우편실이 이어지는 도트 사무실" priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           <ul>
             {agents.map(agent => {
               const mail = agent.name === "메일관리자";
               const content = (
                 <>
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
-                  <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold shadow-md ${mail ? "bg-[#ffcf59] text-[#23182a]" : "bg-[#191624]/95"}`}>
-                    <span className={`size-1.5 rounded-full ${mail ? "bg-[#523511]" : "bg-emerald-400"}`} />
+                  <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md">
+                    <span className="size-1.5 rounded-full bg-emerald-400" />
                     {agent.name}
                     {mail && <ArrowUpRight size={13} />}
                   </span>
-                  <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-black/90 px-2 py-1 text-xs group-hover:block group-focus-within:block">{agent.room}</span>
+                  <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{agent.room}</span>
                 </>
               );
               const marker = "flex h-[5cqw] w-[6cqw] items-end justify-center";
@@ -59,7 +59,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                   style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
                   {mail ? (
                     <Link href={mailHref} aria-label={agent.name}
-                      className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#ffcf59]`}>
+                      className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>
                   ) : <div className={marker}>{content}</div>}
