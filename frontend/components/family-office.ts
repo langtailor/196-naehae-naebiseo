@@ -10,10 +10,10 @@ export const familySeats = [
     color: "#09524b", path: "M610 106 L835 0 1060 106 1045 280 910 350 755 350 630 280 Z",
   },
   {
-    name: "랭컷", role: "영상제작", room: "영상 제작실",
+    name: "랭컷", role: "영상제작실", room: "영상제작실",
     intro: "영상 기획부터 나레이션, 자막, 숏폼 제작을 맡습니다.",
     icon: "/images/랭패밀리-아이콘/랭컷-가위.webp", href: "https://langcut.com/",
-    x: 1110, y: 667, hair: "#382836", shirt: "#cc6640", style: "cap", accessory: "camera",
+    x: 1053, y: 657, hair: "#382836", shirt: "#cc6640", style: "cap", accessory: "camera",
     color: "#314e73", path: "M1470 610 L1240 535 1070 510 920 610 1200 785 Z",
   },
   {
