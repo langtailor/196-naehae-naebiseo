@@ -1,83 +1,74 @@
-import { UserRound } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Mail } from "lucide-react";
+import office from "@/assets/agent-office.webp";
+import { OfficeViewport } from "./office-viewport";
+import { OfficeAvatar } from "./office-avatar";
 
-interface AgentCard {
-  name: string;
-  room: string;
-  section?: string;
-  href?: string;
-  demoHref?: string;
-}
-
-function AgentCardBody({ agent }: { agent: AgentCard }) {
-  return (
-    <article className="relative aspect-[2/3] overflow-hidden rounded-2xl border border-[#5a4a30] bg-gradient-to-b from-[#3a3128] to-[#16130f]">
-      <UserRound aria-hidden="true" className="absolute inset-x-0 top-[22%] mx-auto size-14 text-white/20" />
-      <div className="absolute inset-x-0 bottom-0 border-t border-[#5a4a30] bg-black/70 px-3 py-2.5">
-        <h2 className="truncate text-sm font-bold text-[#e9b949]">{agent.name}</h2>
-        <p className="truncate text-xs text-white/80">{agent.room}</p>
-      </div>
-    </article>
-  );
-}
-
-// 캐릭터 이미지는 나중에 추가한다. 지금은 이름과 담당 공간만 카드로 둔다.
-const AGENT_ROWS: AgentCard[][] = [
-  [
-    { name: "프로듀서", room: "공지사항", section: "공지사항" },
-    { name: "바리스타", room: "자유 게시판", section: "게시판" },
-    { name: "취미 사진작가", room: "출사 게시판" },
-    { name: "정보 강사", room: "정보 게시판" },
-    { name: "거래 중개자", room: "중고거래 게시판" },
-    { name: "심사위원", room: "포트 배틀", section: "컨텐츠" },
-    { name: "아나운서", room: "포트컵" },
-  ],
-  [
-    { name: "게이머", room: "미니게임" },
-    { name: "필름 사진작가", room: "암실" },
-    { name: "도슨트", room: "사진 갤러리", section: "샵" },
-    { name: "메일관리자", room: "메일 관리", href: "/admin/mail", demoHref: "/demo/mail" },
-    { name: "디자이너", room: "작업실" },
-    { name: "헤드헌터", room: "포트 프로필", section: "프로필" },
-    { name: "우체통", room: "우편함", section: "우편함" },
-  ],
-];
+// Coordinates mark the character's feet in the original office illustration.
+const agents = [
+  { name: "프로듀서", room: "공지사항", x: 831, y: 293, hair: "#403239", shirt: "#334768", style: "short", accessory: "tie" },
+  { name: "바리스타", room: "자유 게시판", x: 477, y: 383, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron" },
+  { name: "취미 사진작가", room: "출사 게시판", x: 611, y: 333, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
+  { name: "정보 강사", room: "정보 게시판", x: 393, y: 490, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
+  { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
+  { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
+  { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
+  { name: "게이머", room: "미니게임", x: 551, y: 683, hair: "#403754", shirt: "#6952bd", style: "short", accessory: "headset" },
+  { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
+  { name: "도슨트", room: "사진 갤러리", x: 209, y: 536, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses" },
+  { name: "메일관리자", room: "메일 관리", x: 1322, y: 502, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
+  { name: "디자이너", room: "작업실", x: 1078, y: 647, hair: "#944a31", shirt: "#e38e22", style: "bun" },
+  { name: "헤드헌터", room: "포트 프로필", x: 837, y: 663, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "tie" },
+  { name: "우체통", room: "우편함", x: 1536, y: 506 },
+] as const;
 
 export function AgentOffice({ demo = false }: { demo?: boolean }) {
+  const mailHref = demo ? "/demo/mail" : "/admin/mail";
   return (
-    <section
-      aria-labelledby="agent-office-title"
-      className="rounded-2xl border border-[#3a3024] bg-[#15120f] p-4 text-white sm:p-5"
-    >
-      <h1 id="agent-office-title" className="text-lg font-bold text-[#e9b949]">
-        캐릭터
-      </h1>
-      <p className="sr-only">멀티 에이전트 사무실의 캐릭터 목록입니다.</p>
-      <div className="mt-3 space-y-4">
-        {AGENT_ROWS.map((row, index) => (
-          <ul key={index} className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {row.map((agent) => {
-              const href = demo ? agent.demoHref : agent.href;
+    <section aria-labelledby="agent-office-title" className="overflow-hidden rounded-2xl bg-[#100e18] text-white">
+      <div className="relative">
+        <h1 id="agent-office-title" className="absolute top-4 left-5 z-10 text-base font-bold sm:text-xl">
+          <span className="mr-2 text-[#ffcc59]" aria-hidden>✦</span>에이전트 사무실
+        </h1>
+        <Link href={mailHref} className="absolute top-4 right-4 z-10 flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
+          <Mail size={15} /> 메일 관리
+        </Link>
+      </div>
+      <OfficeViewport>
+        <div className="relative isolate min-w-[840px] [container-type:inline-size]">
+          <Image src={office} alt="회의실을 중심으로 카페, 갤러리, 작업실과 우편실이 이어지는 도트 사무실" priority unoptimized className="block h-auto w-full" />
+          <ul>
+            {agents.map(agent => {
+              const mail = agent.name === "메일관리자";
+              const content = (
+                <>
+                  {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
+                  <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold shadow-md ${mail ? "bg-[#ffcf59] text-[#23182a]" : "bg-[#191624]/95"}`}>
+                    <span className={`size-1.5 rounded-full ${mail ? "bg-[#523511]" : "bg-emerald-400"}`} />
+                    {agent.name}
+                    {mail && <ArrowUpRight size={13} />}
+                  </span>
+                  <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-black/90 px-2 py-1 text-xs group-hover:block group-focus-within:block">{agent.room}</span>
+                </>
+              );
+              const marker = "flex h-[5cqw] w-[6cqw] items-end justify-center";
               return (
-                <li key={agent.name}>
-                  <p className="mb-1.5 h-5 text-sm text-white/60">{agent.section}</p>
-                  {href ? (
-                    <Link
-                      href={href}
-                      aria-label={agent.name}
-                      className="block rounded-2xl transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9b949]"
-                    >
-                      <AgentCardBody agent={agent} />
+                <li key={agent.name}
+                  className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
+                  style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
+                  {mail ? (
+                    <Link href={mailHref} aria-label={agent.name}
+                      className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#ffcf59]`}>
+                      {content}
                     </Link>
-                  ) : (
-                    <AgentCardBody agent={agent} />
-                  )}
+                  ) : <div className={marker}>{content}</div>}
                 </li>
               );
             })}
           </ul>
-        ))}
-      </div>
+        </div>
+      </OfficeViewport>
     </section>
   );
 }
