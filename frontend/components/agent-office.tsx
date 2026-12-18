@@ -53,7 +53,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
       <OfficeViewport transparent={demo}>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office}
-            alt={demo ? "중앙에 테일러버드 트로피, 아래쪽에 게스트 회의실이 있는 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
+            alt={demo ? "중앙 원목 바닥에 황동색 테일러버드 문장이 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
             priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           {demo && (
             <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
