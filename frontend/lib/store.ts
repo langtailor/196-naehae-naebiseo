@@ -2,10 +2,12 @@ import { create } from "zustand";
 
 type AppState = {
   loggedIn: boolean;
-  setLoggedIn: (loggedIn: boolean) => void;
+  demo: boolean;
+  setLoggedIn: (loggedIn: boolean, demo?: boolean) => void;
 };
 
 export const useAppStore = create<AppState>()((set) => ({
   loggedIn: false,
-  setLoggedIn: (loggedIn) => set({ loggedIn }),
+  demo: false,
+  setLoggedIn: (loggedIn, demo = false) => set({ loggedIn, demo }),
 }));

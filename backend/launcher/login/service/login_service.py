@@ -1,10 +1,13 @@
 import os
+import secrets
+import time
+from threading import Lock
 
 from supabase import ClientOptions, create_client
-from supabase_auth import SyncMemoryStorage
+from supabase_auth import SyncMemoryStorage, User
 from supabase_auth.errors import AuthError
 
-from launcher.login.model.login_model import LoginUser
+from launcher.login.model.login_model import DemoLogin, LoginUser
 
 
 class LoginConfigError(Exception):
@@ -13,6 +16,24 @@ class LoginConfigError(Exception):
 
 class LoginFailedError(Exception):
     pass
+
+
+class LoginDeniedError(LoginFailedError):
+    pass
+
+
+GOOGLE_ADMIN_EMAIL = "taylor@langtailor.com"
+
+
+def _google_admin(user: User) -> LoginUser:
+    if (user.email or "").casefold() != GOOGLE_ADMIN_EMAIL or not user.email_confirmed_at:
+        raise LoginDeniedError()
+    for identity in user.identities or []:
+        data = identity.identity_data or {}
+        if (identity.provider == "google" and data.get("email_verified") is True
+                and str(data.get("email")).casefold() == GOOGLE_ADMIN_EMAIL):
+            return LoginUser(email=GOOGLE_ADMIN_EMAIL)
+    raise LoginDeniedError()
 
 
 def _create_supabase_client(storage: SyncMemoryStorage | None = None):
@@ -30,6 +51,33 @@ def _create_supabase_client(storage: SyncMemoryStorage | None = None):
 
 
 class LoginService:
+    demo_lifetime = 3600
+
+    def __init__(self):
+        self._sessions: dict[str, float] = {}
+        self._lock = Lock()
+
+    def start_demo(self, data: DemoLogin) -> str:
+        password = os.getenv("NAEBISEO_DEMO_PASSWORD")
+        if not password or not password.strip():
+            raise LoginConfigError("서버에 데모 비밀번호가 설정되지 않았습니다.")
+        matches = secrets.compare_digest(data.password.get_secret_value().encode(), password.encode())
+        if data.username != "neabiseo" or not matches:
+            raise LoginFailedError()
+        token = secrets.token_urlsafe(32)
+        with self._lock:
+            now = time.monotonic()
+            self._sessions = {key: end for key, end in self._sessions.items() if end > now}
+            self._sessions[token] = now + self.demo_lifetime
+        return token
+
+    def is_demo(self, token: str) -> bool:
+        with self._lock:
+            return self._sessions.get(token, 0) > time.monotonic()
+
+    def end_demo(self, token: str):
+        with self._lock:
+            self._sessions.pop(token, None)
 
     def start_google_login(self, redirect_to: str) -> tuple[str, str]:
         # Google 로그인 주소와 PKCE code_verifier 를 돌려준다.
@@ -58,7 +106,7 @@ class LoginService:
             raise LoginFailedError(str(error)) from error
         if not response.session or not response.user or not response.user.email:
             raise LoginFailedError("Supabase 가 세션을 돌려주지 않았습니다.")
-        user = LoginUser(email=response.user.email)
+        user = _google_admin(response.user)
         return user, response.session.access_token, response.session.expires_in
 
     def get_user(self, access_token: str) -> LoginUser:
@@ -69,4 +117,4 @@ class LoginService:
             raise LoginFailedError(str(error)) from error
         if not response or not response.user or not response.user.email:
             raise LoginFailedError("로그인 정보를 확인할 수 없습니다.")
-        return LoginUser(email=response.user.email)
+        return _google_admin(response.user)

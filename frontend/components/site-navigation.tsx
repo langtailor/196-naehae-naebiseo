@@ -34,8 +34,8 @@ export function SiteNavigation() {
 
   useEffect(() => {
     // Google 로그인 후 돌아오면 백엔드의 로그인 쿠키로 상태를 확인한다.
-    api<{ email: string }>("/auth/me")
-      .then(() => setLoggedIn(true))
+    api<{ demo: boolean }>("/auth/session")
+      .then(({ demo }) => setLoggedIn(true, demo))
       .catch(() => setLoggedIn(false));
   }, [setLoggedIn]);
 

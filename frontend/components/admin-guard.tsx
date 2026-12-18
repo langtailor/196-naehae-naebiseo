@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 
-export function AdminGuard() {
+export function AdminGuard({ children, demo = false }: { children: ReactNode; demo?: boolean }) {
   const router = useRouter();
+  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    // 백엔드가 로그인 쿠키를 확인해 주지 않으면 로그인 화면으로 보낸다.
-    api<{ email: string }>("/auth/me").catch(() => router.replace("/login"));
-  }, [router]);
+    let active = true;
+    api<{ demo: boolean }>("/auth/session").then(session => {
+      if (!active) return;
+      if (session.demo === demo) setAllowed(true);
+      else router.replace(session.demo ? "/demo" : "/admin");
+    }).catch(() => {
+      if (active) router.replace("/login");
+    });
+    return () => { active = false; };
+  }, [demo, router]);
 
-  return null;
+  return allowed ? children : null;
 }

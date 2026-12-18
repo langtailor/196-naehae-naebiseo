@@ -1,4 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
+
+
+class DemoLogin(BaseModel):
+    username: str
+    password: SecretStr
 
 
 class LoginUser(BaseModel):
