@@ -1,0 +1,207 @@
+"use client";
+
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { api } from "@/lib/api";
+
+export interface Mail {
+  id: number;
+  sender: string;
+  subject: string;
+  body: string;
+  sent_at: string;
+}
+
+const PAGE_SIZE = 20;
+const BLOCK_SIZE = 10;
+
+// 메일 API를 연결하기 전이라 목록은 비어 있다. 연결하면 백엔드 응답으로 채운다.
+const mails: Mail[] = [];
+
+type Mode = "list" | "write";
+
+export function MailBoard() {
+  const [mode, setMode] = useState<Mode>("list");
+
+  return (
+    <>
+      <header className="flex flex-wrap items-center gap-3 border-b border-border pb-4">
+        <h1 id="admin-mail-title" className="text-xl font-bold sm:text-2xl">메일 관리</h1>
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant={mode === "list" ? "default" : "outline"}
+            aria-pressed={mode === "list"}
+            onClick={() => setMode("list")}
+          >
+            메일 목록
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={mode === "write" ? "default" : "outline"}
+            aria-pressed={mode === "write"}
+            onClick={() => setMode("write")}
+          >
+            메일 쓰기
+          </Button>
+        </div>
+      </header>
+      {mode === "list" ? <MailList /> : <MailWrite />}
+    </>
+  );
+}
+
+function MailList() {
+  const [page, setPage] = useState(1);
+  const [openId, setOpenId] = useState<number | null>(null);
+
+  const totalPages = Math.max(1, Math.ceil(mails.length / PAGE_SIZE));
+  const blockStart = Math.floor((page - 1) / BLOCK_SIZE) * BLOCK_SIZE + 1;
+  const blockEnd = Math.min(blockStart + BLOCK_SIZE - 1, totalPages);
+  const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, index) => blockStart + index);
+  const visible = mails.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const goTo = (next: number) => {
+    setPage(next);
+    setOpenId(null);
+  };
+
+  return (
+    <div className="pt-4">
+      <p className="text-sm text-muted-foreground">전체 {mails.length.toLocaleString()}통</p>
+      {visible.length === 0 ? (
+        <p className="mt-3 rounded-2xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
+          메일이 없습니다.
+        </p>
+      ) : (
+        <ul className="mt-3 divide-y divide-border rounded-2xl border border-border">
+          {visible.map((mail) => {
+            const open = openId === mail.id;
+            return (
+              <li key={mail.id}>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`mail-body-${mail.id}`}
+                  onClick={() => setOpenId(open ? null : mail.id)}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm hover:bg-muted/50"
+                >
+                  <span className="w-28 shrink-0 truncate text-muted-foreground">{mail.sender}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium">{mail.subject}</span>
+                  <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">{mail.sent_at}</span>
+                  <ChevronDown aria-hidden="true" className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+                </button>
+                <div id={`mail-body-${mail.id}`} hidden={!open} className="whitespace-pre-wrap bg-muted/30 px-4 py-3 text-sm">
+                  {mail.body}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <nav aria-label="메일 페이지" className="mt-4 flex items-center justify-center gap-1">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="이전 10페이지"
+          disabled={blockStart === 1}
+          onClick={() => goTo(blockStart - 1)}
+        >
+          <ChevronLeft aria-hidden="true" />
+        </Button>
+        {pages.map((number) => (
+          <Button
+            key={number}
+            type="button"
+            size="sm"
+            variant={number === page ? "default" : "ghost"}
+            aria-current={number === page ? "page" : undefined}
+            onClick={() => goTo(number)}
+          >
+            {number}
+          </Button>
+        ))}
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="다음 10페이지"
+          disabled={blockEnd === totalPages}
+          onClick={() => goTo(blockEnd + 1)}
+        >
+          <ChevronRight aria-hidden="true" />
+        </Button>
+      </nav>
+    </div>
+  );
+}
+
+interface SendEmailRequest {
+  recipient: string;
+  subject: string;
+  body: string;
+}
+
+interface SendEmailResult {
+  id: string;
+}
+
+function MailWrite() {
+  const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const request: SendEmailRequest = {
+      recipient: String(data.get("recipient") ?? ""),
+      subject: String(data.get("subject") ?? ""),
+      body: String(data.get("body") ?? ""),
+    };
+    setSending(true);
+    setMessage("");
+    try {
+      await api<SendEmailResult>("/send-email", request);
+      setFailed(false);
+      setMessage("메일을 보냈습니다.");
+      form.reset();
+    } catch (error) {
+      setFailed(true);
+      setMessage(error instanceof Error ? error.message : "메일을 보내지 못했습니다.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4 pt-4">
+      <div className="space-y-1.5">
+        <Label htmlFor="mail-recipient">받는 사람</Label>
+        <Input id="mail-recipient" name="recipient" type="email" required placeholder="name@example.com" />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="mail-subject">제목</Label>
+        <Input id="mail-subject" name="subject" required />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="mail-body">내용</Label>
+        <Textarea id="mail-body" name="body" required className="min-h-64" />
+      </div>
+      <div className="flex items-center justify-end gap-3">
+        {message && (
+          <p role="alert" className={`text-sm ${failed ? "text-destructive" : "text-muted-foreground"}`}>{message}</p>
+        )}
+        <Button type="submit" disabled={sending}>{sending ? "보내는 중…" : "보내기"}</Button>
+      </div>
+    </form>
+  );
+}
