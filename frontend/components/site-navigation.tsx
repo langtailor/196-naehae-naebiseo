@@ -24,6 +24,7 @@ function subscribeTheme(onChange: () => void) {
 export function SiteNavigation() {
   const router = useRouter();
   const loggedIn = useAppStore((state) => state.loggedIn);
+  const demo = useAppStore((state) => state.demo);
   const setLoggedIn = useAppStore((state) => state.setLoggedIn);
   const dark = useSyncExternalStore(
     subscribeTheme,
@@ -71,6 +72,11 @@ export function SiteNavigation() {
             <small className="text-muted-foreground">My AI, Working My Way</small>
           </span>
         </Link>
+        {loggedIn && (
+          <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
+            <Link href={demo ? "/demo" : "/admin"}>관리자</Link>
+          </Button>
+        )}
         <Popover>
           <PopoverTrigger asChild>
             <Button type="button" variant="ghost" size="icon" className="size-[38px]" aria-label="도구 런처" title="도구 런처">

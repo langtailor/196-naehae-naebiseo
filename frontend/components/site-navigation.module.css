@@ -65,6 +65,10 @@
 }
 
 @media (width <= 360px) {
+  .navigation:has(> a[data-slot="button"]) .brand small {
+    display: none;
+  }
+
   .navigation {
     column-gap: 6px;
   }
