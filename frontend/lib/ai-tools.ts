@@ -1,8 +1,13 @@
+const chatGPT = ["ChatGPT", "https://chatgpt.com/", "chatgpt.svg"] as const;
+const claude = ["Claude", "https://claude.ai/", "claude.svg"] as const;
+const gemini = ["Gemini", "https://gemini.google.com/", "gemini.svg"] as const;
+const grok = ["Grok", "https://grok.com/", "grok.svg"] as const;
+const qwen = ["Qwen", "https://chat.qwen.ai/", "qwen.svg"] as const;
+
+export const officeTools = [qwen, claude, chatGPT, gemini, grok] as const;
+
 export const aiTools = [
-  ["ChatGPT", "https://chatgpt.com/", "chatgpt.svg"],
-  ["Claude", "https://claude.ai/", "claude.svg"],
-  ["Gemini", "https://gemini.google.com/", "gemini.svg"],
-  ["Grok", "https://grok.com/", "grok.svg"],
+  chatGPT, claude, gemini, grok,
   ["Hugging Face", "https://huggingface.co/langtailor", "huggingface.svg"],
   ["Higgsfield", "https://higgsfield.ai/", "higgsfield.png"],
   ["Ollama", "https://ollama.com/", "ollama.svg"],

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 190">
+  <defs>
+    <linearGradient id="oak" x2="0" y2="1">
+      <stop stop-color="#b55521"/><stop offset=".48" stop-color="#e68e40"/><stop offset="1" stop-color="#f6b65e"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#562714"/><stop offset="1" stop-color="#a34e21"/>
+    </linearGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#343b51"/><path d="M0 3h3V0H0zm3 0v3h3V3z" fill="#30374c"/>
+    </pattern>
+  </defs>
+  <path fill="url(#weave)" stroke="#292231" stroke-width="3" d="M40 40H370L405 145 320 187H90L5 145Z"/>
+  <path fill="none" stroke="#ceaa74" stroke-width="3" d="M46 47H364L395 142 318 179H92L15 142Z"/>
+  <path fill="none" stroke="#d7b483" d="M50 51H360L389 140 316 175H94L21 140Z"/>
+  <path fill="#151526" opacity=".62" d="M25 137V92L105 50H305L385 92V137L323 163 260 130H150L87 163Z"/>
+  <path fill="#9c4c21" stroke="#522210" stroke-width="3" d="M76 60V28L143 13H267L334 28V60Z"/>
+  <g stroke-linejoin="round" stroke-width="3">
+    <path fill="url(#edge)" stroke="#48210f" d="M28 121V84L205 50 382 84V121L322 150 250 114H160L88 150Z"/>
+    <path fill="none" stroke="#e29a4c" d="M31 115L88 143 159 108H251L322 143 379 115"/>
+    <path stroke="#592612" d="M88 115v34m72-64v28m90-28v28m72 2v34"/>
+    <path fill="#93461c" stroke="#4b2111" d="M23 88V80L205 22 387 80V88L322 120 249 84H161L88 120Z"/>
+    <path fill="url(#oak)" stroke="#522210" d="M23 80L102 37 158 10H252L308 37 387 80 322 112 249 76H161L88 112Z"/>
+    <path fill="none" stroke="#ffdb83" d="M30 80L88 108 160 72H250L322 108 380 80"/>
+    <path fill="none" stroke="#994516" stroke-width="2" d="M158 12v58m94-58v58M99 41l41 41m171-41-41 41"/>
+    <path fill="#693214" stroke="#f9bd60" d="M54 114l5-3 5 8-5 3zm292 5 5-8 5 3-5 8z"/>
+  </g>
+</svg>

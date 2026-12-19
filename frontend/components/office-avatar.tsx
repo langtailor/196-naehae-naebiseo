@@ -46,3 +46,24 @@ export function OfficeAvatar({ hair, shirt, style, accessory, flip }: AvatarProp
     </svg>
   );
 }
+
+// Same pixel scale as OfficeAvatar, seated with the keyboard to the right.
+export function DeveloperAvatar() {
+  return (
+    <svg aria-hidden viewBox="0 0 26 28" shapeRendering="crispEdges"
+      className="absolute bottom-[0.6cqw] left-1/2 h-[5cqw] w-auto -translate-x-1/2 drop-shadow-sm">
+      <ellipse cx="12" cy="26" rx="10" ry="1.5" fill="#140d22" opacity=".45" />
+      <path fill="#171425" d="M6 3h9v1h2v2h2v6h-2v3h4v-2h4v4h-2v2h-4v4h2v2H6v-6H3v-5h2v-2H3V6h1V5h2z" />
+      <path fill="#533639" d="M6 4h9v1h2v2h1v2h-3v2h-3v2H6v-2H4V7h2z" />
+      <path fill="#96605a" d="M6 6h2V5h4v1H9v1H6zm8 0h2v1h-2z" />
+      <path fill="#ffce9d" d="M16 9h1v3h-1v2h-3v-2h-1v-2h2v1h2zm6 5h2v2h-2z" />
+      <path fill="#343860" d="M6 13h6v1h3v1h2v2h3v-2h2v3h-2v1h-5v-2H5v-2h1z" />
+      <path fill="#686c9e" d="M7 14h5v1H7zm6 1h2v1h-2zm4 1h2v1h-2z" />
+      <path fill="#25253e" d="M14 20h4v3h-2v-1h-2z" />
+      <path fill="#b7c2ce" d="M17 23h3v1h-3z" />
+      <path fill="#141322" d="M4 16h10v1h1v5h-2v1h-2v2h4v2h-2v-1H7v1H5v-2h4v-2H5v-1H3v-5h1z" />
+      <path fill="#677088" d="M5 17h8v1h1v3h-2v1H6v-1H4v-3h1z" />
+      <path fill="#afb9c9" d="M5 17h7v1H5zm4 6h1v2H9z" />
+    </svg>
+  );
+}

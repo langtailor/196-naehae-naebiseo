@@ -9,7 +9,7 @@ import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { OfficeViewport } from "./office-viewport";
 import { OfficeTools } from "./office-tools";
-import { OfficeAvatar } from "./office-avatar";
+import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
 import { familySeats } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
@@ -90,8 +90,11 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               const content = (
                 <>
                   {"workstation" in agent && (
-                    <Image src={agent.workstation} alt="홀로그램과 코드 모니터 앞에서 작업하는 개발자"
-                      unoptimized className="h-auto w-full drop-shadow-md" />
+                    <>
+                      <Image src={agent.workstation} alt="홀로그램과 코드 모니터 앞에서 작업하는 개발자"
+                        unoptimized className="h-[12.9cqw] w-full rounded-b-md object-cover object-top drop-shadow-md" />
+                      <DeveloperAvatar />
+                    </>
                   )}
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
                   <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md">
