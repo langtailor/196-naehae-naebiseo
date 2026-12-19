@@ -1,4 +1,5 @@
 import productLab from "@/assets/product-lab.webp";
+import { langFolder } from "@/lib/langfolder";
 
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
@@ -31,11 +32,10 @@ export const familySeats = [
     color: "#aebb62", path: "M10 390 L300 240 305 335 455 450 500 410 600 510 415 515 200 610 10 530 Z",
   },
   {
-    name: "랭폴더", role: "지식관리실", room: "지식관리실",
-    intro: "로컬 문서와 프로젝트 지식을 정리합니다.",
-    icon: "/images/랭패밀리-아이콘/랭폴더-줄자.webp", href: "https://langfolder.com/",
-    x: 1400, y: 515, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses",
-    color: "#8751bc", path: "M1360 248 L1660 390 1660 530 1470 610 1215 505 1315 440 1315 365 1360 340 Z",
+    ...langFolder, role: "데이터 가공실", room: "데이터 가공실",
+    intro: "RAG와 머신러닝에 필요한 데이터를 수집하고 전처리하는 공통 모듈입니다. 파일 업로드·다운로드, 문서 형식 변환과 분류를 맡습니다. 데이터를 프로파일링하고 정제해 랭브레인과 다른 모듈에 전달합니다.",
+    x: 1400, y: 515, hair: "#36243a", shirt: "#2978c6", style: "bun", accessory: "glasses",
+    color: "#246ac7", path: "M1360 248 L1660 390 1660 530 1470 610 1215 505 1315 440 1315 365 1360 340 Z",
   },
   {
     name: "랭퀀트", role: "자동매매", room: "자동매매실",
@@ -50,5 +50,12 @@ export const familySeats = [
     icon: "/logo/langtailor-logo.webp", href: "/demo/mail",
     x: 526, y: 401, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "headset",
     color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
+  },
+  {
+    name: "랭브레인", brand: "LangBrain", role: "지식관리실", room: "지식관리실",
+    intro: "개인 지식과 기억을 관리하는 핵심 AI 플랫폼입니다. 옵시디언 Vault에 연결해 RAG로 관련 기록을 찾고, AI가 그 내용을 바탕으로 질문에 답합니다. 랭폴더 등 전문 에이전트 모듈도 연결할 수 있습니다.",
+    icon: "/images/랭패밀리-아이콘/랭브레인.webp", href: "https://langbrains.com/",
+    x: 835, y: 861, hair: "#362955", shirt: "#8254cd", style: "bob", accessory: "headset",
+    color: "#8751bc", path: "M634 849 L669 745 723 724 748 705 922 705 983 740 998 745 1037 849 949 893 720 893 Z",
   },
 ] as const;

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import styles from "./site-navigation.module.css";
 import { Grid2X2, LogOut, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { langFolder } from "@/lib/langfolder";
 import { api } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -110,9 +111,9 @@ export function SiteNavigation() {
               )}
             </PopoverClose>
             <PopoverClose asChild>
-              <Link href="/feature" className={launcherItemClass}>
-                <Image src="/images/타이타닉/titanic-icon.png" alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
-                파일업로드
+              <Link href={langFolder.uploadHref} className={launcherItemClass}>
+                <Image src={langFolder.icon} alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
+                {langFolder.uploadLabel}
               </Link>
             </PopoverClose>
             <PopoverClose asChild>

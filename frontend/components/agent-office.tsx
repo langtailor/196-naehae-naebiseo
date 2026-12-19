@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, X } from "lucide-react";
+import { ArrowUpRight, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
@@ -83,7 +83,6 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               ))}
             </svg>
           )}
-          {demo && <OfficeTools />}
           <ul>
             {agents.map(agent => {
               const label = "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
@@ -104,7 +103,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     {mail && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && (
-                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{agent.room}</span>
+                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{"brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
               );
@@ -144,6 +143,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 {seat.room}
               </button>
             ))}
+            <OfficeTools />
           </div>
           <dialog ref={dialog} aria-labelledby="zone-title"
             className="m-auto w-[min(24rem,90vw)] rounded-2xl bg-background p-5 text-foreground shadow-xl backdrop:bg-black/40">
@@ -158,9 +158,17 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             </div>
             <div className="my-4 flex items-center gap-3">
               <Image src={selected.icon} alt="" width={44} height={44} unoptimized className="size-11 rounded-lg bg-white object-contain" />
-              <strong>{selected.name} · {selected.role}</strong>
+              <div>
+                <strong>{selected.name} · {selected.role}</strong>
+                {"brand" in selected && <p className="text-xs text-muted-foreground">{selected.brand}</p>}
+              </div>
             </div>
             <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{selected.intro}</p>
+            {"uploadHref" in selected && (
+              <Link href={selected.uploadHref} className="mb-4 flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                <Upload size={16} /> {selected.uploadLabel}
+              </Link>
+            )}
             {selected.href.startsWith("/") ? (
               <Link href={selected.href} className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
                 <Mail size={16} /> 데모 메일 관리
