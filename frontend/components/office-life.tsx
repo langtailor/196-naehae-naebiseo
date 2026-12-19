@@ -13,7 +13,6 @@ const sampleQuotes = [
 const messages = [
   ["내비서", "오늘 일정 정리했어요!"],
   ["랭킵", "새 모델을 테스트하고 있어요."],
-  ["랭컷", "영상 렌더링 87% 완료!"],
   ["랭폴더", "CSV 파일의 중복 행을 정리했어요."],
   ["랭브레인", "관련 메모를 찾았어요!"],
   ["랭테일러", "시제품을 같이 확인해 볼까요?"],
@@ -45,6 +44,31 @@ export function LangCookNotice() {
           <span>신규 입고</span>
         </div>
         <p>로그인 폼 컴포넌트와 테스트용<br />프롬프트가 새로 입고됐어요!</p>
+      </div>
+    </aside>
+  );
+}
+
+const sampleVideos = [
+  "AI로 첫 쇼츠 대본 쓰기",
+  "내 목소리로 나레이션 녹음하기",
+  "말이 끊긴 구간만 쏙 잘라내기",
+  "자동 자막 오타 한 번에 고치기",
+  "눈길을 끄는 썸네일 만들기",
+];
+
+export function LangCutNotice() {
+  return (
+    <aside className={`${styles.notice} ${styles.videos}`} aria-label="랭컷 유튜브 업로드 소식">
+      <div className={styles.bubble}>
+        <div className={styles.heading}>
+          <strong><i />랭컷</strong>
+          <span>유튜브 · 예시</span>
+        </div>
+        <p>최근에 올린 영상 5편을 소개할게요!</p>
+        <ol>
+          {sampleVideos.map(title => <li key={title}>{title}</li>)}
+        </ol>
       </div>
     </aside>
   );

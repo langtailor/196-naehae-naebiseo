@@ -14,6 +14,29 @@
   transform: rotate(180deg);
 }
 
+.videos {
+  margin-left: auto;
+  margin-top: 30px;
+}
+
+.videos .bubble::after {
+  left: 20px;
+  right: auto;
+  transform: scaleY(-1);
+}
+
+.videos ol {
+  margin-top: 5px;
+  padding-left: 21px;
+  list-style: decimal-leading-zero;
+  line-height: 1.5;
+}
+
+.videos li::marker {
+  color: #956036;
+  font-size: 11px;
+}
+
 .board {
   display: flex;
   justify-content: space-between;
@@ -27,6 +50,12 @@
     position: absolute;
     bottom: 24px;
     left: 0;
+  }
+
+  .videos {
+    left: auto;
+    right: 0;
+    bottom: 0;
   }
 
   .board {
@@ -129,5 +158,5 @@
 /* The upper-right corner narrows as the map scales down. */
 @media (min-width: 1000px) and (max-width: 1120px) {
   .board { padding-top: 6px; }
-  .board + div { padding-top: 68px; }
+  .board + div { padding-block: 68px 80px; }
 }

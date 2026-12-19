@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { LangCookNotice, OfficeBoard } from "./office-life";
+import { LangCookNotice, LangCutNotice, OfficeBoard } from "./office-life";
 
 function centerOffice(element: HTMLDivElement | null) {
   if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2;
@@ -16,6 +16,7 @@ export function OfficeViewport({ children, transparent = false }: { children: Re
       </div>
       <p className="pb-3 text-center text-xs min-[920px]:hidden">좌우로 밀어 사무실을 둘러보세요</p>
       {transparent && <LangCookNotice />}
+      {transparent && <LangCutNotice />}
     </div>
   );
 }
