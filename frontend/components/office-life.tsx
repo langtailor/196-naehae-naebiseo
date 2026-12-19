@@ -90,25 +90,16 @@ export function OfficeBoard() {
   );
 }
 
-// All routes use the same 1670 × 942 coordinates as the room hit areas.
+// The robots use the same 1670 × 942 coordinates as the room hit areas.
 export function OfficeMotion() {
   return (
     <svg aria-hidden="true" viewBox="0 0 1670 942" className={styles.motion}>
       <circle className={styles.signal} cx="558" cy="207" r="6" fill="#fff6bc" />
-      <g className={styles.walker}>
+      <g transform="translate(1012 234)">
         <ellipse rx="22" ry="6" fill="#141227" opacity=".4" />
-        <g className={styles.turn}>
-          <g className={styles.step}>
-            <svg x="-16" y="-118" width="32" height="70" overflow="hidden">
-              <image href={android.src} width="32" height="118" />
-            </svg>
-            <svg x="-16" y="-48" width="32" height="48" viewBox="0 70 32 48" overflow="hidden">
-              <image className={styles.legs} href={android.src} width="32" height="118" />
-            </svg>
-          </g>
-        </g>
+        <image href={android.src} x="-16" y="-118" width="32" height="118" />
       </g>
-      <g className={styles.courier}>
+      <g transform="translate(629 610)">
         <ellipse rx="32" ry="8" fill="#421d16" opacity=".25" />
         <g shapeRendering="crispEdges" transform="translate(-30 -55) scale(2.5)">
           <path fill="#232539" d="M4 14h16v8h-4v-2H8v2H4z"/>

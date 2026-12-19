@@ -97,35 +97,11 @@
 
 .motion { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .signal { animation: blink 2s steps(2) infinite; }
-.walker { transform: translate(1012px,234px); animation: patrol 28s linear infinite; }
-.turn { animation: face 28s steps(1) infinite; }
-.step { animation: bob .48s steps(2) infinite; }
-.legs { animation: stride .48s steps(2) infinite; }
-.courier { transform: translate(629px,610px); animation: deliver 19s linear infinite; }
 .board[data-paused="true"] ~ * .motion *,
 .board[data-paused="true"] p { animation-play-state: paused; }
 
 @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes blink { 0%, 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
-@keyframes bob { 50% { transform: translateY(-2px); } }
-@keyframes stride { 50% { transform: skewX(-3deg) translateX(4px); } }
-@keyframes face {
-  0%, 56%, 100% { transform: scaleX(1); }
-  30%, 68% { transform: scaleX(-1); }
-}
-@keyframes patrol {
-  0%, 9%, 91%, 100% { transform: translate(1012px,234px); }
-  14%, 86% { transform: translate(959px,302px); }
-  21%, 79% { transform: translate(873px,351px); }
-  30%, 68% { transform: translate(863px,451px); }
-  42%, 56% { transform: translate(1004px,518px); }
-}
-@keyframes deliver {
-  0%, 12%, 92%, 100% { transform: translate(629px,610px); }
-  20%, 84% { transform: translate(650px,565px); }
-  37%, 67% { transform: translate(780px,492px); }
-  48%, 56% { transform: translate(777px,375px); }
-}
 @media (prefers-reduced-motion: reduce) {
   .motion *, .chat p { animation: none; }
   .toggle { display: none; }
