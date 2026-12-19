@@ -68,7 +68,6 @@ export function LangCutNotice() {
 
 export function OfficeBoard() {
   const [clock, setClock] = useState<ReturnType<typeof officeTime>>();
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     function tick() { setClock(officeTime(new Date())); }
@@ -78,18 +77,15 @@ export function OfficeBoard() {
   }, []);
 
   return (
-    <aside className={styles.board} aria-label="사무실 소식" data-paused={paused}>
+    <aside className={styles.board} aria-label="사무실 소식">
       <div className={styles.chat}>
         <div className={styles.bubble}>
           <div className={styles.heading}>
             <strong><i />랭킵</strong>
-            <span>2026년 단위기간 학습 목표</span>
+            <span>2026년 12월 학습목표</span>
           </div>
           <p>개인 도메인으로 사이트를 만들어 CI/CD로 배포하고, 게임 앱을 기획하고 개발해요. 친구들의 플레이 후기를 반영해 Google Play에 출시해 봐요!</p>
         </div>
-        <button type="button" className={styles.toggle} onClick={() => setPaused(!paused)}>
-          {paused ? "▶ 움직임 재생" : "Ⅱ 움직임 멈춤"}
-        </button>
       </div>
       <div className={styles.ticker}>
         <div className={styles.clock} aria-label="서울 시간">
