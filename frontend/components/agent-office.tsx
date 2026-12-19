@@ -59,7 +59,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
       <OfficeViewport transparent={demo}>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office}
-            alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain ?’가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
+            alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
             priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           {demo && (
             <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
@@ -67,8 +67,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           )}
           {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
-              {/* LangBrain ? — pixel lettering aligned with the floor crest. */}
-              <g transform="translate(736 511) scale(3.4 3.1)" fill="#99560e" fillRule="evenodd" pointerEvents="none">
+              {/* LangBrain? — pixel lettering aligned with the floor crest. */}
+              <g transform="translate(740 507) scale(3.4 3.1)" fill="#99560e" fillRule="evenodd" pointerEvents="none">
                 <path d="M0 0h1.3v5.8H5V7H0Z" />
                 <path transform="translate(6)" d="M1 2h3v1h1v4H1V6H0V4h1V3.9h2.8V3H1Zm.2 3v1h2.6V5Z" />
                 <path transform="translate(12)" d="M0 2h4v1h1v4H3.8V3.2H1.2V7H0Z" />
@@ -78,7 +78,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 <path transform="translate(35)" d="M1 2h3v1h1v4H1V6H0V4h1V3.9h2.8V3H1Zm.2 3v1h2.6V5Z" />
                 <path transform="translate(41)" d="M1 0h1.3v1.3H1ZM0 2h2.3v4H3v1H0V6h1V3H0Z" />
                 <path transform="translate(45)" d="M0 2h4v1h1v4H3.8V3.2H1.2V7H0Z" />
-                <path transform="translate(54)" d="M1 0h4v1h1v2H5v1H3.6v1H2V3h1.4V2h1V1.3H1.5V2H0V1h1Zm1 6h1.6v1.5H2Z" />
+                <path transform="translate(51)" fill="#09665e" d="M1 0h4v1h1v2H5v1H3.6v1H2V3h1.4V2h1V1.3H1.5V2H0V1h1Zm1 6h1.6v1.5H2Z" />
               </g>
               {/* Neural network display on the angled whiteboard. */}
               <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
