@@ -10,14 +10,6 @@ const sampleQuotes = [
   ["나스닥", "18,412.75", "+1.16%"],
 ] as const;
 
-const messages = [
-  ["내비서", "오늘 일정 정리했어요!"],
-  ["랭킵", "새 모델을 테스트하고 있어요."],
-  ["랭폴더", "CSV 파일의 중복 행을 정리했어요."],
-  ["랭브레인", "관련 메모를 찾았어요!"],
-  ["랭테일러", "시제품을 같이 확인해 볼까요?"],
-];
-
 const seoulClock = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Seoul", dateStyle: "short", timeStyle: "medium",
 });
@@ -76,7 +68,6 @@ export function LangCutNotice() {
 
 export function OfficeBoard() {
   const [clock, setClock] = useState<ReturnType<typeof officeTime>>();
-  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -86,19 +77,15 @@ export function OfficeBoard() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => setIndex(i => (i + 1) % messages.length), 6500);
-    return () => clearInterval(timer);
-  }, [paused]);
-
-  const [speaker, message] = messages[index];
   return (
     <aside className={styles.board} aria-label="사무실 소식" data-paused={paused}>
       <div className={styles.chat}>
         <div className={styles.bubble}>
-          <strong><i />{speaker}</strong>
-          <p key={message}>{message}</p>
+          <div className={styles.heading}>
+            <strong><i />랭킵</strong>
+            <span>2026년 단위기간 학습 목표</span>
+          </div>
+          <p>두 명씩 팀을 이뤄 게임 앱을 기획하고 개발해요. 친구들이 직접 플레이한 뒤 남긴 의견을 반영해 Google Play에 출시해 봐요!</p>
         </div>
         <button type="button" className={styles.toggle} onClick={() => setPaused(!paused)}>
           {paused ? "▶ 움직임 재생" : "Ⅱ 움직임 멈춤"}
