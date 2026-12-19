@@ -52,8 +52,9 @@ export const familySeats = [
     color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
   },
   {
-    name: "랭브레인", brand: "LangBrain", role: "지식관리실", room: "지식관리실",
-    intro: "개인 지식과 기억을 관리하는 핵심 AI 플랫폼입니다. 옵시디언 Vault에 연결해 RAG로 관련 기록을 찾고, AI가 그 내용을 바탕으로 질문에 답합니다. 랭폴더 등 전문 에이전트 모듈도 연결할 수 있습니다.",
+    name: "랭브레인", brand: "LangBrain", role: "세컨드 브레인", room: "세컨드 브레인",
+    tagline: "당신만의 세컨드 브레인",
+    intro: "내 문서와 경험을 기억하고, 필요한 순간에 지식을 찾아 연결하는 맞춤형 개인 AI입니다.",
     icon: "/images/랭패밀리-아이콘/랭브레인.webp", href: "https://langbrains.com/",
     x: 835, y: 861, hair: "#362955", shirt: "#8254cd", style: "bob", accessory: "headset",
     color: "#8751bc", path: "M634 849 L669 745 723 724 748 705 922 705 983 740 998 745 1037 849 949 893 720 893 Z",

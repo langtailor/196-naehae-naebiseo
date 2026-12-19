@@ -150,7 +150,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             <div className="flex items-center justify-between border-b pb-3">
               <h2 id="zone-title" className="flex items-center gap-2 text-lg font-bold">
                 <span className="size-3 rounded-full" style={{ backgroundColor: selected.color }} />
-                {selected.room}
+                {"tagline" in selected ? selected.brand : selected.room}
               </h2>
               <button type="button" aria-label="닫기" className="cursor-pointer rounded-lg p-2 hover:bg-muted" onClick={() => dialog.current?.close()}>
                 <X size={18} />
@@ -158,10 +158,14 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             </div>
             <div className="my-4 flex items-center gap-3">
               <Image src={selected.icon} alt="" width={44} height={44} unoptimized className="size-11 rounded-lg bg-white object-contain" />
-              <div>
-                <strong>{selected.name} · {selected.role}</strong>
-                {"brand" in selected && <p className="text-xs text-muted-foreground">{selected.brand}</p>}
-              </div>
+              {"tagline" in selected ? (
+                <strong>{selected.tagline}</strong>
+              ) : (
+                <div>
+                  <strong>{selected.name} · {selected.role}</strong>
+                  {"brand" in selected && <p className="text-xs text-muted-foreground">{selected.brand}</p>}
+                </div>
+              )}
             </div>
             <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{selected.intro}</p>
             {"uploadHref" in selected && (
