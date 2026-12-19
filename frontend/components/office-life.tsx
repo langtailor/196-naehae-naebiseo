@@ -85,7 +85,7 @@ export function OfficeBoard() {
             <strong><i />랭킵</strong>
             <span>2026년 단위기간 학습 목표</span>
           </div>
-          <p>두 명씩 팀을 이뤄 게임 앱을 기획하고 개발해요. 친구들이 직접 플레이한 뒤 남긴 의견을 반영해 Google Play에 출시해 봐요!</p>
+          <p>개인 도메인으로 사이트를 만들어 CI/CD로 배포하고, 게임 앱을 기획하고 개발해요. 친구들의 플레이 후기를 반영해 Google Play에 출시해 봐요!</p>
         </div>
         <button type="button" className={styles.toggle} onClick={() => setPaused(!paused)}>
           {paused ? "▶ 움직임 재생" : "Ⅱ 움직임 멈춤"}
