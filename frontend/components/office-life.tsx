@@ -13,7 +13,6 @@ const sampleQuotes = [
 const messages = [
   ["내비서", "오늘 일정 정리했어요!"],
   ["랭킵", "새 모델을 테스트하고 있어요."],
-  ["랭쿡", "개발실로 부품을 보냈어요!"],
   ["랭컷", "영상 렌더링 87% 완료!"],
   ["랭폴더", "회의록을 자료실에 정리했어요."],
   ["랭테일러", "시제품을 같이 확인해 볼까요?"],
@@ -34,6 +33,20 @@ function officeTime(now: Date) {
     time,
     close: previous.toISOString().slice(5, 10).replace("-", "/"),
   };
+}
+
+export function LangCookNotice() {
+  return (
+    <aside className={styles.notice} aria-label="랭쿡 입고 소식">
+      <div className={styles.bubble}>
+        <div className={styles.heading}>
+          <strong><i />랭쿡</strong>
+          <span>신규 입고</span>
+        </div>
+        <p>로그인 폼 컴포넌트와 테스트용<br />프롬프트가 새로 입고됐어요!</p>
+      </div>
+    </aside>
+  );
 }
 
 export function OfficeBoard() {
