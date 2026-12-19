@@ -8,6 +8,7 @@ import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { OfficeViewport } from "./office-viewport";
+import { OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
 import { familySeats } from "./family-office";
@@ -130,6 +131,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               );
             })}
           </ul>
+          {demo && <OfficeMotion />}
         </div>
       </OfficeViewport>
       {demo && (
