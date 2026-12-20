@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSeoulClock } from "./seoul-clock";
 import android from "@/assets/office-android.webp";
 import styles from "./office-life.module.css";
 
@@ -9,23 +9,6 @@ const sampleQuotes = [
   ["S&P 500", "5,783.01", "−0.32%"],
   ["나스닥", "18,412.75", "+1.16%"],
 ] as const;
-
-const seoulClock = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "Asia/Seoul", dateStyle: "short", timeStyle: "medium",
-});
-
-function officeTime(now: Date) {
-  const [date, time] = seoulClock.format(now).split(" ");
-  const previous = new Date(date + "T00:00:00Z");
-  const day = previous.getUTCDay();
-  // Demo calendar skips weekends only. Real quotes need each exchange's trading date.
-  previous.setUTCDate(previous.getUTCDate() - (day === 1 ? 3 : day === 0 ? 2 : 1));
-  return {
-    date: date.replaceAll("-", ".") + " (" + "일월화수목금토"[day] + ")",
-    time,
-    close: previous.toISOString().slice(5, 10).replace("-", "/"),
-  };
-}
 
 export function LangCookNotice() {
   return (
@@ -67,14 +50,7 @@ export function LangCutNotice() {
 }
 
 export function OfficeBoard() {
-  const [clock, setClock] = useState<ReturnType<typeof officeTime>>();
-
-  useEffect(() => {
-    function tick() { setClock(officeTime(new Date())); }
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  const clock = useSeoulClock();
 
   return (
     <aside className={styles.board} aria-label="사무실 소식">

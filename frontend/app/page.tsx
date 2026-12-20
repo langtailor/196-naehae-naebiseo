@@ -1,4 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { SeoulClock } from "@/components/seoul-clock";
+import { Button } from "@/components/ui/button";
 import { ProjectCards } from "@/components/project-cards";
 import { MemberChat } from "@/components/chat";
 import hero from "@/public/logo/langkeep_education_hero.png";
@@ -6,9 +10,10 @@ import hero from "@/public/logo/langkeep_education_hero.png";
 export default function HomePage() {
   return (
     <main className="mx-auto flex w-[calc(100%-2rem)] max-w-[70rem] flex-1 flex-col py-6 font-sans sm:py-8">
-      <section className="flex flex-1 flex-col items-center justify-center py-12 text-center sm:py-16">
+      <section className="flex flex-1 flex-col items-center justify-center pt-3 pb-12 text-center sm:pt-4 sm:pb-16">
+        <SeoulClock />
         {/* Show only the illustrated cards between the original image's two text blocks. */}
-        <div className="relative aspect-[2.8] w-full max-w-[42rem] overflow-hidden">
+        <div className="relative mt-5 aspect-[2.8] w-full max-w-[42rem] overflow-hidden">
           <Image
             src={hero}
             alt=""
@@ -20,18 +25,16 @@ export default function HomePage() {
         <h1 className="mt-5 text-[clamp(2rem,9vw,4.5rem)] leading-tight font-bold tracking-[-0.04em]">
           내비서 AI 에이전트
         </h1>
-        <p lang="en" className="mt-4 max-w-[24em] text-base leading-snug font-medium text-balance text-foreground/75 sm:text-wrap sm:text-lg">
-          An all-in-one Model system to organize your{" "}<br className="hidden sm:block" />
-          tasks, projects, goals, and notes.
+        <p className="mt-5 text-base font-semibold text-balance break-keep sm:text-xl">
+          랭테일러가 운영하는 교육용 콘셉트 에이전트입니다.
         </p>
-        <p className="mt-8 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
-          <strong className="mb-2 block text-base text-foreground sm:text-xl">
-            오늘 부탁한 일도, 매일 챙겨야 할 일도.
-          </strong>
-          필요한 일은 바로 맡기고, 반복되는 일은 한 번 정해두세요.{" "}
-          <br className="hidden sm:block" />
-          내비서가 정해진 시간에 실행하고 결과를 알려드려요.
+        <p className="mt-3 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
+          누구나 로그인 없이 데모 데이터로 구성된 관리자 화면을 둘러볼 수 있어요.<br />
+          실습 중에는 메일 발송 등 실제 업무가 실행되지 않습니다.
         </p>
+        <Button asChild className="mt-6 h-11 rounded-xl px-5">
+          <Link href="/demo">관리자 데모 둘러보기 <ArrowRight aria-hidden /></Link>
+        </Button>
       </section>
       <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28 lg:w-[calc(100vw-3rem)] lg:max-w-[1240px] lg:self-center">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
