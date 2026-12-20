@@ -1,7 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { DemoEntry } from "@/components/demo-entry";
 import { ProjectCards } from "@/components/project-cards";
 import { MemberChat } from "@/components/chat";
 import hero from "@/public/logo/langkeep_education_hero.png";
@@ -27,12 +25,10 @@ export default function HomePage() {
           랭테일러가 운영하는 교육용 콘셉트 에이전트입니다.
         </p>
         <p className="mt-3 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
-          누구나 로그인 없이 데모 데이터로 구성된 관리자 화면을 둘러볼 수 있어요.<br />
+          실습용 비밀번호를 입력하면 데모 데이터로 구성된 관리자 화면을 둘러볼 수 있어요.<br />
           실습 중에는 메일 발송 등 실제 업무가 실행되지 않습니다.
         </p>
-        <Button asChild className="mt-6 h-11 rounded-xl px-5">
-          <Link href="/demo">관리자 데모 둘러보기 <ArrowRight aria-hidden /></Link>
-        </Button>
+        <DemoEntry />
       </section>
       <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28 lg:w-[calc(100vw-3rem)] lg:max-w-[1240px] lg:self-center">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">

@@ -47,7 +47,7 @@ export const familySeats = [
   {
     name: "내비서", role: "랭테일러 비서", room: "비서실",
     intro: "랭테일러의 일정과 요청을 정리하고 담당자를 안내합니다.",
-    icon: "/logo/langtailor-logo.webp", href: "/demo/mail",
+    icon: "/logo/langtailor-logo.webp", href: "/admin/mail",
     x: 526, y: 401, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "headset",
     color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
   },

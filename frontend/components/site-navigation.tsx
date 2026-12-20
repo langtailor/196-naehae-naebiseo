@@ -32,7 +32,6 @@ type SiteNavigationProps = {
 export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
   const router = useRouter();
   const loggedIn = useAppStore((state) => state.loggedIn);
-  const demo = useAppStore((state) => state.demo);
   const setLoggedIn = useAppStore((state) => state.setLoggedIn);
   const dark = useSyncExternalStore(
     subscribeTheme,
@@ -82,7 +81,7 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
         </Link>
         {loggedIn && (
           <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
-            <Link href={demo ? "/demo" : "/admin"}>관리자</Link>
+            <Link href="/admin">관리자</Link>
           </Button>
         )}
         <SeoulClock />

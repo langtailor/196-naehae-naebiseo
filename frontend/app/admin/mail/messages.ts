@@ -1,4 +1,4 @@
-import type { Mail } from "../../admin/mail/mail-board";
+import type { Mail } from "./mail-board";
 
 // 데모 전용 가명과 창작 문구. 최신 메일부터 표시한다.
 export const demoMessages: Mail[] = [

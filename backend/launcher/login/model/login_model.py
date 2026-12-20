@@ -2,7 +2,7 @@ from pydantic import BaseModel, SecretStr
 
 
 class DemoLogin(BaseModel):
-    username: str
+    username: str | None = None
     password: SecretStr
 
 

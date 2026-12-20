@@ -60,7 +60,7 @@ class LoginService:
         self._sessions: dict[str, float] = {}
         self._lock = Lock()
 
-    def start_demo(self, data: DemoLogin) -> str:
+    def _account_hash(self, username: str) -> str | None:
         url = (os.getenv("SUPABASE_URL") or "").strip()
         secret = (os.getenv("SUPABASE_SECRET_KEY") or "").strip()
         if not url or not secret:
@@ -68,10 +68,18 @@ class LoginService:
         try:
             db = create_client(url, secret)
             rows = (db.table("users").select("username,password_hash")
-                    .eq("username", data.username).limit(2).execute().data)
+                    .eq("username", username).limit(2).execute().data)
         except (APIError, HTTPError) as error:
             raise LoginConfigError("데모 계정을 조회하지 못했습니다. 서버의 DB 연결과 권한을 확인하세요.") from error
-        encoded = rows[0]["password_hash"] if len(rows) == 1 and rows[0]["username"] == data.username else None
+        return rows[0]["password_hash"] if len(rows) == 1 and rows[0]["username"] == username else None
+
+    def start_demo(self, data: DemoLogin) -> str:
+        if data.username is None:
+            encoded = os.getenv("DEMO_PASSWORD_HASH")
+            if not encoded:
+                raise LoginConfigError("서버에 데모 비밀번호가 설정되지 않았습니다.")
+        else:
+            encoded = self._account_hash(data.username)
         if not verify_password(data.password.get_secret_value(), encoded):
             raise LoginFailedError()
         token = secrets.token_urlsafe(32)

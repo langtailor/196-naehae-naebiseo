@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 
-export function AdminGuard({ children, demo = false }: { children: ReactNode; demo?: boolean }) {
+export function AdminGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
   const setLoggedIn = useAppStore((state) => state.setLoggedIn);
   const [allowed, setAllowed] = useState(false);
@@ -15,15 +15,14 @@ export function AdminGuard({ children, demo = false }: { children: ReactNode; de
     api<{ demo: boolean }>("/auth/session").then(session => {
       if (!active) return;
       setLoggedIn(true, session.demo);
-      if (session.demo === demo) setAllowed(true);
-      else router.replace(session.demo ? "/demo" : "/admin");
+      setAllowed(true);
     }).catch(() => {
       if (!active) return;
       setLoggedIn(false);
       router.replace("/login");
     });
     return () => { active = false; };
-  }, [demo, router, setLoggedIn]);
+  }, [router, setLoggedIn]);
 
   return allowed ? children : null;
 }

@@ -69,6 +69,19 @@ class GoogleLoginTest(unittest.TestCase):
         self.client.cookies.set("naebiseo_demo", token)
         self.assertEqual(self.client.get("/auth/session").status_code, 401)
 
+    @patch.dict("os.environ", DEMO_PASSWORD_HASH="")
+    def test_home_demo(self):
+        credentials = {"password": "sample-only"}
+        self.assertEqual(self.client.post("/auth/demo", json=credentials).status_code, 503)
+        with patch.dict("os.environ", DEMO_PASSWORD_HASH=hash_password("sample-only")):
+            self.assertEqual(self.client.post("/auth/demo", json={"password": "wrong"}).status_code, 401)
+            self.assertEqual(self.client.get("/auth/session").status_code, 401)
+            self.assertEqual(self.client.post("/auth/demo", json=credentials).json(), {"demo": True})
+            self.assertEqual(self.client.get("/auth/session").json(), {"demo": True})
+            self.assertEqual(self.client.get("/auth/me").status_code, 401)
+            self.client.post("/auth/logout")
+            self.assertEqual(self.client.get("/auth/session").status_code, 401)
+
     def test_admin(self):
         response = self.client.get("/auth/google/callback?code=example")
         self.assertEqual(response.headers["location"], "/admin")

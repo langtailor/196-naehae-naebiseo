@@ -42,13 +42,13 @@ const errors: Record<string, string> = {
 
 export function LoginForm({ error }: { error?: string }) {
   const router = useRouter();
-  const { loggedIn, demo, setLoggedIn } = useAppStore();
+  const { loggedIn, setLoggedIn } = useAppStore();
   const [message, setMessage] = useState(error && Object.hasOwn(errors, error) ? errors[error] : "");
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    if (loggedIn) router.replace(demo ? "/demo" : "/admin");
-  }, [loggedIn, demo, router]);
+    if (loggedIn) router.replace("/admin");
+  }, [loggedIn, router]);
 
   if (loggedIn) return null;
 

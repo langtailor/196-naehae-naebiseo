@@ -41,7 +41,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
   }
 
   const agents = demo ? familySeats : adminAgents;
-  const mailHref = demo ? "/demo/mail" : "/admin/mail";
+  const mailHref = "/admin/mail";
   return (
     <section aria-labelledby="agent-office-title">
       {demo ? (

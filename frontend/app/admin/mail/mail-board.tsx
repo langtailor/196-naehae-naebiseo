@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useAppStore } from "@/lib/store";
+import { demoMessages } from "./messages";
 import { api } from "@/lib/api";
 
 export interface Mail {
@@ -21,7 +23,9 @@ const BLOCK_SIZE = 10;
 
 type Mode = "list" | "write";
 
-export function MailBoard({ demo = false, mails = [] }: { demo?: boolean; mails?: Mail[] }) {
+export function MailBoard() {
+  const demo = useAppStore((state) => state.demo);
+  const mails = demo ? demoMessages : [];
   const [mode, setMode] = useState<Mode>("list");
 
   return (
