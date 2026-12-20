@@ -56,7 +56,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           </Link>
         </div>
       )}
-      <OfficeViewport transparent={demo}>
+      <OfficeViewport demo={demo}>
         <div className="relative isolate min-w-[840px] [container-type:inline-size]">
           <Image src={office}
             alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
