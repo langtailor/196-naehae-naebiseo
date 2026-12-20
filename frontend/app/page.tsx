@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SeoulClock } from "@/components/seoul-clock";
 import { Button } from "@/components/ui/button";
 import { ProjectCards } from "@/components/project-cards";
 import { MemberChat } from "@/components/chat";
@@ -11,9 +10,8 @@ export default function HomePage() {
   return (
     <main className="mx-auto flex w-[calc(100%-2rem)] max-w-[70rem] flex-1 flex-col py-6 font-sans sm:py-8">
       <section className="flex flex-1 flex-col items-center justify-center pt-3 pb-12 text-center sm:pt-4 sm:pb-16">
-        <SeoulClock />
         {/* Show only the illustrated cards between the original image's two text blocks. */}
-        <div className="relative mt-5 aspect-[2.8] w-full max-w-[42rem] overflow-hidden">
+        <div className="relative aspect-[2.8] w-full max-w-[42rem] overflow-hidden">
           <Image
             src={hero}
             alt=""

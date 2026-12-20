@@ -22,7 +22,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-svh flex-col">
-        <SiteNavigation />
+        <SiteNavigation
+          logo="/logo/langtailor-logo.webp"
+          brand="Naebiseo"
+          slogan="My AI, Working My Way"
+        />
         <div className="flex min-h-(--content-min-height) flex-col">{children}</div>
         <SiteFooter />
       </body>

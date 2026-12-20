@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./site-navigation.module.css";
 import { Grid2X2, LogOut, Moon, Sun } from "lucide-react";
+import { SeoulClock } from "./seoul-clock";
 import { Button } from "@/components/ui/button";
 import { langFolder } from "@/lib/langfolder";
 import { api } from "@/lib/api";
@@ -22,7 +23,13 @@ function subscribeTheme(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-export function SiteNavigation() {
+type SiteNavigationProps = {
+  logo: string;
+  brand: string;
+  slogan: string;
+};
+
+export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
   const router = useRouter();
   const loggedIn = useAppStore((state) => state.loggedIn);
   const demo = useAppStore((state) => state.demo);
@@ -66,11 +73,11 @@ export function SiteNavigation() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <nav aria-label="상단 네비게이션" className={`container ${styles.navigation}`}>
-        <Link href="/" aria-label="Naebiseo 홈" className={styles.brand}>
-          <Image src="/logo/langtailor-logo.webp" alt="" width={52} height={54} unoptimized />
+        <Link href="/" aria-label={`${brand} 홈`} className={styles.brand}>
+          <Image src={logo} alt="" width={48} height={48} unoptimized />
           <span lang="en">
-            <strong>Naebiseo</strong>
-            <small className="text-muted-foreground">My AI, Working My Way</small>
+            <strong>{brand}</strong>
+            <small className="text-muted-foreground">{slogan}</small>
           </span>
         </Link>
         {loggedIn && (
@@ -78,6 +85,7 @@ export function SiteNavigation() {
             <Link href={demo ? "/demo" : "/admin"}>관리자</Link>
           </Button>
         )}
+        <SeoulClock />
         <Popover>
           <PopoverTrigger asChild>
             <Button type="button" variant="ghost" size="icon" className="size-[38px]" aria-label="도구 런처" title="도구 런처">

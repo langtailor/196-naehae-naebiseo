@@ -6,7 +6,7 @@
 
 :root {
   color-scheme: light;
-  --site-header-height: 99px;
+  --site-header-height: 76px;
   --content-min-height: calc(100dvh - var(--site-header-height));
   --background: #f7f7f7;
   --foreground: #171717;
@@ -28,6 +28,12 @@
   --input: var(--border);
   --ring: var(--primary);
   --radius: 0.625rem;
+}
+
+@media (width <= 800px) {
+  :root {
+    --site-header-height: 64px;
+  }
 }
 
 .dark {

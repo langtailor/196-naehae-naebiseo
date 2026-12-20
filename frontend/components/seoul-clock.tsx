@@ -19,25 +19,32 @@ function seoulTime(now: Date) {
   };
 }
 
-export function useSeoulClock() {
+export function useSeoulClock(precision: "second" | "minute" = "second") {
   const [clock, setClock] = useState<ReturnType<typeof seoulTime>>();
 
   useEffect(() => {
-    function tick() { setClock(seoulTime(new Date())); }
+    const interval = precision === "minute" ? 60_000 : 1000;
+    let timer: number;
+    function tick() {
+      const now = new Date();
+      setClock(seoulTime(now));
+      timer = window.setTimeout(tick, interval - (now.getTime() % interval));
+    }
     tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, []);
+    return () => window.clearTimeout(timer);
+  }, [precision]);
 
   return clock;
 }
 
 export function SeoulClock() {
-  const clock = useSeoulClock();
+  const clock = useSeoulClock("minute");
   return (
-    <time aria-label="서울 시간" className="inline-flex items-center gap-2.5 rounded-[5px] border-2 border-[#101010] bg-[#262626] px-2.5 py-1 font-mono font-bold tabular-nums shadow-[inset_0_-2px_0_#484848,0_2px_0_#a3a3a3,0_4px_0_#171717]">
-      <span className="text-xs text-[#ddd]">{clock?.date ?? "----.--.-- (-)"}</span>
-      <span className="text-lg leading-6 tracking-wide text-white">{clock?.time ?? "--:--:--"}</span>
+    <time
+      aria-label="서울 시간"
+      className="whitespace-nowrap font-mono text-[13px] font-normal tabular-nums text-[#555B61] hidden min-[801px]:block dark:text-[#A3A3A3]"
+    >
+      {clock ? `${clock.date.slice(5)} ${clock.time.slice(0, 5)}` : "--.-- (-) --:--"}
     </time>
   );
 }
