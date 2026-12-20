@@ -1,13 +1,13 @@
 import { create } from "zustand";
 
+export type Session = { role: "student" | "admin" };
+
 type AppState = {
-  loggedIn: boolean;
-  demo: boolean;
-  setLoggedIn: (loggedIn: boolean, demo?: boolean) => void;
+  role: Session["role"] | null;
+  setRole: (role: AppState["role"]) => void;
 };
 
 export const useAppStore = create<AppState>()((set) => ({
-  loggedIn: false,
-  demo: false,
-  setLoggedIn: (loggedIn, demo = false) => set({ loggedIn, demo }),
+  role: null,
+  setRole: (role) => set({ role }),
 }));

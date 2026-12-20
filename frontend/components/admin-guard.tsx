@@ -3,26 +3,27 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
-import { useAppStore } from "@/lib/store";
+import { useAppStore, type Session } from "@/lib/store";
 
 export function AdminGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const setLoggedIn = useAppStore((state) => state.setLoggedIn);
+  const setRole = useAppStore((state) => state.setRole);
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
     let active = true;
-    api<{ demo: boolean }>("/auth/session").then(session => {
+    api<Session>("/auth/session").then(session => {
       if (!active) return;
-      setLoggedIn(true, session.demo);
+      if (session.role !== "student" && session.role !== "admin") throw new Error("로그인이 필요합니다.");
+      setRole(session.role);
       setAllowed(true);
     }).catch(() => {
       if (!active) return;
-      setLoggedIn(false);
+      setRole(null);
       router.replace("/login");
     });
     return () => { active = false; };
-  }, [router, setLoggedIn]);
+  }, [router, setRole]);
 
   return allowed ? children : null;
 }

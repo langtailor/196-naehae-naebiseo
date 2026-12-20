@@ -24,7 +24,7 @@ const BLOCK_SIZE = 10;
 type Mode = "list" | "write";
 
 export function MailBoard() {
-  const demo = useAppStore((state) => state.demo);
+  const demo = useAppStore((state) => state.role !== "admin");
   const mails = demo ? demoMessages : [];
   const [mode, setMode] = useState<Mode>("list");
 
@@ -53,7 +53,9 @@ export function MailBoard() {
           </Button>
         </div>
       </header>
-      {demo && <p className="mt-4 text-sm text-muted-foreground">데모에서는 메일 작성을 연습할 수 있습니다. 실제 발송은 관리자만 가능합니다.</p>}
+      <p className="mt-4 text-sm text-muted-foreground">
+        {demo ? "수강생 실습용 예시 메일입니다. 실제 메일은 발송되지 않습니다." : "강사 계정입니다. 보내기를 누르면 실제 메일이 발송됩니다."}
+      </p>
       {mode === "list" ? <MailList mails={mails} pageSize={demo ? DEMO_PAGE_SIZE : 20} /> : <MailWrite demo={demo} />}
     </>
   );
@@ -175,7 +177,7 @@ function MailWrite({ demo }: { demo: boolean }) {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (demo) {
-      setMessage("데모 모드에서는 메일이 전송되지 않습니다.");
+      setMessage("수강생 계정에서는 메일이 전송되지 않습니다.");
       return;
     }
     const form = event.currentTarget;

@@ -1,16 +1,12 @@
 import os
-import secrets
-import time
-from threading import Lock
 
 from httpx import HTTPError
-from postgrest.exceptions import APIError
 from supabase import ClientOptions, create_client
 from supabase_auth import SyncMemoryStorage, User
 from supabase_auth.errors import AuthError
 
-from launcher.login.service.password_hash import verify_password
-from launcher.login.model.login_model import DemoLogin, LoginUser
+from launcher.login.service.students import STUDENTS
+from launcher.login.model.login_model import StudentLogin, LoginUser
 
 
 class LoginConfigError(Exception):
@@ -35,7 +31,7 @@ def _google_admin(user: User) -> LoginUser:
         data = identity.identity_data or {}
         if (identity.provider == "google" and data.get("email_verified") is True
                 and str(data.get("email")).casefold() == GOOGLE_ADMIN_EMAIL):
-            return LoginUser(email=GOOGLE_ADMIN_EMAIL)
+            return LoginUser(email=GOOGLE_ADMIN_EMAIL, role="admin")
     raise LoginDeniedError()
 
 
@@ -53,49 +49,29 @@ def _create_supabase_client(storage: SyncMemoryStorage | None = None):
     return create_client(supabase_url, supabase_key, options=options)
 
 
+def _student(user: User) -> LoginUser:
+    metadata = user.app_metadata or {}
+    if (user.email not in STUDENTS.values() or metadata.get("role") != "student"
+            or metadata.get("enabled") is not True):
+        raise LoginDeniedError()
+    return LoginUser(email=user.email, role="student")
+
+
 class LoginService:
-    demo_lifetime = 3600
-
-    def __init__(self):
-        self._sessions: dict[str, float] = {}
-        self._lock = Lock()
-
-    def _account_hash(self, username: str) -> str | None:
-        url = (os.getenv("SUPABASE_URL") or "").strip()
-        secret = (os.getenv("SUPABASE_SECRET_KEY") or "").strip()
-        if not url or not secret:
-            raise LoginConfigError("서버의 데모 로그인 설정이 필요합니다.")
-        try:
-            db = create_client(url, secret)
-            rows = (db.table("users").select("username,password_hash")
-                    .eq("username", username).limit(2).execute().data)
-        except (APIError, HTTPError) as error:
-            raise LoginConfigError("데모 계정을 조회하지 못했습니다. 서버의 DB 연결과 권한을 확인하세요.") from error
-        return rows[0]["password_hash"] if len(rows) == 1 and rows[0]["username"] == username else None
-
-    def start_demo(self, data: DemoLogin) -> str:
-        if data.username is None:
-            encoded = os.getenv("DEMO_PASSWORD_HASH")
-            if not encoded:
-                raise LoginConfigError("서버에 데모 비밀번호가 설정되지 않았습니다.")
-        else:
-            encoded = self._account_hash(data.username)
-        if not verify_password(data.password.get_secret_value(), encoded):
+    def start_student(self, data: StudentLogin) -> tuple[str, int]:
+        email = STUDENTS.get(data.username)
+        if not email or not data.password.get_secret_value():
             raise LoginFailedError()
-        token = secrets.token_urlsafe(32)
-        with self._lock:
-            now = time.monotonic()
-            self._sessions = {key: end for key, end in self._sessions.items() if end > now}
-            self._sessions[token] = now + self.demo_lifetime
-        return token
-
-    def is_demo(self, token: str) -> bool:
-        with self._lock:
-            return self._sessions.get(token, 0) > time.monotonic()
-
-    def end_demo(self, token: str):
-        with self._lock:
-            self._sessions.pop(token, None)
+        try:
+            result = _create_supabase_client().auth.sign_in_with_password(
+                {"email": email, "password": data.password.get_secret_value()}
+            )
+        except (AuthError, HTTPError) as error:
+            raise LoginFailedError() from error
+        if not result.session or not result.user or result.user.email != email:
+            raise LoginFailedError()
+        _student(result.user)
+        return result.session.access_token, result.session.expires_in
 
     def start_google_login(self, redirect_to: str) -> tuple[str, str]:
         # Google 로그인 주소와 PKCE code_verifier 를 돌려준다.
@@ -120,7 +96,7 @@ class LoginService:
             response = supabase.auth.exchange_code_for_session(
                 {"auth_code": auth_code, "code_verifier": code_verifier}
             )
-        except AuthError as error:
+        except (AuthError, HTTPError) as error:
             raise LoginFailedError(str(error)) from error
         if not response.session or not response.user or not response.user.email:
             raise LoginFailedError("Supabase 가 세션을 돌려주지 않았습니다.")
@@ -131,8 +107,10 @@ class LoginService:
         supabase = _create_supabase_client()
         try:
             response = supabase.auth.get_user(access_token)
-        except AuthError as error:
+        except (AuthError, HTTPError) as error:
             raise LoginFailedError(str(error)) from error
         if not response or not response.user or not response.user.email:
             raise LoginFailedError("로그인 정보를 확인할 수 없습니다.")
+        if response.user.email in STUDENTS.values():
+            return _student(response.user)
         return _google_admin(response.user)

@@ -1,13 +1,16 @@
+from typing import Literal
+
 from pydantic import BaseModel, SecretStr
 
 
-class DemoLogin(BaseModel):
-    username: str | None = None
+class StudentLogin(BaseModel):
+    username: str
     password: SecretStr
 
 
 class LoginUser(BaseModel):
     email: str
+    role: Literal["admin", "student"]
 
 
 class LogoutResult(BaseModel):

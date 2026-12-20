@@ -10,7 +10,7 @@ import { SeoulClock } from "./seoul-clock";
 import { Button } from "@/components/ui/button";
 import { langFolder } from "@/lib/langfolder";
 import { api } from "@/lib/api";
-import { useAppStore } from "@/lib/store";
+import { useAppStore, type Session } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const launcherItemClass = "group flex flex-col items-center rounded-xl py-2 text-[11px] font-medium leading-4";
@@ -31,8 +31,8 @@ type SiteNavigationProps = {
 
 export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
   const router = useRouter();
-  const loggedIn = useAppStore((state) => state.loggedIn);
-  const setLoggedIn = useAppStore((state) => state.setLoggedIn);
+  const loggedIn = useAppStore((state) => state.role !== null);
+  const setRole = useAppStore((state) => state.setRole);
   const dark = useSyncExternalStore(
     subscribeTheme,
     () => document.documentElement.classList.contains("dark"),
@@ -42,16 +42,16 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
 
   useEffect(() => {
     // Google 로그인 후 돌아오면 백엔드의 로그인 쿠키로 상태를 확인한다.
-    api<{ demo: boolean }>("/auth/session")
-      .then(({ demo }) => setLoggedIn(true, demo))
-      .catch(() => setLoggedIn(false));
-  }, [setLoggedIn]);
+    api<Session>("/auth/session")
+      .then(({ role }) => setRole(role))
+      .catch(() => setRole(null));
+  }, [setRole]);
 
   function logout() {
     api<{ ok: boolean }>("/auth/logout", {})
       .then((result) => {
         if (!result.ok) return;
-        setLoggedIn(false);
+        setRole(null);
         router.push("/");
       })
       .catch(() => {

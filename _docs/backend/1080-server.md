@@ -34,6 +34,6 @@ Persona는 별도 서비스이며 기본 포트는 `8081`이다. 이전할 경�
 ## 전환 순서
 
 1. 기존 DNS 레코드와 운영 환경의 연결 설정을 기록해 복구할 수 있도록 준비한다.
-2. 1080 서버에 [백엔드 의존성](../../backend/requirements.txt)을 설치하고 [환경변수 예시](../../backend/.env.example)를 참고해 서버 환경변수를 설정한다. 홈 데모 입장에는 `DEMO_PASSWORD_HASH`가 필요하다. 비밀번호, 해시값, API 키는 저장소에 기록하지 않는다.
-3. `backend/`에서 `python -m uvicorn main:app --host 127.0.0.1 --port 8080`으로 실행한다. 기존 DNS를 유지한 채 로그인, 데모 메일 발송 차단, 타이타닉 및 서울 CCTV API를 검증한다.
+2. 1080 서버에 [백엔드 의존성](../../backend/requirements.txt)을 설치하고 [환경변수 예시](../../backend/.env.example)를 참고해 서버 환경변수를 설정한다. 수강생과 강사는 [Supabase Auth 계정](student-access.md)을 사용한다. 비밀번호, 해시값, API 키는 저장소에 기록하지 않는다.
+3. `backend/`에서 `python -m uvicorn main:app --host 127.0.0.1 --port 8080`으로 실행한다. 기존 DNS를 유지한 채 로그인, 수강생 메일 발송 차단, 타이타닉 및 서울 CCTV API를 검증한다.
 4. 터널을 통해 1080 서버에 정상적으로 연결되는지 확인한 뒤 기존 API 도메인의 DNS를 전환한다. 웹에서 로그인과 API 호출을 다시 확인하고, 문제가 발생하면 기존 연결 설정으로 복구한다.

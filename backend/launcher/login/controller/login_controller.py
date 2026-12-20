@@ -1,13 +1,12 @@
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 
-from launcher.login.model.login_model import DemoLogin, LoginUser, LogoutResult
+from launcher.login.model.login_model import StudentLogin, LoginUser, LogoutResult
 from launcher.login.service.login_service import LoginConfigError, LoginDeniedError, LoginFailedError, LoginService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 login_service = LoginService()
 
-DEMO_COOKIE = "naebiseo_demo"
 ACCESS_TOKEN_COOKIE = "naebiseo_access_token"
 CODE_VERIFIER_COOKIE = "naebiseo_code_verifier"
 LOGIN_FAILED_PATH = "/login?error=google_login_failed"
@@ -24,27 +23,22 @@ def _is_https(request: Request) -> bool:
     return _frontend_origin(request).startswith("https://")
 
 
-@router.post("/demo")
-def demo_login(data: DemoLogin, request: Request, response: Response):
+@router.post("/student")
+def student_login(data: StudentLogin, request: Request, response: Response):
     try:
-        token = login_service.start_demo(data)
+        token, lifetime = login_service.start_student(data)
     except LoginConfigError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
     except LoginFailedError as error:
         raise HTTPException(status_code=401, detail="아이디 또는 비밀번호를 확인해 주세요.") from error
-    login_service.end_demo(request.cookies.get(DEMO_COOKIE, ""))
-    response.delete_cookie(ACCESS_TOKEN_COOKIE)
-    response.set_cookie(DEMO_COOKIE, token, max_age=login_service.demo_lifetime,
+    response.set_cookie(ACCESS_TOKEN_COOKIE, token, max_age=lifetime,
                         httponly=True, samesite="lax", secure=_is_https(request))
-    return {"demo": True}
+    return {"role": "student"}
 
 
 @router.get("/session")
 def session(request: Request):
-    if login_service.is_demo(request.cookies.get(DEMO_COOKIE, "")):
-        return {"demo": True}
-    me(request)
-    return {"demo": False}
+    return {"role": _current_user(request).role}
 
 
 @router.get("/google")
@@ -78,8 +72,6 @@ def google_callback(request: Request, code: str | None = None):
     except (LoginConfigError, LoginFailedError):
         return failed
     response = RedirectResponse("/admin", status_code=302)
-    login_service.end_demo(request.cookies.get(DEMO_COOKIE, ""))
-    response.delete_cookie(DEMO_COOKIE)
     response.delete_cookie(CODE_VERIFIER_COOKIE)
     response.set_cookie(ACCESS_TOKEN_COOKIE, access_token, max_age=expires_in, httponly=True,
                         samesite="lax", secure=_is_https(request))
@@ -88,22 +80,27 @@ def google_callback(request: Request, code: str | None = None):
 
 @router.get("/me")
 def me(request: Request) -> LoginUser:
+    user = _current_user(request)
+    if user.role != "admin":
+        raise HTTPException(status_code=403, detail="관리자 전용 기능입니다.")
+    return user
+
+
+def _current_user(request: Request) -> LoginUser:
     access_token = request.cookies.get(ACCESS_TOKEN_COOKIE)
-    if not access_token or login_service.is_demo(request.cookies.get(DEMO_COOKIE, "")):
+    if not access_token:
         raise HTTPException(status_code=401, detail="로그인이 필요합니다.")
     try:
         return login_service.get_user(access_token)
     except LoginConfigError as error:
         raise HTTPException(status_code=500, detail=str(error)) from error
     except LoginDeniedError as error:
-        raise HTTPException(status_code=403, detail="허용된 관리자 계정이 아닙니다.") from error
+        raise HTTPException(status_code=403, detail="허용된 계정이 아닙니다.") from error
     except LoginFailedError as error:
         raise HTTPException(status_code=401, detail="로그인이 만료되었습니다.") from error
 
 
 @router.post("/logout")
 def logout(request: Request, response: Response) -> LogoutResult:
-    login_service.end_demo(request.cookies.get(DEMO_COOKIE, ""))
-    response.delete_cookie(DEMO_COOKIE)
     response.delete_cookie(ACCESS_TOKEN_COOKIE)
     return LogoutResult(ok=True)

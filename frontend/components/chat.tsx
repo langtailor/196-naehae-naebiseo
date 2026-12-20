@@ -12,7 +12,7 @@ type Message = { role: string; text: string };
 type ChatResponse = { answer: string };
 
 export function MemberChat() {
-  const loggedIn = useAppStore((state) => state.loggedIn);
+  const loggedIn = useAppStore((state) => state.role !== null);
   return loggedIn ? <Chat /> : null;
 }
 

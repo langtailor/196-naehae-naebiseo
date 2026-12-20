@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { DemoEntry } from "@/components/demo-entry";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ProjectCards } from "@/components/project-cards";
 import { MemberChat } from "@/components/chat";
 import hero from "@/public/logo/langkeep_education_hero.png";
@@ -22,13 +24,15 @@ export default function HomePage() {
           내비서 AI 에이전트
         </h1>
         <p className="mt-5 text-base font-semibold text-balance break-keep sm:text-xl">
-          랭테일러가 운영하는 교육용 콘셉트 에이전트입니다.
+          랭테일러가 운영하는 교육용 AI 실습 공간입니다.
         </p>
         <p className="mt-3 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
-          실습용 비밀번호를 입력하면 데모 데이터로 구성된 관리자 화면을 둘러볼 수 있어요.<br />
-          실습 중에는 메일 발송 등 실제 업무가 실행되지 않습니다.
+          수업에서 받은 개인 계정으로 로그인해 강사와 같은 관리자 화면에서 실습하세요.<br />
+          수강생은 예시 데이터를 사용하며 실제 메일은 발송되지 않습니다.
         </p>
-        <DemoEntry />
+        <Button asChild className="mt-6 h-11 rounded-xl px-5">
+          <Link href="/login">수강생 로그인 <ArrowRight aria-hidden /></Link>
+        </Button>
       </section>
       <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28 lg:w-[calc(100vw-3rem)] lg:max-w-[1240px] lg:self-center">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
