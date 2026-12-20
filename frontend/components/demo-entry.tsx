@@ -38,8 +38,9 @@ export function DemoEntry() {
   return (
     <form method="post" onSubmit={enter} className="mt-6 w-full max-w-sm">
       <div className="flex flex-col gap-2 min-[380px]:flex-row">
-        <Input type="password" name="password" aria-label="데모 비밀번호" placeholder="비밀번호 입력"
-          autoComplete="off" required readOnly={pending} className="h-11 rounded-xl" />
+        <Input type="text" name="password" aria-label="데모 비밀번호" placeholder="비밀번호 입력"
+          autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+          required readOnly={pending} className="h-11 rounded-xl" />
         <Button type="submit" disabled={pending} className="h-11 rounded-xl px-5">
           {pending ? "확인 중…" : "관리자 데모 둘러보기"} <ArrowRight aria-hidden />
         </Button>
