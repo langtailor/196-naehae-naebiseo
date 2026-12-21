@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, Upload, X } from "lucide-react";
+import { ArrowUpRight, Mail, Sparkles, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
@@ -24,7 +24,7 @@ const adminAgents = [
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
   { name: "게이머", room: "미니게임", x: 551, y: 683, hair: "#403754", shirt: "#6952bd", style: "short", accessory: "headset" },
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
-  { name: "도슨트", room: "사진 갤러리", x: 209, y: 536, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses" },
+  { name: "페르소나", room: "페르소나 관리", x: 209, y: 536, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses" },
   { name: "메일관리자", room: "메일 관리", x: 1322, y: 502, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   { name: "디자이너", room: "작업실", x: 1078, y: 647, hair: "#944a31", shirt: "#e38e22", style: "bun" },
   { name: "헤드헌터", room: "포트 프로필", x: 837, y: 663, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "tie" },
@@ -42,15 +42,19 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
 
   const agents = demo ? familySeats : adminAgents;
   const mailHref = "/admin/mail";
+  const personaHref = "/admin/persona";
   return (
     <section aria-labelledby="agent-office-title">
       {demo ? (
         <h1 id="agent-office-title" className="sr-only">랭패밀리 사무실</h1>
       ) : (
-        <div className="mb-3 flex items-center justify-between">
-          <h1 id="agent-office-title" className="text-base font-bold sm:text-xl">
+        <div className="mb-3 flex flex-wrap items-center gap-3">
+          <h1 id="agent-office-title" className="mr-auto text-base font-bold sm:text-xl">
             <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 사무실
           </h1>
+          <Link href={personaHref} className="flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
+            <Sparkles size={15} /> 페르소나 관리
+          </Link>
           <Link href={mailHref} className="flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
             <Mail size={15} /> 메일 관리
           </Link>
@@ -99,7 +103,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <ul>
             {agents.map(agent => {
               const label = "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
-              const mail = agent.name === "메일관리자";
+              const href = agent.name === "메일관리자" ? mailHref : agent.name === "페르소나" ? personaHref : null;
               const content = (
                 <>
                   {"workstation" in agent && (
@@ -113,7 +117,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                   <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md">
                     <span className="size-1.5 rounded-full bg-emerald-400" />
                     {label}
-                    {mail && <ArrowUpRight size={13} />}
+                    {href && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{"brand" in agent ? agent.brand : agent.room}</span>
@@ -127,8 +131,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 <li key={agent.name}
                   className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
                   style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
-                  {mail ? (
-                    <Link href={mailHref} aria-label={agent.name}
+                  {href ? (
+                    <Link href={href} aria-label={agent.name}
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>

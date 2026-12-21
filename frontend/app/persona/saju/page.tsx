@@ -7,6 +7,7 @@ import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { ProjectHero } from "@/components/project-hero";
 import { Analysis, examples, Report, SamplePicker } from "./examples";
 import { PwaLesson } from "../pwa-lesson";
+import { ManagementLink } from "../management-link";
 import { Lesson, ProgramFlow, GeminiGuide } from "./lessons";
 
 const steps = [
@@ -51,7 +52,10 @@ export default function SajuPage() {
               <p className="text-sm text-muted-foreground">Saju · Rule-Based AI Project</p>
             </div>
           </div>
-          <span className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">실습 프로젝트 03</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <ManagementLink />
+            <span className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">실습 프로젝트 03</span>
+          </div>
         </header>
         {steps.map(({ id, number, title }) => (
           <section id={id} key={id} hidden={id !== current.id} className="mt-5 space-y-4 text-sm leading-6 break-keep">
