@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from backend.spokes.workspace.titanic.adapter.mappers.passenger_mapper import passenger_from_row
+from backend.spokes.workspace.titanic.adapter.outbound.mappers.passenger_mapper import passenger_from_row
 from backend.spokes.workspace.titanic.adapter.outbound.csv_passenger_repository import CsvPassengerRepository
 from backend.spokes.workspace.titanic.domain.entities.processing_model import PredictRequest
 from backend.spokes.workspace.titanic.domain.services.feature_encoder import FeatureEncoder
