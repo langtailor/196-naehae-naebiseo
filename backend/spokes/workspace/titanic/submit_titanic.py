@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from backend.spokes.workspace.titanic.adapter.outbound.csv_passenger_repository import CsvPassengerRepository
+from backend.spokes.workspace.titanic.adapter.outbound.repositories.csv_passenger_repository import CsvPassengerRepository
 from backend.spokes.workspace.titanic.use_cases.interactors.titanic_interactor import TitanicInteractor
 
 OUTPUT_PATH = Path(__file__).resolve().parent / "data" / "output" / "submission.csv"
