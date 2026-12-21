@@ -10,20 +10,20 @@ from pydantic import BaseModel, Field
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
 if __package__:
-    from .titanic.controller.titanic_controller import router as titanic_router
-    from .seoul.controller.map_controller import router as seoul_map_router
-    from .seoul.controller.seoul_controller import router as seoul_allocation_router
+    from .spokes.titanic.adapter.controller.titanic_controller import router as titanic_router
+    from .spokes.seoul.controller.map_controller import router as seoul_map_router
+    from .spokes.seoul.controller.seoul_controller import router as seoul_allocation_router
 
     def require_login(request: Request) -> None:
         # 패키지 실행에서는 로그인 라우터가 없으므로 메일 발송을 막는다.
         raise HTTPException(status_code=503, detail="로그인을 확인할 수 없어 메일을 보낼 수 없습니다.")
 else:
-    from titanic.controller.titanic_controller import router as titanic_router
-    from seoul.controller.map_controller import router as seoul_map_router
-    from seoul.controller.seoul_controller import router as seoul_allocation_router
-    from launcher.feature.controller.feature_controller import router as feature_router
-    from launcher.login.controller.login_controller import router as login_router
-    from launcher.login.controller.login_controller import me as require_login
+    from backend.spokes.titanic.adapter.controller.titanic_controller import router as titanic_router
+    from backend.spokes.seoul.controller.map_controller import router as seoul_map_router
+    from backend.spokes.seoul.controller.seoul_controller import router as seoul_allocation_router
+    from backend.spokes.launcher.feature.controller.feature_controller import router as feature_router
+    from backend.spokes.launcher.login.controller.login_controller import router as login_router
+    from backend.spokes.launcher.login.controller.login_controller import me as require_login
 
 app = FastAPI()
 app.include_router(titanic_router)
