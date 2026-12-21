@@ -1,5 +1,10 @@
+from dataclasses import asdict
 from statistics import median, quantiles
 from typing import Union
+
+from ..dtos.titanic_output_data import TrainSummaryOutputData
+from ..dtos.titanic_input_data import TrainPageInputData
+from ..ports.extract_output_port import ExtractOutputPort, PageResult, SummaryResult
 from ..data_objects.processing import ColumnDiagnosis, PreprocessingResult, PreprocessingRules
 from ...domain.entities.processing_model import Scale, TrainPage
 from ..ports.extract_input_port import ExtractInputPort
@@ -28,24 +33,43 @@ MEASUREMENT_SCALES: dict[str, Scale] = {
 
 
 class ExtractInteractor(ExtractInputPort):
+    """공통 조회 흐름을 담당한다.
+
+    입력 포트로 요청을 받고 CSV 포트로 원본을 읽는다. 계산한 결과는 호출자가
+    전달한 출력 포트에 넘기므로 여기서는 FastAPI나 허브의 응답 형식을 몰라도 된다.
+    """
+
     def __init__(self, repository: PassengerRepository):
         self.repository = repository
+
+    def get_summary(self, output: ExtractOutputPort[SummaryResult, PageResult]) -> SummaryResult:
+        return output.present_summary(self._summary())
+
+    def search_train(
+        self, request: TrainPageInputData, output: ExtractOutputPort[SummaryResult, PageResult]
+    ) -> PageResult:
+        data = self.train_page(request.column, request.query, request.missing, request.page)
+        return output.present_page(data)
 
     def extract_test_data(self) -> dict[str, int]:
         return {"count": len(self.repository.test_passengers())}
 
     def extract_train_data(self) -> dict[str, Union[int, float]]:
+        # 기존 파이썬 호출자는 이전과 동일하게 딕셔너리를 받는다.
+        return asdict(self._summary())
+
+    def _summary(self) -> TrainSummaryOutputData:
         rows = self.repository.train_rows()
         test_count = self.extract_test_data()["count"]
 
         count = len(rows)
         survivor_count = sum(row["Survived"] == "1" for row in rows)
-        return {
-            "count": count,
-            "test_count": test_count,
-            "survivor_count": survivor_count,
-            "survival_rate": round(survivor_count * 100 / count, 2) if count else 0.0,
-        }
+        return TrainSummaryOutputData(
+            count=count,
+            test_count=test_count,
+            survivor_count=survivor_count,
+            survival_rate=round(survivor_count * 100 / count, 2) if count else 0.0,
+        )
 
     def get_train_passengers(self) -> list[dict[str, Union[int, float, str, bool, None]]]:
         return [
