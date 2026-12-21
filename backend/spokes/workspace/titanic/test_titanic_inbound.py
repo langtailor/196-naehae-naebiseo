@@ -60,3 +60,29 @@ def test_existing_processing_contract(client):
     assert client.post("/titanic/predict", json={"age": -1}).status_code == 422
     prediction = client.post("/titanic/predict", json={"age": 24, "gender": "female", "pclass": 1})
     assert set(prediction.json()) == {"survived", "strategy"}
+
+
+def test_preprocessing_request_boundary(client):
+    from dataclasses import is_dataclass
+
+    from backend.spokes.workspace.titanic.adapter.inbound.api.v1.schema.titanic_schema import (
+        PreprocessingRules,
+    )
+
+    rules = PreprocessingRules(Age="median").to_input()
+    assert is_dataclass(rules)
+    assert rules.Age == "median"
+    assert rules.excluded_columns is not PreprocessingRules().to_input().excluded_columns
+    for invalid in ({"Age": "unknown"}, {"extra": True}, {"excluded_columns": ["Survived"]}):
+        assert client.post("/titanic/preprocess", json=invalid).status_code == 422
+
+
+def test_learning_dataclasses_and_http_response(client, monkeypatch):
+    from dataclasses import asdict, is_dataclass
+
+    service = titanic_router.TitanicInteractor
+    monkeypatch.setattr(service, "learning", lambda self: {"sample": 0.75})
+    result = service(titanic_router.repository).evaluate_strategies()
+    assert is_dataclass(result)
+    assert is_dataclass(result.scores[0])
+    assert client.get("/titanic/learning").json() == asdict(result)

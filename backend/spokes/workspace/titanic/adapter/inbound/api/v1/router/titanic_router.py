@@ -54,7 +54,7 @@ def get_survivors():
 @router.get("/diagnosis")
 def get_diagnosis() -> list[ColumnDiagnosis]:
     try:
-        return extract_service.diagnose()
+        return presenter.present_diagnosis(extract_service.diagnose())
     except DataSourceError as error:
         raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
 
@@ -62,7 +62,7 @@ def get_diagnosis() -> list[ColumnDiagnosis]:
 @router.get("/learning")
 def get_learning() -> LearningResult:
     try:
-        return TitanicInteractor(repository).evaluate_strategies()
+        return presenter.present_learning(TitanicInteractor(repository).evaluate_strategies())
     except DataSourceError as error:
         raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
 
@@ -70,11 +70,12 @@ def get_learning() -> LearningResult:
 @router.post("/preprocess")
 def preprocess(rules: PreprocessingRules) -> PreprocessingResult:
     try:
-        return extract_service.preprocess(rules)
+        result = extract_service.preprocess(rules.to_input())
     except DataSourceError as error:
         raise HTTPException(status_code=500, detail=DATA_ERROR_DETAIL) from error
     except ValueError as error:
         raise HTTPException(status_code=422, detail="분석에 사용할 피처를 확인해 주세요.") from error
+    return presenter.present_preprocessing(result)
 
 
 @router.post("/predict")

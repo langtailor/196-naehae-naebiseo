@@ -11,8 +11,7 @@ from ...domain.strategies.svm_strategy import SVMStrategy
 from ...domain.strategies.xgboost_strategy import XGBoostStrategy
 from ..ports.titanic_input_port import TitanicInputPort
 
-from ..data_objects.processing import LearningResult
-from ...domain.entities.processing_model import StrategyScore
+from ..data_objects.titanic_output_data import LearningResult, StrategyScore
 from ...domain.services.feature_encoder import FeatureEncoder
 from ..ports.passenger_repository import PassengerRepository
 

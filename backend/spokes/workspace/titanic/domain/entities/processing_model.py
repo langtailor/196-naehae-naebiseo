@@ -1,14 +1,8 @@
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
-Scale = Literal["nominal", "ordinal", "interval", "ratio"]
-
-
-
-
-
+from ..constants.measurement_scale import Scale as Scale
 
 
 class TrainPage(BaseModel):
@@ -18,16 +12,10 @@ class TrainPage(BaseModel):
     page_size: int
 
 
-
-
-
 class StrategyScore(BaseModel):
     strategy: str
     accuracy: float
     baseline_diff: float
-
-
-
 
 
 class PredictRequest(BaseModel):

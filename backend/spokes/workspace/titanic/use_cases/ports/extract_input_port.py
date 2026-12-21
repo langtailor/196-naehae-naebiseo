@@ -1,11 +1,10 @@
 from abc import ABC, abstractmethod
 from typing import Union
 
-from ..data_objects.titanic_input_data import TrainPageInputData
-from .extract_output_port import ExtractOutputPort, PageResult, SummaryResult
-
-from ..data_objects.processing import ColumnDiagnosis, PreprocessingResult, PreprocessingRules
+from ..data_objects.titanic_input_data import PreprocessingRules, TrainPageInputData
+from ..data_objects.titanic_output_data import ColumnDiagnosis, PreprocessingResult
 from ...domain.entities.processing_model import TrainPage
+from .extract_output_port import ExtractOutputPort, PageResult, SummaryResult
 
 
 class ExtractInputPort(ABC):
