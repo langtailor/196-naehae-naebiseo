@@ -16,7 +16,7 @@ class GoogleLoginTest(unittest.TestCase):
         app.include_router(router)
         self.client = TestClient(app, follow_redirects=False)
         self.client.cookies.set(CODE_VERIFIER_COOKIE, "verifier")
-        client = patch("launcher.login.service.login_service._create_supabase_client")
+        client = patch("backend.spokes.launcher.login.service.login_service._create_supabase_client")
         auth = client.start().return_value.auth
         self.auth = auth
         self.addCleanup(client.stop)
