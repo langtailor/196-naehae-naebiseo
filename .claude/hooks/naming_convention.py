@@ -32,10 +32,11 @@ def is_target(path: Path) -> bool:
 def fill(path: Path) -> bool:
     if not is_target(path) or not path.is_file():
         return False
-    if path.read_text(encoding="utf-8").strip():
+    if path.read_text(encoding="utf-8-sig").strip():
         return False
     class_name = to_class_name(path.stem)
     path.write_text(f"class {class_name}:\n\n    def __init__(self):\n        pass\n", encoding="utf-8")
+    (path.parent / "__init__.py").touch(exist_ok=True)
     return True
 
 
@@ -50,6 +51,9 @@ def scan() -> set[Path]:
 def watch() -> None:
     seen = scan()
     print(f"naming-convention 감시 시작: {BACKEND}", flush=True)
+    for path in seen:
+        if fill(path):
+            print(f"클래스 골격 생성(기존 빈 파일): {path.relative_to(ROOT)}", flush=True)
     while True:
         time.sleep(1)
         current = scan()
