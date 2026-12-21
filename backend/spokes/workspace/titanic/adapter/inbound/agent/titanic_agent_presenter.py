@@ -2,7 +2,7 @@ from dataclasses import asdict
 
 from backend.shared.agent_gateway import AgentResult
 from ....domain.entities.processing_model import TrainPage
-from ....use_cases.dtos.titanic_output_data import ChatOutputData, TrainSummaryOutputData
+from ....use_cases.data_objects.titanic_output_data import ChatOutputData, TrainSummaryOutputData
 from ....use_cases.ports.extract_output_port import ExtractOutputPort
 
 

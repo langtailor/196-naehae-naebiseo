@@ -1,4 +1,4 @@
-from ......use_cases.dtos.titanic_output_data import TrainSummaryOutputData
+from ......use_cases.data_objects.titanic_output_data import TrainSummaryOutputData
 from ......use_cases.ports.extract_output_port import ExtractOutputPort
 from ..view_model.titanic_view_model import TrainPage, TrainSummaryViewModel
 

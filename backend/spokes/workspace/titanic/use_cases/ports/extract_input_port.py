@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Union
 
-from ..dtos.titanic_input_data import TrainPageInputData
+from ..data_objects.titanic_input_data import TrainPageInputData
 from .extract_output_port import ExtractOutputPort, PageResult, SummaryResult
 
 from ..data_objects.processing import ColumnDiagnosis, PreprocessingResult, PreprocessingRules

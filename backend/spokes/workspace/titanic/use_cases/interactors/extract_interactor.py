@@ -2,8 +2,8 @@ from dataclasses import asdict
 from statistics import median, quantiles
 from typing import Union
 
-from ..dtos.titanic_output_data import TrainSummaryOutputData
-from ..dtos.titanic_input_data import TrainPageInputData
+from ..data_objects.titanic_output_data import TrainSummaryOutputData
+from ..data_objects.titanic_input_data import TrainPageInputData
 from ..ports.extract_output_port import ExtractOutputPort, PageResult, SummaryResult
 from ..data_objects.processing import ColumnDiagnosis, PreprocessingResult, PreprocessingRules
 from ...domain.entities.processing_model import Scale, TrainPage
