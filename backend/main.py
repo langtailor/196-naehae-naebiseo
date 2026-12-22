@@ -21,7 +21,7 @@ else:
     from backend.spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
     from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.map_router import router as seoul_map_router
     from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.seoul_router import router as seoul_allocation_router
-    from backend.spokes.launcher.feature.controller.feature_controller import router as feature_router
+    from backend.spokes.launcher.feature.adapter.inbound.api.v1.router.feature_router import router as feature_router
     from backend.shared.auth.login.controller.login_controller import router as login_router
     from backend.shared.auth.login.controller.login_controller import me as require_login
 

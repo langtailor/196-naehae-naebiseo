@@ -4,9 +4,9 @@ from zipfile import BadZipFile
 
 import pandas as pd
 
-from backend.spokes.launcher.feature.model.feature_model import FeatureUploadResult
+from backend.spokes.launcher.feature.use_cases.dtos.feature_output_dto import FeatureUploadResult
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 PREVIEW_ROW_COUNT = 20
 CSV_ENCODINGS = ("utf-8-sig", "cp949")

@@ -6,8 +6,8 @@ router = APIRouter(prefix="/feature")
 def feature():
     return {"message": "Feature engineering page"}
 
-from backend.spokes.launcher.feature.model.feature_model import FeatureUploadResult
-from backend.spokes.launcher.feature.service.feature_service import MAX_FILE_BYTES, FeatureFileError, FeatureService, FeatureStorageError
+from backend.spokes.launcher.feature.use_cases.dtos.feature_output_dto import FeatureUploadResult
+from backend.spokes.launcher.feature.use_cases.interactors.feature_interactor import MAX_FILE_BYTES, FeatureFileError, FeatureService, FeatureStorageError
 
 router = APIRouter(prefix="/feature", tags=["feature"])
 feature_service = FeatureService()
