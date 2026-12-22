@@ -14,6 +14,8 @@ class ClassroomStore:
         key = os.getenv("SUPABASE_SECRET_KEY")
         if not url or not key:
             raise HTTPException(503, "강의실 DB 연결 설정을 확인해 주세요.")
+        if key.startswith("sb_publishable_"):
+            raise HTTPException(503, "강의실 서버에 Supabase 비밀 키 설정이 필요합니다.")
         self.client = create_client(url, key)
 
     def rpc(self, name, **params):

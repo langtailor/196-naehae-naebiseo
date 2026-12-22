@@ -15,10 +15,10 @@ class Memory:
     def __init__(self):
         self.state = {}
         self.users = [
-            dict(id=str(i), name=str(i), email=email, team=team, role="개발", status="active",
+            dict(id=str(i), name=str(i), email=email, team=team, role="개발", status=None,
                  avatar_id=None, last_login_at=None, password_hash=None, configured=False)
             for i, (team, email) in enumerate([
-                (None, access.GOOGLE_ADMIN_EMAIL), (1, "a@example.org"), (2, "b@example.org")
+                ("0팀", access.GOOGLE_ADMIN_EMAIL), ("1팀", "a@example.org"), ("2팀", "b@example.org")
             ])
         ]
 
@@ -125,3 +125,21 @@ def test_password_validation_never_echoes_secrets():
         assert "sensitive" not in result.text
     finally:
         app.dependency_overrides.pop(ClassroomStore)
+
+
+def test_imported_roster_only_admits_assigned_students():
+    users = Memory().users
+    for team, status in [("0팀", None), ("5팀", None), (None, None), ("1팀", "inactive"),
+                         ("1팀", ""), ("1팀", "blocked"), ("1팀", "unknown")]:
+        assert not access.student(dict(users[1], team=team, status=status))
+    assert access.student(dict(users[1], team=1, status="active"))
+    assert not access.student(dict(users[0], team="1팀"))
+    assert len(room.target_students(users, "team:1")) == 1
+
+
+def test_publishable_key_cannot_be_used_for_classroom(monkeypatch):
+    monkeypatch.setenv("SUPABASE_URL", "https://example.invalid")
+    monkeypatch.setenv("SUPABASE_SECRET_KEY", "sb_publishable_fixture")
+    with pytest.raises(HTTPException) as error:
+        ClassroomStore()
+    assert error.value.status_code == 503
