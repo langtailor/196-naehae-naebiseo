@@ -1,6 +1,9 @@
+import importlib.util
 import os
 from pathlib import Path
 import re
+import sys
+import types
 import resend
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
@@ -8,6 +11,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
+
+if not __package__ and importlib.util.find_spec("backend") is None:
+    # Vercel·1080 서버는 backend/ 폴더 안에서 main.py를 실행하므로 "backend" 패키지가 경로에 없다.
+    # 이 폴더를 "backend" 패키지로 등록해 아래 backend.* import가 로컬과 같이 동작하게 한다.
+    backend_package = types.ModuleType("backend")
+    backend_package.__path__ = [str(Path(__file__).resolve().parent)]
+    sys.modules["backend"] = backend_package
 
 if __package__:
     from .spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
