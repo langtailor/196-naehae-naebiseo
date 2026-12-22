@@ -14,7 +14,7 @@ import { useAppStore, type Session } from "@/lib/store";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const launcherItemClass = "group flex flex-col items-center rounded-xl py-2 text-[11px] font-medium leading-4";
-// Account for the different transparent margins in the three source images.
+// Account for the different transparent margins in the source images.
 const launcherIconClass = "object-contain transition-transform duration-200 ease-out group-hover:scale-140 group-focus-visible:scale-140 motion-reduce:transition-none";
 
 function subscribeTheme(onChange: () => void) {
@@ -96,7 +96,7 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
             sideOffset={12}
             collisionPadding={8}
             aria-label="도구 런처"
-            className="grid w-[min(21rem,calc(100vw-1rem))] grid-cols-3 px-0 py-1.5"
+            className="grid w-[min(14rem,calc(100vw-1rem))] grid-cols-2 px-0 py-1.5"
           >
             <PopoverClose asChild>
               {loggedIn ? (
@@ -120,13 +120,7 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
             <PopoverClose asChild>
               <Link href={langFolder.uploadHref} className={launcherItemClass}>
                 <Image src={langFolder.icon} alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
-                {langFolder.uploadLabel}
-              </Link>
-            </PopoverClose>
-            <PopoverClose asChild>
-              <Link href="/persona" className={launcherItemClass}>
-                <Image src="/images/사주한입/사주-아이콘.png" alt="" width={62} height={62} className={`${launcherIconClass} my-0.5 size-11`} />
-                Persona
+                파일관리
               </Link>
             </PopoverClose>
           </PopoverContent>
