@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ......use_cases.data_objects.titanic_input_data import PreprocessingRules as RulesInput
+from ......use_cases.dtos.titanic_input_dto import PreprocessingRules as RulesInput
 
 
 class PreprocessingRules(BaseModel):

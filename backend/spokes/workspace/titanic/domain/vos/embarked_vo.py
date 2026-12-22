@@ -12,11 +12,11 @@ class EmbarkedType(str, Enum):
 
 
 @dataclass(frozen=True)
-class Embarked:
+class EmbarkedVo:
     value: EmbarkedType
 
     @classmethod
-    def from_raw(cls, raw: Optional[str]) -> "Embarked":
+    def from_raw(cls, raw: Optional[str]) -> "EmbarkedVo":
         if raw is None or raw.strip() == "":
             return cls(value=EmbarkedType.UNKNOWN)
         mapping = {

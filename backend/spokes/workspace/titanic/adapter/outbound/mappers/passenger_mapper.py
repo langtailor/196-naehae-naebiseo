@@ -1,12 +1,12 @@
 from collections.abc import Mapping
 
 from ....domain.entities.titanic_entity import PassengerEntity
-from ....domain.value_objects.age_value_object import Age
-from ....domain.value_objects.booking_value_object import BookingInfo
-from ....domain.value_objects.cabin_value_object import Cabin
-from ....domain.value_objects.embarked_value_object import Embarked
-from ....domain.value_objects.social_value_object import SocialStatus
-from ....domain.value_objects.survived_value_object import SurvivalStatus
+from ....domain.vos.age_vo import Age
+from ....domain.vos.booking_vo import BookingInfo
+from ....domain.vos.cabin_vo import Cabin
+from ....domain.vos.embarked_vo import Embarked
+from ....domain.vos.social_vo import SocialStatus
+from ....domain.vos.survived_vo import SurvivalStatus
 
 
 def passenger_from_row(row: Mapping[str, str]) -> PassengerEntity:

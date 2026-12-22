@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from backend.infra.db import session as db_session
 from backend.infra.db.base import Base
-from backend.spokes.workspace.titanic.adapter.outbound.mappers.titanic_passenger_mapper import (
+from backend.spokes.workspace.titanic.adapter.outbound.mappers.titanic_mapper import (
     to_entity, to_orm,
 )
 from backend.spokes.workspace.titanic.adapter.outbound.repositories.csv_passenger_repository import (
@@ -19,7 +19,7 @@ from backend.spokes.workspace.titanic.adapter.outbound.repositories.memory_titan
 from backend.spokes.workspace.titanic.adapter.outbound.repositories.supabase_titanic_repository import (
     SupabaseTitanicRepository,
 )
-from backend.spokes.workspace.titanic.use_cases.repositories.titanic_repository import TitanicRepository
+from backend.spokes.workspace.titanic.use_cases.ports.titanic_repository_port import TitanicRepository
 
 
 def test_csv_orm_round_trip():

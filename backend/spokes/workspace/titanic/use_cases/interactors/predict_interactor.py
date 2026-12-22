@@ -1,12 +1,12 @@
 import pandas as pd
 
 from ...domain.entities.processing_model import PredictRequest, PredictResponse
-from ...domain.services.feature_encoder import FeatureEncoder
+from ..services.feature_encoder import FeatureEncoder
 from ...domain.strategies.svm_strategy import SVMStrategy
-from ...domain.value_objects.age_value_object import Age
-from ...domain.value_objects.booking_value_object import PClass, PClassType
-from ...domain.value_objects.embarked_value_object import Embarked, EmbarkedType
-from ...domain.value_objects.social_value_object import Gender, SocialStatus, Title, TitleType
+from ...domain.vos.age_vo import Age
+from ...domain.vos.booking_vo import PClass, PClassType
+from ...domain.vos.embarked_vo import Embarked, EmbarkedType
+from ...domain.vos.social_vo import Gender, SocialStatus, Title, TitleType
 from ..ports.passenger_repository import PassengerRepository
 from ..ports.predict_input_port import PredictInputPort
 from .titanic_interactor import TitanicInteractor

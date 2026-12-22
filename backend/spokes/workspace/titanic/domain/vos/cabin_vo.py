@@ -16,7 +16,7 @@ class DeckType(str, Enum):
 
 
 @dataclass(frozen=True)
-class Cabin:
+class CabinVo:
     value: Optional[str]
 
     @classmethod

@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 from ...domain.entities.titanic_entity import PassengerEntity
 
 
-class TitanicRepository(ABC):
+class TitanicRepositoryPort(ABC):
     """CSV 학습·제출 포트와 독립적인 승객 저장소."""
 
     @abstractmethod

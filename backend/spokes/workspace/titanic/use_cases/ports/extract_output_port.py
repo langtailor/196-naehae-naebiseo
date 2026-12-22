@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
 from ...domain.entities.processing_model import TrainPage
-from ..data_objects.titanic_output_data import TrainSummaryOutputData
+from ..dtos.titanic_output_dto import TrainSummaryOutputData
 
 SummaryResult = TypeVar("SummaryResult")
 PageResult = TypeVar("PageResult")

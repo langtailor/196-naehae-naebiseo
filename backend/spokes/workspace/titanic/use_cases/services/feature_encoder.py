@@ -1,10 +1,10 @@
 from bisect import bisect_right
 
-from ..entities.titanic_entity import PassengerEntity
-from ..value_objects.age_value_object import Age
-from ..value_objects.booking_value_object import PClass
-from ..value_objects.embarked_value_object import Embarked, EmbarkedType
-from ..value_objects.social_value_object import GenderType, SocialStatus, TitleType
+from ...domain.entities.titanic_entity import PassengerEntity
+from ...domain.vos.age_vo import Age
+from ...domain.vos.booking_vo import PClass
+from ...domain.vos.embarked_vo import Embarked, EmbarkedType
+from ...domain.vos.social_vo import GenderType, SocialStatus, TitleType
 
 
 class FeatureEncoder:

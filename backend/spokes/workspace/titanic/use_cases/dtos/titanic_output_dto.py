@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Literal, Optional
 
 from ...domain.constants.measurement_scale import Scale
-from .titanic_input_data import PreprocessingRules
+from .titanic_input_dto import PreprocessingRules
 
 
 @dataclass(frozen=True)

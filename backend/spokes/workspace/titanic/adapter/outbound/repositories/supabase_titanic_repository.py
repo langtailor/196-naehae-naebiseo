@@ -2,9 +2,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ....domain.entities.titanic_entity import PassengerEntity
-from ....use_cases.repositories.titanic_repository import TitanicRepository
-from ..mappers.titanic_passenger_mapper import to_entity, to_orm
-from ..orm.titanic_passenger_orm import TitanicPassengerOrm
+from ....use_cases.ports.titanic_repository_port import TitanicRepository
+from ..mappers.titanic_mapper import to_entity, to_orm
+from ..orm.titanic_orm import TitanicPassengerOrm
 
 
 class SupabaseTitanicRepository(TitanicRepository):

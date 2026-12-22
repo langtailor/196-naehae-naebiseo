@@ -4,18 +4,18 @@ from typing import Optional
 
 
 @dataclass(frozen=True)
-class SurvivalStatus:
+class SurvivalVo:
     survived: Optional[bool]
 
     @classmethod
-    def from_raw(cls, raw: Optional[str]) -> "SurvivalStatus":
+    def from_raw(cls, raw: Optional[str]) -> "SurvivalVo":
         if raw is None or raw.strip() == "":
             return cls(survived=None)
         if raw.strip() == "1":
             return cls(survived=True)
         if raw.strip() == "0":
             return cls(survived=False)
-        raise ValueError(f"SurvivalStatus 파싱 실패: '{raw}'")
+        raise ValueError(f"SurvivalVo 파싱 실패: '{raw}'")
 
     @property
     def is_unknown(self) -> bool:

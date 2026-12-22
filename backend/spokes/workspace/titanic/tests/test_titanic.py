@@ -5,9 +5,9 @@ import pytest
 from backend.spokes.workspace.titanic.adapter.outbound.mappers.passenger_mapper import passenger_from_row
 from backend.spokes.workspace.titanic.adapter.outbound.repositories.csv_passenger_repository import CsvPassengerRepository
 from backend.spokes.workspace.titanic.domain.entities.processing_model import PredictRequest
-from backend.spokes.workspace.titanic.domain.services.feature_encoder import FeatureEncoder
+from backend.spokes.workspace.titanic.use_cases.services.feature_encoder import FeatureEncoder
 from backend.spokes.workspace.titanic.domain.strategies.random_forest_strategy import RandomForestStrategy
-from backend.spokes.workspace.titanic.domain.value_objects.age_value_object import Age
+from backend.spokes.workspace.titanic.domain.vos.age_vo import Age
 from backend.spokes.workspace.titanic.use_cases.interactors.predict_interactor import PredictInteractor
 from backend.spokes.workspace.titanic.use_cases.interactors.titanic_interactor import TitanicInteractor
 
