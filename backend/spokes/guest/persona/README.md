@@ -4,7 +4,7 @@
 
 ```sh
 python -m pip install -r persona/requirements.txt
-python -m uvicorn persona.main:app --host 127.0.0.1 --port 8081
+python -m uvicorn backend.spokes.guest.persona.main:app --host 127.0.0.1 --port 8081
 ```
 
 내비서의 기존 API와 별도로 실행합니다. Next.js는 빌드 시 PERSONA_API_URL을 읽어

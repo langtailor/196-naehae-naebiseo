@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 
-from ..model.saju_model import Analysis, Birth, Report, ReportRequest
-from ..service.gemini import generate
-from ..service.saju_service import analyze
+from ......use_cases.dtos.saju_dto import Analysis, Birth, Report, ReportRequest
+from .....outbound.repositories.gemini_report_repository import generate
+from ......use_cases.interactors.saju_interactor import analyze
 
 router = APIRouter(prefix="/saju")
 

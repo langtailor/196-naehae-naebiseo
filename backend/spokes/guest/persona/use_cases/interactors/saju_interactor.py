@@ -3,9 +3,9 @@ import json
 from functools import cache
 from pathlib import Path
 
-from ..model.saju_model import Analysis, Birth
+from ..dtos.saju_dto import Analysis, Birth
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = Path(__file__).resolve().parents[2] / "adapter" / "outbound" / "data"
 TERMS = json.loads((DATA / "solar_terms_kst.json").read_text(encoding="utf-8"))
 STEMS = "甲乙丙丁戊己庚辛壬癸"
 BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
