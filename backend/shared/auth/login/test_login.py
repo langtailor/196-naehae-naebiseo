@@ -1,3 +1,4 @@
+import os
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -6,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from backend.shared.auth.login.controller.login_controller import ACCESS_TOKEN_COOKIE, CODE_VERIFIER_COOKIE, router
-from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL
+from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL, _create_supabase_client
 from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 
 
@@ -75,3 +76,16 @@ class GoogleLoginTest(unittest.TestCase):
     def test_linked_other_account(self):
         self.identity.identity_data["email"] = "other@example.org"
         self.assert_denied()
+
+
+class GoogleLoginConfigTest(unittest.TestCase):
+    @patch("backend.shared.auth.login.service.login_service.create_client")
+    def test_explicit_public_key_precedes_legacy_key(self, create):
+        env = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_KEY": "old",
+               "SUPABASE_PUBLISHABLE_KEY": " current ", "SUPABASE_SECRET_KEY": "private"}
+        with patch.dict(os.environ, env, clear=True):
+            _create_supabase_client()
+            self.assertEqual(create.call_args.args[1], "current")
+            os.environ["SUPABASE_PUBLISHABLE_KEY"] = " "
+            _create_supabase_client()
+            self.assertEqual(create.call_args.args[1], "old")

@@ -4,7 +4,7 @@
 
 ## 운영 적용 전 확인
 
-1. 배포 대상과 `backend/.env`의 `SUPABASE_URL`이 같은 프로젝트인지 확인한다. Google 로그인에는 같은 프로젝트의 `SUPABASE_PUBLISHABLE_KEY` 또는 `SUPABASE_KEY`가 필요하다. 서버 전용 `SUPABASE_SECRET_KEY`(`sb_secret_`으로 시작하는 비밀 키)와 `RESEND_API_KEY`, 인증된 `RESEND_FROM_EMAIL`, `FRONTEND_URL`을 FastAPI에 설정한다. Next.js의 `BACKEND_URL`은 FastAPI 주소다. Docker와 직접 DB 연결은 필요 없다.
+1. 배포 대상과 `backend/.env`의 `SUPABASE_URL`이 같은 프로젝트인지 확인한다. Google 로그인에는 같은 프로젝트의 `SUPABASE_PUBLISHABLE_KEY`를 사용한다. 이 값이 비어 있을 때만 기존 `SUPABASE_KEY`, `SUPABASE_ANON_KEY` 순으로 확인한다. 서버 전용 `SUPABASE_SECRET_KEY`(`sb_secret_`으로 시작하는 비밀 키)와 `RESEND_API_KEY`, 인증된 `RESEND_FROM_EMAIL`, `FRONTEND_URL`을 FastAPI에 설정한다. Next.js의 `BACKEND_URL`은 FastAPI 주소다. Docker와 직접 DB 연결은 필요 없다.
 2. Supabase SQL Editor에서 아래 조회로 컬럼을 확인하고 기존 데이터를 백업한다. 대소문자를 구분하는 `public."Users"`가 우선이며 없으면 `public.users`를 사용한다. 두 테이블이 모두 있다면 대상이 맞는지 확인한다.
 
 ```sql

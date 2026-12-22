@@ -36,14 +36,14 @@ def _google_admin(user: User) -> LoginUser:
 
 def _create_supabase_client(storage: SyncMemoryStorage | None = None):
     supabase_url = (os.getenv("SUPABASE_URL") or "").strip()
+    # 이전 프로젝트의 SUPABASE_KEY가 남아 있어도 명시적으로 설정한 공개 키를 사용한다.
     supabase_key = (
-        os.getenv("SUPABASE_KEY")
-        or os.getenv("SUPABASE_PUBLISHABLE_KEY")
-        or os.getenv("SUPABASE_ANON_KEY")
-        or ""
-    ).strip()
+        (os.getenv("SUPABASE_PUBLISHABLE_KEY") or "").strip()
+        or (os.getenv("SUPABASE_KEY") or "").strip()
+        or (os.getenv("SUPABASE_ANON_KEY") or "").strip()
+    )
     if not supabase_url or not supabase_key:
-        raise LoginConfigError("Supabase 환경변수(SUPABASE_URL, SUPABASE_KEY)가 설정되지 않았습니다.")
+        raise LoginConfigError("Supabase 환경변수(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)가 설정되지 않았습니다.")
     options = ClientOptions(flow_type="pkce", storage=storage or SyncMemoryStorage())
     return create_client(supabase_url, supabase_key, options=options)
 
