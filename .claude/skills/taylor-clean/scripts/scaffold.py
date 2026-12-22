@@ -1,30 +1,46 @@
-"""Scaffold the titanic-style clean architecture package layout into a target folder.
+"""Scaffold a hexagonal + clean + DDD feature package (titanic layout) into an existing folder.
 
-Creates missing folders and empty __init__.py files only; existing files are never modified.
+Every folder gets an __init__.py, and each module gets a PascalCase class skeleton named after
+the file, e.g. abc_input_dto.py -> class AbcInputDto. Existing files are never modified.
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import keyword
 import sys
 from pathlib import Path
 
-# Package folders created under the target, relative to it (titanic layout).
-LAYOUT: tuple[str, ...] = (
-    "adapter/inbound/agent",
-    "adapter/inbound/api/v1/presenter",
-    "adapter/inbound/api/v1/router",
-    "adapter/inbound/api/v1/schema",
-    "adapter/inbound/api/v1/view_model",
-    "adapter/outbound",
-    "domain/constants",
-    "domain/entities",
-    "domain/strategies",
-    "domain/vos",
-    "use_cases/dtos",
-    "use_cases/interactors",
-    "use_cases/ports",
+# Modules created under the target; "{name}" is the target folder name (titanic layout).
+MODULES: tuple[str, ...] = (
+    # Inbound adapters: agent and HTTP API (v1)
+    "adapter/inbound/agent/{name}_agent_controller.py",
+    "adapter/inbound/agent/{name}_agent_presenter.py",
+    "adapter/inbound/api/v1/router/{name}_router.py",
+    "adapter/inbound/api/v1/presenter/{name}_presenter.py",
+    "adapter/inbound/api/v1/schema/{name}_schema.py",
+    "adapter/inbound/api/v1/view_model/{name}_view_model.py",
+    # Outbound adapters: persistence
+    "adapter/outbound/mappers/{name}_mapper.py",
+    "adapter/outbound/orm/{name}_orm.py",
+    "adapter/outbound/repositories/{name}_repository.py",
+    # Domain (DDD)
+    "domain/entities/{name}_entity.py",
+    "domain/vos/{name}_vo.py",
+    "domain/constants/{name}_constants.py",
+    # Use cases (clean): ports, interactors, DTOs
+    "use_cases/ports/{name}_input_port.py",
+    "use_cases/ports/{name}_output_port.py",
+    "use_cases/ports/{name}_repository_port.py",
+    "use_cases/interactors/{name}_interactor.py",
+    "use_cases/dtos/{name}_input_dto.py",
+    "use_cases/dtos/{name}_output_dto.py",
+)
+
+# Package folders created without a module of their own.
+EMPTY_PACKAGES: tuple[str, ...] = (
+    "use_cases/services",
     "tests",
 )
 
@@ -67,19 +83,35 @@ def resolve_target(root: Path, target: str) -> Path:
     return resolved
 
 
+def to_class_name(stem: str) -> str:
+    """abc_input_dto -> AbcInputDto (same rule as .claude/hooks/naming_convention.py)."""
+    return "".join(part[:1].upper() + part[1:] for part in stem.split("_") if part)
+
+
+def class_source(stem: str) -> str:
+    return f"class {to_class_name(stem)}:\n\n    def __init__(self):\n        pass\n"
+
+
 def scaffold(target: Path) -> tuple[list[Path], list[Path]]:
     created: list[Path] = []
     skipped: list[Path] = []
 
-    # Every folder from the target down to each leaf becomes a package, parents first.
+    name = target.name
+    if not name.isidentifier() or keyword.iskeyword(name) or name != name.lower():
+        raise ValueError(f"Feature folder name must be a lowercase snake_case identifier: {name}")
+
+    modules = [target / relative.format(name=name) for relative in MODULES]
+
+    # Every folder from the target down to each module becomes a package, parents first.
     directories: list[Path] = [target]
-    for relative in LAYOUT:
+    for leaf in [module.parent for module in modules] + [target / relative for relative in EMPTY_PACKAGES]:
         current = target
-        for part in Path(relative).parts:
+        for part in leaf.relative_to(target).parts:
             current = current / part
             if current not in directories:
                 directories.append(current)
     plan: dict[Path, str] = {directory / "__init__.py": "" for directory in directories}
+    plan.update({module: class_source(module.stem) for module in modules})
 
     # Validate everything before touching the filesystem.
     for directory in directories:
