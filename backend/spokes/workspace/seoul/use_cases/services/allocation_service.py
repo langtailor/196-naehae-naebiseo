@@ -1,4 +1,4 @@
-from ..model.allocation_request import AllocationParams, AllocationRequest
+from ..dtos.allocation_input_dto import AllocationParams, AllocationRequest
 
 DISTRICT_COUNT = 25
 

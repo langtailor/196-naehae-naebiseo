@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from ..model.map_model import DistrictMap
+from ..dtos.map_output_dto import DistrictMap
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "adapter" / "outbound" / "data"
 GEO_PATH = DATA_DIR / "geo_data" / "seoul.json"
 MERGE_PATH = DATA_DIR / "derived_data" / "_merge.csv"
 

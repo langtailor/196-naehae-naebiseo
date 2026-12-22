@@ -1,6 +1,6 @@
 """Rebuild the 2021 lesson figures from the three downloads in step 01.
 
-python backend/seoul/service/lesson_charts.py crime.zip cctv.xlsx population.zip
+python backend/spokes/workspace/seoul/scripts/lesson_charts.py crime.zip cctv.xlsx population.zip
 Set SEOUL_CHART_FONT to an installed Korean font on non-macOS systems.
 """
 import os
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-OUTPUT = Path(__file__).resolve().parents[3] / "frontend/public/images/seoul-data"
+OUTPUT = Path(__file__).resolve().parents[5] / "frontend/public/images/seoul-data"
 TYPES = ["강간·강제추행", "강도", "살인", "절도", "폭력"]
 
 

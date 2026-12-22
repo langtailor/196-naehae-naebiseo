@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
 
-from ..model.allocation_request import AllocationParams
-from ..model.allocation_result import AllocationResult, DistrictAllocation
-from .allocation_service import AllocationService
+from ..dtos.allocation_input_dto import AllocationParams
+from ..dtos.allocation_output_dto import AllocationResult, DistrictAllocation
+from ..services.allocation_service import AllocationService
 
-MERGE_PATH = Path(__file__).resolve().parent.parent / "data" / "derived_data" / "_merge.csv"
+MERGE_PATH = Path(__file__).resolve().parents[2] / "adapter" / "outbound" / "data" / "derived_data" / "_merge.csv"
 # 가중치 배분: 인구 대비 발생률 40%, CCTV 부족도 30%, 인구수 20%, 검거율 보완 필요도 10% (05 실습의 가정)
 DEMAND_WEIGHTS = {"crime_per_10k": 0.4, "cctv_shortage": 0.3, "population": 0.2, "arrest_gap": 0.1}
 

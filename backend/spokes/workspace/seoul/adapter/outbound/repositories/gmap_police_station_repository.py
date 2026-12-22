@@ -4,10 +4,10 @@ from pathlib import Path
 import googlemaps
 from dotenv import load_dotenv
 
-from backend.spokes.workspace.seoul.model.crime_model import CrimeModel
+from backend.spokes.workspace.seoul.adapter.outbound.repositories.csv_crime_repository import CrimeModel
 
 
-ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
+ENV_PATH = Path(__file__).resolve().parents[6] / ".env"
 
 # 구 이름과 같은 이름의 경찰서가 없는 자치구
 STATION_NAME_OVERRIDES = {"중구": "서울중부경찰서"}

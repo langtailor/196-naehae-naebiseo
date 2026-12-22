@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException
 
-from ..model.allocation_request import AllocationParams
-from ..model.allocation_result import AllocationResult
-from ..service.seoul_service import SeoulService
+from ......use_cases.dtos.allocation_input_dto import AllocationParams
+from ......use_cases.dtos.allocation_output_dto import AllocationResult
+from ......use_cases.interactors.seoul_interactor import SeoulService
 
 router = APIRouter(prefix="/seoul")
 seoul_service = SeoulService()

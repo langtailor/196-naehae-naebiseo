@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from .allocation_request import AllocationStrategy
+from .allocation_input_dto import AllocationStrategy
 
 
 class DistrictAllocation(BaseModel):

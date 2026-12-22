@@ -11,16 +11,16 @@ load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
 if __package__:
     from .spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
-    from .spokes.workspace.seoul.controller.map_controller import router as seoul_map_router
-    from .spokes.workspace.seoul.controller.seoul_controller import router as seoul_allocation_router
+    from .spokes.workspace.seoul.adapter.inbound.api.v1.router.map_router import router as seoul_map_router
+    from .spokes.workspace.seoul.adapter.inbound.api.v1.router.seoul_router import router as seoul_allocation_router
 
     def require_login(request: Request) -> None:
         # 패키지 실행에서는 로그인 라우터가 없으므로 메일 발송을 막는다.
         raise HTTPException(status_code=503, detail="로그인을 확인할 수 없어 메일을 보낼 수 없습니다.")
 else:
     from backend.spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
-    from backend.spokes.workspace.seoul.controller.map_controller import router as seoul_map_router
-    from backend.spokes.workspace.seoul.controller.seoul_controller import router as seoul_allocation_router
+    from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.map_router import router as seoul_map_router
+    from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.seoul_router import router as seoul_allocation_router
     from backend.spokes.launcher.feature.controller.feature_controller import router as feature_router
     from backend.shared.auth.login.controller.login_controller import router as login_router
     from backend.shared.auth.login.controller.login_controller import me as require_login
