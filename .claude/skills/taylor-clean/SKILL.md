@@ -47,8 +47,14 @@ abc/
     interactors/      abc_interactor.py
     dtos/             abc_input_dto.py, abc_output_dto.py
     services/         (__init__.py만)
-  tests/              (__init__.py만)
 ```
+
+## data·tests 폴더는 필요할 때만
+
+- 스캐폴더는 `tests/`와 `data/`(`adapter/outbound/data/`) 폴더를 만들지 않는다.
+- 데이터셋 파일(csv, xlsx, json 등)을 실제로 추가해야 할 때만 `adapter/outbound/data/`를 만든다. 데이터 폴더에는 `__init__.py`를 두지 않는다.
+- 작성할 테스트가 실제로 있을 때만 `tests/`와 빈 `__init__.py`를 만든다.
+- 사용자가 요청하지 않았는데 빈 `data/`·`tests/` 폴더를 미리 만들지 않는다.
 
 ## 규칙
 

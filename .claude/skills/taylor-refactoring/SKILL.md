@@ -68,10 +68,13 @@ use_cases/interactors
 use_cases/ports
 use_cases/dtos
 use_cases/services
-tests
 ```
 
-- `adapter/outbound/data/`는 옮길 데이터 파일이 있을 때만 만든다.
+### data·tests 폴더는 필요할 때만
+
+- `adapter/outbound/data/`는 옮길 데이터셋 파일(csv, xlsx, json, html 등)이 있을 때만 만든다. 데이터 폴더에는 `__init__.py`를 두지 않는다. 실행 중 업로드 저장처럼 코드가 쓰는 데이터 폴더는 기존 실제 경로를 유지하고 새로 만들지 않는다.
+- `tests/`는 옮길 테스트·제출 스크립트(`test_*.py` 등)가 있을 때만 만든다.
+- 옮길 데이터셋이나 테스트가 없으면 두 폴더를 만들지 않고, 빈 폴더를 미리 만들어 두지도 않는다.
 - 표 밖의 폴더(예: `domain/builders`, `adapter/outbound/renderers`, `scripts`)는 승인된 계획에 있을 때만 만든다.
 - 이미 있는 폴더와 `__init__.py`는 건드리지 않는다.
 

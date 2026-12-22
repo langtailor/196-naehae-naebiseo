@@ -41,8 +41,8 @@ MODULES: tuple[str, ...] = (
 # Package folders created without a module of their own.
 EMPTY_PACKAGES: tuple[str, ...] = (
     "use_cases/services",
-    "tests",
 )
+# tests/ and data folders are not scaffolded; they are created only when needed (see SKILL.md).
 
 SKIPPED_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules"}
 
