@@ -1,5 +1,5 @@
 from ....domain.entities.titanic_entity import PassengerEntity
-from ....use_cases.ports.titanic_repository_port import TitanicRepository
+from ....use_cases.repositories.titanic_repository import TitanicRepository
 
 
 class MemoryTitanicRepository(TitanicRepository):

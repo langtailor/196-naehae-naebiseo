@@ -13,7 +13,7 @@ from backend.spokes.workspace.titanic.adapter.outbound.repositories.csv_passenge
     CsvPassengerRepository,
 )
 from backend.spokes.workspace.titanic.domain.entities.processing_model import TrainPage
-from backend.spokes.workspace.titanic.use_cases.dtos.titanic_output_dto import TrainSummaryOutputData
+from backend.spokes.workspace.titanic.use_cases.data_objects.titanic_output_data import TrainSummaryOutputData
 from backend.spokes.workspace.titanic.use_cases.interactors.extract_interactor import ExtractInteractor
 
 

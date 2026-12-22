@@ -3,8 +3,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from backend.shared.agent_gateway import AgentGateway, AgentResult, AgentTask
-from ....use_cases.dtos.titanic_input_dto import TrainPageInputData
-from ....use_cases.dtos.titanic_output_dto import ChatOutputData
+from ....use_cases.data_objects.titanic_input_data import TrainPageInputData
+from ....use_cases.data_objects.titanic_output_data import ChatOutputData
 from ....use_cases.ports.extract_input_port import ExtractInputPort
 from ....use_cases.ports.passenger_repository import DataSourceError
 from .titanic_agent_presenter import TitanicAgentPresenter

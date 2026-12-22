@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from pathlib import Path
 
-from ..dtos.titanic_output_dto import LearningResult
+from ..data_objects.titanic_output_data import LearningResult
 from ...domain.strategies.learning_stragtegy import LearningStrategy
 
 

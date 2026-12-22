@@ -1,11 +1,11 @@
 from dataclasses import dataclass, field
 
-from ..vos.age_vo import Age, AgeGroup
-from ..vos.booking_vo import BookingInfo
-from ..vos.cabin_vo import Cabin
-from ..vos.embarked_vo import Embarked
-from ..vos.social_vo import SocialStatus
-from ..vos.survived_vo import SurvivalStatus
+from ..value_objects.age_value_object import Age, AgeGroup
+from ..value_objects.booking_value_object import BookingInfo
+from ..value_objects.cabin_value_object import Cabin
+from ..value_objects.embarked_value_object import Embarked
+from ..value_objects.social_value_object import SocialStatus
+from ..value_objects.survived_value_object import SurvivalStatus
 
 
 @dataclass(frozen=True)

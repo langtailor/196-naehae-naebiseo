@@ -1,4 +1,4 @@
-from ......use_cases.dtos import titanic_output_dto as dto
+from ......use_cases.data_objects import titanic_output_data as dto
 from ......use_cases.ports.extract_output_port import ExtractOutputPort
 from ..view_model.titanic_view_model import (
     ColumnDiagnosis, LearningResult, PreprocessingResult, TrainPage, TrainSummaryViewModel,

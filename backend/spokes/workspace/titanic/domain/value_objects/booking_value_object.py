@@ -11,7 +11,7 @@ class PClassType(int, Enum):
 
 
 @dataclass(frozen=True)
-class PClassVo:
+class PClass:
     value: PClassType
 
     @classmethod
