@@ -11,16 +11,16 @@ export default function HomePage() {
     <main className="mx-auto flex w-[calc(100%-2rem)] max-w-[70rem] flex-1 flex-col py-6 font-sans sm:py-8">
       <section className="flex flex-1 flex-col items-center justify-center pt-3 pb-12 text-center sm:pt-4 sm:pb-16">
         {/* Show only the illustrated cards between the original image's two text blocks. */}
-        <div className="relative aspect-[2.8] w-full max-w-[42rem] overflow-hidden">
+        <div className="relative aspect-[2.8] w-[calc(100%+1rem)] max-w-[48rem] overflow-hidden">
           <Image
             src={hero}
             alt=""
             preload
-            sizes="(min-width: 704px) 1008px, 150vw"
+            sizes="(min-width: 784px) 1152px, calc(150vw - 24px)"
             className="absolute -top-[42%] -left-[23.25%] h-auto w-[150%] max-w-none"
           />
         </div>
-        <h1 className="mt-5 text-[clamp(2rem,9vw,4.5rem)] leading-tight font-bold tracking-[-0.04em]">
+        <h1 className="mt-5 text-[clamp(2rem,10vw,5rem)] leading-tight font-bold tracking-[-0.04em]">
           내비서 AI 에이전트
         </h1>
         <p className="mt-5 text-base font-semibold text-balance break-keep sm:text-xl">
