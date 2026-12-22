@@ -5,9 +5,9 @@ from unittest.mock import patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from backend.spokes.launcher.login.controller.login_controller import ACCESS_TOKEN_COOKIE, CODE_VERIFIER_COOKIE, router
-from backend.spokes.launcher.login.service.login_service import GOOGLE_ADMIN_EMAIL
-from backend.spokes.launcher.login.service.students import STUDENTS
+from backend.shared.auth.login.controller.login_controller import ACCESS_TOKEN_COOKIE, CODE_VERIFIER_COOKIE, router
+from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL
+from backend.shared.auth.login.service.students import STUDENTS
 
 
 class GoogleLoginTest(unittest.TestCase):

@@ -1,4 +1,4 @@
-from backend.spokes.seoul.model.seoul_model import SeoulModel
+from backend.spokes.workspace.seoul.model.seoul_model import SeoulModel
 
 
 class AllocationBuilder:

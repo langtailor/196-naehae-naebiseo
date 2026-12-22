@@ -5,8 +5,8 @@ from supabase import ClientOptions, create_client
 from supabase_auth import SyncMemoryStorage, User
 from supabase_auth.errors import AuthError
 
-from backend.spokes.launcher.login.service.students import STUDENTS
-from backend.spokes.launcher.login.model.login_model import StudentLogin, LoginUser
+from backend.shared.auth.login.service.students import STUDENTS
+from backend.shared.auth.login.model.login_model import StudentLogin, LoginUser
 
 
 class LoginConfigError(Exception):

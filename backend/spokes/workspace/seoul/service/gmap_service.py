@@ -4,7 +4,7 @@ from pathlib import Path
 import googlemaps
 from dotenv import load_dotenv
 
-from backend.spokes.seoul.model.crime_model import CrimeModel
+from backend.spokes.workspace.seoul.model.crime_model import CrimeModel
 
 
 ENV_PATH = Path(__file__).resolve().parents[2] / ".env"

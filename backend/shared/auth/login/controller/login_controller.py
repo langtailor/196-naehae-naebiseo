@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 
-from backend.spokes.launcher.login.model.login_model import StudentLogin, LoginUser, LogoutResult
-from backend.spokes.launcher.login.service.login_service import LoginConfigError, LoginDeniedError, LoginFailedError, LoginService
+from backend.shared.auth.login.model.login_model import StudentLogin, LoginUser, LogoutResult
+from backend.shared.auth.login.service.login_service import LoginConfigError, LoginDeniedError, LoginFailedError, LoginService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 login_service = LoginService()
