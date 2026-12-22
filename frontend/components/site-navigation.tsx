@@ -3,7 +3,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import styles from "./site-navigation.module.css";
 import { Grid2X2, LogOut, Moon, Sun } from "lucide-react";
 import { SeoulClock } from "./seoul-clock";
@@ -30,8 +29,8 @@ type SiteNavigationProps = {
 };
 
 export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
-  const router = useRouter();
-  const loggedIn = useAppStore((state) => state.role !== null);
+  const role = useAppStore((state) => state.role);
+  const loggedIn = role !== null;
   const setRole = useAppStore((state) => state.setRole);
   const dark = useSyncExternalStore(
     subscribeTheme,
@@ -52,7 +51,7 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
       .then((result) => {
         if (!result.ok) return;
         setRole(null);
-        router.push("/");
+        window.location.replace("/");
       })
       .catch(() => {
         // 로그아웃이 실패하면 로그인 상태를 유지한다.
@@ -81,7 +80,7 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
         </Link>
         {loggedIn && (
           <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
-            <Link href="/admin">관리자</Link>
+            <Link href={role === "admin" ? "/admin" : "/classroom"}>{role === "admin" ? "관리자" : "강의실"}</Link>
           </Button>
         )}
         <SeoulClock />

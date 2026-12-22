@@ -27,8 +27,8 @@ export default function HomePage() {
           랭테일러가 운영하는 교육용 AI 실습 공간입니다.
         </p>
         <p className="mt-3 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
-          수업에서 받은 개인 계정으로 로그인해 강사와 같은 관리자 화면에서 실습하세요.<br />
-          수강생은 예시 데이터를 사용하며 실제 메일은 발송되지 않습니다.
+          등록한 이메일로 로그인해 강의실에서 팀 프로젝트를 진행하세요.<br />
+          처음 접속할 때는 이메일로 받은 초기 비밀번호와 인증 코드가 필요합니다.
         </p>
         <Button asChild className="mt-6 h-11 rounded-xl px-5">
           <Link href="/login">수강생 로그인 <ArrowRight aria-hidden /></Link>

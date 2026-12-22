@@ -8,6 +8,9 @@ import resend
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
@@ -19,29 +22,22 @@ if not __package__ and importlib.util.find_spec("backend") is None:
     backend_package.__path__ = [str(Path(__file__).resolve().parent)]
     sys.modules["backend"] = backend_package
 
-if __package__:
-    from .spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
-    from .spokes.workspace.seoul.adapter.inbound.api.v1.router.map_router import router as seoul_map_router
-    from .spokes.workspace.seoul.adapter.inbound.api.v1.router.seoul_router import router as seoul_allocation_router
+from backend.spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
+from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.map_router import router as seoul_map_router
+from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.seoul_router import router as seoul_allocation_router
+from backend.spokes.launcher.feature.adapter.inbound.api.v1.router.feature_router import router as feature_router
+from backend.shared.auth.login.controller.login_controller import router as login_router
+from backend.shared.auth.login.controller.login_controller import me as require_login
 
-    def require_login(request: Request) -> None:
-        # 패키지 실행에서는 로그인 라우터가 없으므로 메일 발송을 막는다.
-        raise HTTPException(status_code=503, detail="로그인을 확인할 수 없어 메일을 보낼 수 없습니다.")
-else:
-    from backend.spokes.workspace.titanic.adapter.inbound.api.v1.router.titanic_router import router as titanic_router
-    from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.map_router import router as seoul_map_router
-    from backend.spokes.workspace.seoul.adapter.inbound.api.v1.router.seoul_router import router as seoul_allocation_router
-    from backend.spokes.launcher.feature.adapter.inbound.api.v1.router.feature_router import router as feature_router
-    from backend.shared.auth.login.controller.login_controller import router as login_router
-    from backend.shared.auth.login.controller.login_controller import me as require_login
+from backend.spokes.workspace.classroom.adapter.inbound.router import router as classroom_router
 
 app = FastAPI()
 app.include_router(titanic_router)
 app.include_router(seoul_map_router)
 app.include_router(seoul_allocation_router)
-if not __package__:
-    app.include_router(feature_router)
-    app.include_router(login_router)
+app.include_router(feature_router)
+app.include_router(login_router)
+app.include_router(classroom_router)
 FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", "https://naebiseo.com", "https://www.naebiseo.com"]
 app.add_middleware(
     CORSMiddleware,
@@ -49,6 +45,14 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, error: RequestValidationError):
+    # 입력 검증 오류에도 비밀번호와 인증 코드가 반환되지 않도록 한다.
+    if request.url.path.rstrip("/") in {"/auth/student", "/classroom/password"}:
+        return JSONResponse(status_code=422, content={"detail": "로그인 정보와 비밀번호 길이를 확인하세요."})
+    return await request_validation_exception_handler(request, error)
 
 
 resend.api_key = os.getenv("RESEND_API_KEY")

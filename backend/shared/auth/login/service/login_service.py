@@ -5,8 +5,7 @@ from supabase import ClientOptions, create_client
 from supabase_auth import SyncMemoryStorage, User
 from supabase_auth.errors import AuthError
 
-from backend.shared.auth.login.service.students import STUDENTS
-from backend.shared.auth.login.model.login_model import StudentLogin, LoginUser
+from backend.shared.auth.login.model.login_model import LoginUser
 
 
 class LoginConfigError(Exception):
@@ -49,30 +48,7 @@ def _create_supabase_client(storage: SyncMemoryStorage | None = None):
     return create_client(supabase_url, supabase_key, options=options)
 
 
-def _student(user: User) -> LoginUser:
-    metadata = user.app_metadata or {}
-    if (user.email not in STUDENTS.values() or metadata.get("role") != "student"
-            or metadata.get("enabled") is not True):
-        raise LoginDeniedError()
-    return LoginUser(email=user.email, role="student")
-
-
 class LoginService:
-    def start_student(self, data: StudentLogin) -> tuple[str, int]:
-        email = STUDENTS.get(data.username)
-        if not email or not data.password.get_secret_value():
-            raise LoginFailedError()
-        try:
-            result = _create_supabase_client().auth.sign_in_with_password(
-                {"email": email, "password": data.password.get_secret_value()}
-            )
-        except (AuthError, HTTPError) as error:
-            raise LoginFailedError() from error
-        if not result.session or not result.user or result.user.email != email:
-            raise LoginFailedError()
-        _student(result.user)
-        return result.session.access_token, result.session.expires_in
-
     def start_google_login(self, redirect_to: str) -> tuple[str, str]:
         # Google 로그인 주소와 PKCE code_verifier 를 돌려준다.
         # 요청마다 클라이언트를 새로 만들므로 verifier 는 호출한 쪽이 쿠키로 보관한다.
@@ -111,6 +87,4 @@ class LoginService:
             raise LoginFailedError(str(error)) from error
         if not response or not response.user or not response.user.email:
             raise LoginFailedError("로그인 정보를 확인할 수 없습니다.")
-        if response.user.email in STUDENTS.values():
-            return _student(response.user)
         return _google_admin(response.user)

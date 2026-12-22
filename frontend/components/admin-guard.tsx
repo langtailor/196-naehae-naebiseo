@@ -14,7 +14,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
     let active = true;
     api<Session>("/auth/session").then(session => {
       if (!active) return;
-      if (session.role !== "student" && session.role !== "admin") throw new Error("로그인이 필요합니다.");
+      if (session.role !== "admin") throw new Error("로그인이 필요합니다.");
       setRole(session.role);
       setAllowed(true);
     }).catch(() => {

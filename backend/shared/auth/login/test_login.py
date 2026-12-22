@@ -7,16 +7,17 @@ from fastapi.testclient import TestClient
 
 from backend.shared.auth.login.controller.login_controller import ACCESS_TOKEN_COOKIE, CODE_VERIFIER_COOKIE, router
 from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL
-from backend.shared.auth.login.service.students import STUDENTS
+from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 
 
 class GoogleLoginTest(unittest.TestCase):
     def setUp(self):
         app = FastAPI()
         app.include_router(router)
+        app.dependency_overrides[ClassroomStore] = object
         self.client = TestClient(app, follow_redirects=False)
         self.client.cookies.set(CODE_VERIFIER_COOKIE, "verifier")
-        client = patch("backend.spokes.launcher.login.service.login_service._create_supabase_client")
+        client = patch("backend.shared.auth.login.service.login_service._create_supabase_client")
         auth = client.start().return_value.auth
         self.auth = auth
         self.addCleanup(client.stop)
@@ -36,25 +37,15 @@ class GoogleLoginTest(unittest.TestCase):
         self.assertEqual(self.client.post("/auth/student", json={"password": "test"}).status_code, 422)
         for name in ("tester", "student00", "student18", "student1"):
             result = self.client.post("/auth/student", json={"username": name, "password": "test"})
-            self.assertEqual(result.status_code, 401)
+            self.assertEqual(result.status_code, 422)
         self.auth.sign_in_with_password.assert_not_called()
 
-    def test_student(self):
-        student = SimpleNamespace(email=STUDENTS["student01"], app_metadata={"role": "student", "enabled": True})
-        self.auth.sign_in_with_password.return_value = SimpleNamespace(
-            user=student, session=SimpleNamespace(access_token="student-token", expires_in=3600)
+    def test_old_student_token_is_not_an_admin(self):
+        self.client.cookies.set(ACCESS_TOKEN_COOKIE, "old")
+        self.auth.get_user.return_value = SimpleNamespace(
+            user=SimpleNamespace(email="student@example.org", app_metadata={"role": "student"})
         )
-        self.auth.get_user.return_value = SimpleNamespace(user=student)
-        credentials = {"username": "student01", "password": "example"}
-        self.assertEqual(self.client.post("/auth/student", json=credentials).json(), {"role": "student"})
-        self.assertEqual(self.client.get("/auth/session").json(), {"role": "student"})
-        self.assertEqual(self.client.get("/auth/me").status_code, 403)
-        for metadata in ({"role": "student", "enabled": False}, {"role": "admin", "enabled": True}, {}):
-            student.app_metadata = metadata
-            self.assertEqual(self.client.get("/auth/session").status_code, 403)
-            self.assertEqual(self.client.post("/auth/student", json=credentials).status_code, 401)
-        self.client.post("/auth/logout")
-        self.assertEqual(self.client.get("/auth/session").status_code, 401)
+        self.assertEqual(self.client.get("/auth/session").status_code, 403)
 
     def test_admin(self):
         response = self.client.get("/auth/google/callback?code=example")

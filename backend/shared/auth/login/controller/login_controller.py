@@ -1,4 +1,6 @@
-from fastapi import APIRouter, HTTPException, Request, Response
+from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
+from backend.spokes.workspace.classroom.use_cases import access
+from fastapi import Depends, APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 
 from backend.shared.auth.login.model.login_model import StudentLogin, LoginUser, LogoutResult
@@ -23,22 +25,33 @@ def _is_https(request: Request) -> bool:
     return _frontend_origin(request).startswith("https://")
 
 
+def student_cookie(response: Response, request: Request, token: str):
+    response.delete_cookie(ACCESS_TOKEN_COOKIE)
+    response.set_cookie(access.COOKIE, token, max_age=access.LIFETIME, httponly=True,
+                        samesite="lax", secure=_is_https(request))
+
+
 @router.post("/student")
-def student_login(data: StudentLogin, request: Request, response: Response):
-    try:
-        token, lifetime = login_service.start_student(data)
-    except LoginConfigError as error:
-        raise HTTPException(status_code=503, detail=str(error)) from error
-    except LoginFailedError as error:
-        raise HTTPException(status_code=401, detail="아이디 또는 비밀번호를 확인해 주세요.") from error
-    response.set_cookie(ACCESS_TOKEN_COOKIE, token, max_age=lifetime,
-                        httponly=True, samesite="lax", secure=_is_https(request))
+def student_login(data: StudentLogin, request: Request, response: Response, store=Depends(ClassroomStore)):
+    token = access.login(store, data.email.strip().lower(), data.password.get_secret_value(),
+                         data.verification.get_secret_value().strip(), data.new_password.get_secret_value())
+    student_cookie(response, request, token)
     return {"role": "student"}
 
 
+def current_user(request: Request) -> LoginUser:
+    if request.cookies.get(ACCESS_TOKEN_COOKIE):
+        return _current_user(request)
+    token = request.cookies.get(access.COOKIE)
+    if not token:
+        raise HTTPException(401, "로그인이 필요합니다.")
+    return LoginUser(role="student", email=access.session_user(ClassroomStore(), token))
+
+
 @router.get("/session")
-def session(request: Request):
-    return {"role": _current_user(request).role}
+def session(request: Request, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    return {"role": current_user(request).role}
 
 
 @router.get("/google")
@@ -73,6 +86,7 @@ def google_callback(request: Request, code: str | None = None):
         return failed
     response = RedirectResponse("/admin", status_code=302)
     response.delete_cookie(CODE_VERIFIER_COOKIE)
+    response.delete_cookie(access.COOKIE)
     response.set_cookie(ACCESS_TOKEN_COOKIE, access_token, max_age=expires_in, httponly=True,
                         samesite="lax", secure=_is_https(request))
     return response
@@ -80,7 +94,7 @@ def google_callback(request: Request, code: str | None = None):
 
 @router.get("/me")
 def me(request: Request) -> LoginUser:
-    user = _current_user(request)
+    user = current_user(request)
     if user.role != "admin":
         raise HTTPException(status_code=403, detail="관리자 전용 기능입니다.")
     return user
@@ -102,5 +116,13 @@ def _current_user(request: Request) -> LoginUser:
 
 @router.post("/logout")
 def logout(request: Request, response: Response) -> LogoutResult:
+    token = request.cookies.get(access.COOKIE)
+    if token:
+        try:
+            access.session_user(ClassroomStore(), token, logout=True)
+        except HTTPException as error:
+            if error.status_code != 401:
+                raise
+    response.delete_cookie(access.COOKIE)
     response.delete_cookie(ACCESS_TOKEN_COOKIE)
     return LogoutResult(ok=True)
