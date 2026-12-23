@@ -7,7 +7,7 @@ import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 
 export default function AdminPage() {
   return (
-    <main className="mx-auto w-[calc(100%-2rem)] max-w-[70rem] pb-6">
+    <main className="mx-auto w-[calc(100%-2rem)] max-w-[84rem] pb-6">
       <AdminGuard>
         <div className="flex items-center justify-between">
           <DetailBreadcrumb title="관리자 모드" />

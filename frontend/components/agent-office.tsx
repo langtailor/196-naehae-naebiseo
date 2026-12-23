@@ -62,7 +62,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         </div>
       )}
       <OfficeViewport demo={demo}>
-        <div className="relative isolate min-w-[840px] [container-type:inline-size]">
+        {/* 데스크톱에서 상단 메뉴와 제목, 그림자 여백을 뺀 높이에 원본 비율로 맞춘다. */}
+        <div className={`relative isolate min-w-[840px] [container-type:inline-size] ${demo ? "" : "mx-auto lg:max-w-[calc((100svh-12rem)*1671/941)]"}`}>
           <Image src={office}
             alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
             priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
@@ -116,7 +117,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     </>
                   )}
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
-                  <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md">
+                  <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
                     {label}
                     {href && <ArrowUpRight size={13} />}
