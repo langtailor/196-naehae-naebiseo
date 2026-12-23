@@ -70,8 +70,8 @@ def test_invite_set_password_login_and_sessions(monkeypatch):
     everyone = {"all_uninvited": True}
     assert first.post("/admin/users/invitations", json=everyone).status_code == 401
     assert admin.post("/admin/users/invitations", json={}).status_code == 422
-    assert admin.post("/admin/users/invitations", json=everyone).json() == {"sent": 2, "skipped": 0, "failed": 0}
-    assert admin.post("/admin/users/invitations", json=everyone).json() == {"sent": 0, "skipped": 2, "failed": 0}
+    assert admin.post("/admin/users/invitations", json=everyone).json() == {"sent": 2, "skipped": 0, "failed": 0, "error": None}
+    assert admin.post("/admin/users/invitations", json=everyone).json() == {"sent": 0, "skipped": 2, "failed": 0, "error": None}
     assert access.invitation_states(store) == {"1": "invited", "2": "invited"}
     assert set(outbox.tokens) == {"a@example.org", "b@example.org"}
     token = outbox.tokens["a@example.org"]
@@ -144,7 +144,10 @@ def test_failed_mail_is_counted():
     def broken(email, name, token):
         raise RuntimeError("mail down")
 
-    assert access.invite(store, ["1", "2", "0", "9"], broken) == {"sent": 0, "skipped": 2, "failed": 2}
+    result = access.invite(store, ["1", "2", "0", "9"], broken)
+    assert result == {"sent": 0, "skipped": 2, "failed": 2, "error": "mail down"}
+    # 메일이 나가지 않은 학생은 미초대로 남아 다시 일괄 초대할 수 있다.
+    assert access.invitation_states(store) == {"1": "not_invited", "2": "not_invited"}
 
 def test_view_does_not_mark_presence():
     store = Memory()

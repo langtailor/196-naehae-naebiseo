@@ -20,7 +20,7 @@ export interface AddressBookUser {
 
 // 백엔드 POST /admin/users/invitations 요청·응답(InvitationRequest, InvitationResult)
 type InvitationRequest = { user_ids: number[] } | { all_uninvited: true };
-type InvitationResult = { sent: number; skipped: number; failed: number };
+type InvitationResult = { sent: number; skipped: number; failed: number; error: string | null };
 
 type LoadState =
   | { status: "loading" }
@@ -66,7 +66,10 @@ export function AddressBook() {
     setMessage("");
     try {
       const result = await api<InvitationResult>("/admin/users/invitations", request);
-      setMessage(`발송 ${result.sent}명 · 제외 ${result.skipped}명 · 실패 ${result.failed}명`);
+      setMessage(
+        `발송 ${result.sent}명 · 제외 ${result.skipped}명 · 실패 ${result.failed}명` +
+          (result.error ? ` (실패 사유: ${result.error})` : ""),
+      );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "초대 메일을 보내지 못했습니다.");
     } finally {

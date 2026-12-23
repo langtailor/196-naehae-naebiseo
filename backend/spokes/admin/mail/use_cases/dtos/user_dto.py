@@ -32,3 +32,5 @@ class InvitationResult(BaseModel):
     sent: int
     skipped: int
     failed: int
+    # 발송 실패가 있으면 첫 실패 사유(메일 서비스 오류 문구)
+    error: str | None

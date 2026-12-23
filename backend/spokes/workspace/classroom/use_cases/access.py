@@ -63,15 +63,26 @@ def _issue(entries, user, now):
 
 
 def _deliver(issued, send):
-    sent = failed = 0
+    # 발송에 실패한 학생 id와 첫 실패 사유(관리자 화면 표시용)를 돌려준다.
+    failed, reason = [], None
     for user, token in issued:
         try:
             send(user["email"], user["name"], token)
-            sent += 1
         except Exception as error:
-            logging.warning("Classroom invitation failed (%s)", type(error).__name__)
-            failed += 1
-    return sent, failed
+            logging.warning("Classroom invitation failed (%s: %s)", type(error).__name__, error)
+            failed.append(user["id"])
+            reason = reason or (str(error) or type(error).__name__)[:200]
+    return failed, reason
+
+
+def _withdraw(store, ids):
+    # 메일이 나가지 않은 학생은 초대 전 상태로 되돌려 다시 일괄 초대할 수 있게 한다.
+    for _ in range(5):
+        snap = store.read(INVITATIONS)
+        for uid in ids:
+            snap["body"].pop(uid, None)
+        if store.write(INVITATIONS, snap):
+            return
 
 
 def invite(store, ids, send):
@@ -89,12 +100,14 @@ def invite(store, ids, send):
             targets = [u for u in chosen if not u["configured"]]
             skipped = len(set(ids)) - len(targets)
         if not targets:
-            return {"sent": 0, "skipped": skipped, "failed": 0}
+            return {"sent": 0, "skipped": skipped, "failed": 0, "error": None}
         # 토큰을 먼저 저장한 뒤 발송해 충돌로 다시 시도해도 메일이 중복되지 않게 한다.
         issued = [(u, _issue(entries, u, now)) for u in targets]
         if store.write(INVITATIONS, snap):
-            sent, failed = _deliver(issued, send)
-            return {"sent": sent, "skipped": skipped, "failed": failed}
+            failed, reason = _deliver(issued, send)
+            if failed:
+                _withdraw(store, failed)
+            return {"sent": len(issued) - len(failed), "skipped": skipped, "failed": len(failed), "error": reason}
     raise HTTPException(409, "잠시 후 다시 시도하세요.")
 
 
