@@ -8,6 +8,7 @@ import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { ToolLoft } from "./tool-loft";
+import { GardenDeck, GardenDetails } from "./office-garden";
 import { OfficeViewport } from "./office-viewport";
 import { OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
@@ -64,6 +65,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
       <OfficeViewport demo={demo}>
         {/* 데스크톱에서 상단 메뉴와 제목, 그림자 여백을 뺀 높이에 원본 비율로 맞춘다. */}
         <div className={`relative isolate min-w-[840px] [container-type:inline-size] ${demo ? "" : "mx-auto lg:max-w-[calc((100svh-12rem)*1671/941)]"}`}>
+          {!demo && <GardenDeck />}
           <Image src={office}
             alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
             priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
@@ -102,6 +104,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               ))}
             </svg>
           )}
+          {!demo && <GardenDetails />}
           {!demo && <ToolLoft />}
           <ul>
             {agents.map(agent => {
