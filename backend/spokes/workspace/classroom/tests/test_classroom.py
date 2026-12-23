@@ -6,6 +6,8 @@ from fastapi.testclient import TestClient
 
 from backend.shared.auth.login.adapter.inbound.api.v1.router import login_router as auth
 from backend.shared.auth.login.use_cases.dtos.login_dto import LoginUser
+from backend.spokes.admin.mail.adapter.inbound.api.v1.router import admin_router
+from backend.spokes.admin.mail.use_cases.services import admin_service
 from backend.spokes.workspace.classroom.adapter.inbound import router
 from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 from backend.spokes.workspace.classroom.use_cases import access, room
@@ -23,7 +25,9 @@ class Memory:
         ]
 
     def read(self, scope, email=None):
-        users = [u for u in self.users if not email or u["email"] == email]
+        # 실제 classroom_read처럼 이메일로 조회할 때만 해시를 돌려준다.
+        users = [dict(u, password_hash=u["password_hash"] if email else None)
+                 for u in self.users if not email or u["email"] == email]
         revision, body = self.state.get(scope, (0, {}))
         return deepcopy(dict(users=users, revision=revision, body=body))
 
@@ -36,55 +40,122 @@ class Memory:
         return True
 
 
-def test_invitation_login_and_permissions(monkeypatch):
-    store = Memory()
+class Outbox:
+    def __init__(self):
+        self.tokens = {}
+
+    def __call__(self, email, name, token):
+        self.tokens[email] = token
+
+
+def classroom_app(monkeypatch, store, outbox):
     app = FastAPI()
     app.include_router(auth.router)
     app.include_router(router.router)
+    app.include_router(admin_router.router)
     app.dependency_overrides[ClassroomStore] = lambda: store
     monkeypatch.setattr(auth, "ClassroomStore", lambda: store)
+    monkeypatch.setattr(auth, "send_invitation", outbox)
+    monkeypatch.setattr(admin_service, "ClassroomStore", lambda: store)
+    monkeypatch.setattr(admin_service, "send_invitation", outbox)
     monkeypatch.setattr(auth.login_service, "get_user", lambda _: LoginUser(role="admin", email=access.GOOGLE_ADMIN_EMAIL))
-    outbox = {}
-    monkeypatch.setattr(router, "send_invitation", lambda email, code, token: outbox.update({email: (code, token)}))
-    admin, student = TestClient(app), TestClient(app)
+    return app
+
+
+def test_invite_set_password_login_and_sessions(monkeypatch):
+    store, outbox = Memory(), Outbox()
+    app = classroom_app(monkeypatch, store, outbox)
+    admin, first, second = TestClient(app), TestClient(app), TestClient(app)
     admin.cookies.set(auth.ACCESS_TOKEN_COOKIE, "fixture")
-    data = {"target": "all", "shared": True}
-    assert student.post("/classroom/invitations", json=data).status_code == 401
-    assert admin.post("/classroom/invitations", json=data).json()["sent"] == 2
-    assert admin.post("/classroom/invitations", json=data).json()["skipped"] == 2
-    (code, token), (other, wrong) = outbox.values()
-    assert code == other and len(code) == 6 and token != wrong
-    form = dict(email="a@example.org", password=code, verification=wrong, new_password="private-password")
-    assert student.post("/auth/student", json=form).status_code == 401
-    form["verification"] = token
-    assert student.post("/auth/student", json=form).json() == {"role": "student"}
+    everyone = {"all_uninvited": True}
+    assert first.post("/admin/users/invitations", json=everyone).status_code == 401
+    assert admin.post("/admin/users/invitations", json={}).status_code == 422
+    assert admin.post("/admin/users/invitations", json=everyone).json() == {"sent": 2, "skipped": 0, "failed": 0}
+    assert admin.post("/admin/users/invitations", json=everyone).json() == {"sent": 0, "skipped": 2, "failed": 0}
+    assert access.invitation_states(store) == {"1": "invited", "2": "invited"}
+    assert set(outbox.tokens) == {"a@example.org", "b@example.org"}
+    token = outbox.tokens["a@example.org"]
+    assert token not in str(store.state)
+
+    # 비밀번호를 정하기 전에는 로그인할 수 없다.
+    assert first.post("/auth/student", json=dict(email="a@example.org", password="anything")).status_code == 401
+    assert first.post("/auth/setup/account", json={"token": "x" * 40}).status_code == 400
+    assert first.post("/auth/setup/account", json={"token": token}).json() == {"email": "a@example.org"}
+    other = first.post("/auth/setup", json=dict(token=token, password="private-pw", password_confirm="private-px"))
+    assert other.json()["detail"] == "비밀번호가 일치하지 않습니다."
+    short = first.post("/auth/setup", json=dict(token=token, password="secret1", password_confirm="secret1"))
+    assert short.status_code == 422
+    assert first.post("/auth/setup", json=dict(token=token, password="private-pw", password_confirm="private-pw")).json() == {"ok": True}
     assert store.users[1]["password_hash"].startswith("$argon2id$")
-    assert student.post("/auth/student", json=form).status_code == 401
-    assert student.get("/auth/me").status_code == 403
-    assert student.post("/classroom/invitations", json=data).status_code == 403
-    result = student.post("/classroom/room", json={"kind": "heartbeat", "tab": "a"})
+    # 링크는 한 번만 쓸 수 있다.
+    assert first.post("/auth/setup/account", json={"token": token}).status_code == 400
+    assert access.invitation_states(store)["1"] == "password_set"
+    assert admin.post("/admin/users/invitations", json={"user_ids": [1]}).json()["skipped"] == 1
+
+    form = dict(email="a@example.org", password="wrong-password")
+    assert first.post("/auth/student", json=form).status_code == 401
+    assert first.post("/auth/student", json=dict(form, email="nobody@example.org")).status_code == 401
+    form["password"] = "private-pw"
+    assert first.post("/auth/student", json=form).json() == {"role": "student"}
+    assert second.post("/auth/student", json=form).json() == {"role": "student"}
+    assert first.get("/auth/me").status_code == 403
+    assert first.post("/admin/users/invitations", json=everyone).status_code == 403
+    result = first.post("/classroom/room", json={"kind": "heartbeat", "tab": "a"})
     assert result.status_code == 200
     assert "password" not in result.text and "b@example.org" not in result.text
-    password = dict(password=form["new_password"], new_password="another-password")
-    assert student.post("/classroom/password", json=password).status_code == 200
-    assert student.post("/auth/logout").status_code == 200
-    assert student.get("/auth/session").status_code == 401
-    assert student.post("/auth/student", json=dict(email=form["email"], password=password["new_password"])).status_code == 200
+    # 다른 브라우저에서 로그아웃해도 이 브라우저의 세션은 유지된다.
+    assert second.post("/auth/logout").status_code == 200
+    assert second.get("/auth/session").status_code == 401
+    assert first.get("/auth/session").json() == {"role": "student"}
     store.users[1]["status"] = "inactive"
-    assert student.get("/auth/session").status_code == 401
+    assert first.get("/auth/session").status_code == 401
 
 
-def test_expiry_and_rate_limit(monkeypatch):
-    store = Memory()
-    email = "a@example.org"
-    tokens = []
-    access.invite(store, email, "123456", lambda *args: tokens.append(args[2]))
+def test_expired_link_and_login_rate_limit(monkeypatch):
+    store, outbox = Memory(), Outbox()
+    access.invite(store, ["1"], outbox)
     now = access.time.time()
-    monkeypatch.setattr(access.time, "time", lambda: now + 1801)
+    monkeypatch.setattr(access.time, "time", lambda: now + access.INVITE_LIFETIME + 1)
+    with pytest.raises(HTTPException) as exc:
+        access.setup_email(store, outbox.tokens["a@example.org"])
+    assert exc.value.status_code == 400
     for expected in [401] * 5 + [429]:
         with pytest.raises(HTTPException) as exc:
-            access.login(store, email, "123456", tokens[0], "new-password")
+            access.login(store, "a@example.org", "wrong-password")
         assert exc.value.status_code == expected
+
+
+def test_recovery_hides_registration_and_limits_mail(monkeypatch):
+    store, outbox = Memory(), Outbox()
+    client = TestClient(classroom_app(monkeypatch, store, outbox))
+    unknown = client.post("/auth/student/recover", json={"email": "nobody@example.org"})
+    known = client.post("/auth/student/recover", json={"email": "a@example.org"})
+    assert unknown.status_code == known.status_code == 200 and unknown.json() == known.json()
+    first = outbox.tokens["a@example.org"]
+    assert client.post("/auth/student/recover", json={"email": "a@example.org"}).json() == known.json()
+    assert outbox.tokens == {"a@example.org": first}
+    assert client.post("/auth/student/recover", json={"email": access.GOOGLE_ADMIN_EMAIL}).status_code == 200
+    assert access.GOOGLE_ADMIN_EMAIL not in outbox.tokens
+
+
+def test_failed_mail_is_counted():
+    store = Memory()
+
+    def broken(email, name, token):
+        raise RuntimeError("mail down")
+
+    assert access.invite(store, ["1", "2", "0", "9"], broken) == {"sent": 0, "skipped": 2, "failed": 2}
+
+def test_view_does_not_mark_presence():
+    store = Memory()
+    actor = LoginUser(email="a@example.org", role="student")
+    room.interact(store, actor, router.Action(kind="view", tab="a"))
+    assert "room" not in store.state
+    room.interact(store, actor, router.Action(kind="heartbeat", tab="a"))
+    viewer = LoginUser(email="b@example.org", role="student")
+    roster = room.interact(store, viewer, router.Action(kind="view", tab="b"))["roster"]
+    assert [m["status"] for m in roster] == ["offline", "online", "online"]
+    assert store.state["room"][0] == 1
 
 
 def test_meeting_team_isolation_and_presence(monkeypatch):
@@ -109,7 +180,7 @@ def test_meeting_team_isolation_and_presence(monkeypatch):
     act(1, "leave")
     assert act(0)["roster"][1]["status"] == "away"
     now = room.time.time()
-    monkeypatch.setattr(room.time, "time", lambda: now + 41)
+    monkeypatch.setattr(room.time, "time", lambda: now + 46)
     assert act(0)["roster"][1]["status"] == "offline"
     act(0, "leave")
     assert act(1)["roster"][0]["status"] == "away"
@@ -120,9 +191,13 @@ def test_password_validation_never_echoes_secrets():
 
     app.dependency_overrides[ClassroomStore] = Memory
     try:
-        result = TestClient(app).post("/auth/student", json={"password": "sensitive" * 20})
-        assert result.status_code == 422
-        assert "sensitive" not in result.text
+        client = TestClient(app)
+        for path, body in [("/auth/student", {"password": "sensitive" * 20}),
+                           ("/auth/setup", {"token": "sensitive" * 5, "password": "sensitive"[:7], "password_confirm": "x"}),
+                           ("/auth/setup/account", {"token": "sensitive"})]:
+            result = client.post(path, json=body)
+            assert result.status_code == 422
+            assert "sensitiv" not in result.text
     finally:
         app.dependency_overrides.pop(ClassroomStore)
 

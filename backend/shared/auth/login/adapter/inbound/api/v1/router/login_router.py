@@ -3,8 +3,10 @@ from backend.spokes.workspace.classroom.use_cases import access
 from fastapi import Depends, APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 
-from backend.shared.auth.login.use_cases.dtos.login_dto import StudentLogin, LoginUser, LogoutResult
+from backend.shared.auth.login.use_cases.dtos.login_dto import (
+    LoginUser, LogoutResult, PasswordSetup, SetupAccount, SetupToken, StudentLogin, StudentRecovery)
 from backend.shared.auth.login.use_cases.interactors.login_interactor import LoginConfigError, LoginDeniedError, LoginFailedError, LoginService
+from backend.spokes.workspace.classroom.adapter.outbound.mail import send_invitation
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 login_service = LoginService()
@@ -12,6 +14,7 @@ login_service = LoginService()
 ACCESS_TOKEN_COOKIE = "naebiseo_access_token"
 CODE_VERIFIER_COOKIE = "naebiseo_code_verifier"
 LOGIN_FAILED_PATH = "/login?error=google_login_failed"
+RECOVERY_NOTICE = "등록된 수강생 이메일이라면 안내 메일을 보냈습니다. 메일함을 확인해 주세요."
 
 
 def _frontend_origin(request: Request) -> str:
@@ -33,10 +36,31 @@ def student_cookie(response: Response, request: Request, token: str):
 
 @router.post("/student")
 def student_login(data: StudentLogin, request: Request, response: Response, store=Depends(ClassroomStore)):
-    token = access.login(store, data.email.strip().lower(), data.password.get_secret_value(),
-                         data.verification.get_secret_value().strip(), data.new_password.get_secret_value())
+    token = access.login(store, data.email.strip().lower(), data.password.get_secret_value())
     student_cookie(response, request, token)
     return {"role": "student"}
+
+
+@router.post("/student/recover")
+def student_recover(data: StudentRecovery, store=Depends(ClassroomStore)):
+    # 첫 로그인 설정과 비밀번호 찾기. 등록 여부와 관계없이 같은 안내를 돌려준다.
+    access.recover(store, data.email.strip().lower(), send_invitation)
+    return {"message": RECOVERY_NOTICE}
+
+
+@router.post("/setup/account")
+def setup_account(data: SetupToken, response: Response, store=Depends(ClassroomStore)) -> SetupAccount:
+    response.headers["Cache-Control"] = "private, no-store"
+    return SetupAccount(email=access.setup_email(store, data.token.get_secret_value()))
+
+
+@router.post("/setup")
+def setup_password(data: PasswordSetup, store=Depends(ClassroomStore)):
+    password = data.password.get_secret_value()
+    if password != data.password_confirm.get_secret_value():
+        raise HTTPException(422, "비밀번호가 일치하지 않습니다.")
+    access.set_password(store, data.token.get_secret_value(), password)
+    return {"ok": True}
 
 
 def current_user(request: Request) -> LoginUser:

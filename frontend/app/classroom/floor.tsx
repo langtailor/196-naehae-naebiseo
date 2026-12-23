@@ -10,7 +10,6 @@ export type Member = {
   avatar: string;
   status: "offline" | "online" | "meeting" | "away";
   place: string;
-  configured?: boolean;
   project?: string;
   github?: string;
 };

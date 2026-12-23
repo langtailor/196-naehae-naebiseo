@@ -7,7 +7,6 @@ import {
   GraduationCap,
   Users,
   Megaphone,
-  Mail,
   MessagesSquare,
   UserRound,
 } from "lucide-react";
@@ -71,7 +70,6 @@ export function Classroom({ admin }: { admin: boolean }) {
   const [team, setTeam] = useState("team:1");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [sending, setSending] = useState(false);
   const tab = useRef("");
   const sequence = useRef(0);
 
@@ -92,7 +90,7 @@ export function Classroom({ admin }: { admin: boolean }) {
     } catch (e) {
       if (e instanceof ApiError && e.status === 401)
         window.location.replace("/login");
-      if (kind === "heartbeat") setError(errorText(e));
+      if (kind === "heartbeat" || kind === "view") setError(errorText(e));
       else setMessage(errorText(e));
       return false;
     }
@@ -109,13 +107,16 @@ export function Classroom({ admin }: { admin: boolean }) {
           type: "application/json",
         }),
       );
+    // 하트비트는 15초마다 접속을 기록하고, 화면은 4초마다 접속 상태만 조회한다.
     beat();
-    const timer = setInterval(beat, 10000);
+    const timer = setInterval(beat, 15000);
+    const viewer = setInterval(() => void update("view"), 4000);
     document.addEventListener("visibilitychange", beat);
     window.addEventListener("pagehide", leave);
     window.addEventListener("pageshow", beat);
     return () => {
       clearInterval(timer);
+      clearInterval(viewer);
       document.removeEventListener("visibilitychange", beat);
       window.removeEventListener("pagehide", leave);
       window.removeEventListener("pageshow", beat);
@@ -138,29 +139,6 @@ export function Classroom({ admin }: { admin: boolean }) {
     }
     if (await update("move", { target })) open(null);
   };
-  async function send(form: HTMLFormElement) {
-    const data = new FormData(form);
-    if (
-      !window.confirm(
-        "선택한 미설정 수강생에게 초기 비밀번호와 본인 인증 코드를 실제 발송할까요?",
-      )
-    )
-      return;
-    setSending(true);
-    try {
-      const r = await api<{ sent: number; failed: number; skipped: number }>(
-        "/classroom/invitations",
-        { target: data.get("target"), shared: data.has("shared") },
-      );
-      setMessage(
-        `발송 ${r.sent}명 · 설정 완료 또는 시간 제한 ${r.skipped}명 · 실패 ${r.failed}명`,
-      );
-    } catch (e) {
-      setMessage(errorText(e));
-    } finally {
-      setSending(false);
-    }
-  }
 
   return (
     <main className="mx-auto w-[calc(100%-2rem)] max-w-[72rem] py-6">
@@ -273,7 +251,7 @@ export function Classroom({ admin }: { admin: boolean }) {
                       : panel === "강의 관리"
                         ? "공지와 수강생 프로젝트, 계정 상태를 관리합니다."
                         : panel === "마이페이지"
-                          ? "내 프로필과 비밀번호를 관리합니다."
+                          ? "내 프로필을 관리합니다."
                           : "공개 프로필"}
                 </DialogDescription>
               </DialogHeader>
@@ -440,8 +418,7 @@ export function Classroom({ admin }: { admin: boolean }) {
                           <strong>
                             {m.team}팀 · {m.name}
                           </strong>{" "}
-                          · {labels[m.status]} ·{" "}
-                          {m.configured ? "설정 완료" : "초기 설정 전"}
+                          · {labels[m.status]}
                           <p>
                             {m.project || "프로젝트 미등록"}{" "}
                             {m.github && (
@@ -458,28 +435,11 @@ export function Classroom({ admin }: { admin: boolean }) {
                         </div>
                       ))}
                   </div>
-                  <form
-                    className="grid gap-3"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      void send(e.currentTarget);
-                    }}
-                  >
-                    <strong>초기 비밀번호 발송</strong>
-                    <Target members={room.roster} />
-                    <label className="text-sm">
-                      <input type="checkbox" name="shared" /> 이번 발송에 공통
-                      6자리 번호 사용
-                    </label>
-                    <p className="text-xs text-muted-foreground">
-                      기본은 개인별 번호입니다. 본인 인증 코드는 항상 개별
-                      발급됩니다. 30분 유효 · 1분 간격 · 시간당 3회
-                    </p>
-                    <Button disabled={sending}>
-                      <Mail />
-                      {sending ? "발송 중…" : "선택 대상에게 발송 또는 재발송"}
-                    </Button>
-                  </form>
+                  <Button asChild variant="outline">
+                    <Link href="/admin/mail/address-book">
+                      수강생 초대 · 계정 상태 관리
+                    </Link>
+                  </Button>
                 </>
               )}
               {panel === "마이페이지" && !admin && (
@@ -551,41 +511,10 @@ export function Classroom({ admin }: { admin: boolean }) {
                     </label>
                     <Button>프로필 저장</Button>
                   </form>
-                  <form
-                    className="grid gap-2"
-                    onSubmit={async (e) => {
-                      e.preventDefault();
-                      const f = e.currentTarget;
-                      try {
-                        await api(
-                          "/classroom/password",
-                          Object.fromEntries(new FormData(f)),
-                        );
-                        f.reset();
-                        setMessage("비밀번호를 변경했습니다.");
-                      } catch (err) {
-                        setMessage(errorText(err));
-                      }
-                    }}
-                  >
-                    <Input
-                      name="password"
-                      type="password"
-                      autoComplete="current-password"
-                      placeholder="현재 비밀번호"
-                      required
-                    />
-                    <Input
-                      name="new_password"
-                      type="password"
-                      autoComplete="new-password"
-                      placeholder="새 비밀번호 (10자 이상)"
-                      minLength={10}
-                      maxLength={128}
-                      required
-                    />
-                    <Button variant="outline">비밀번호 변경</Button>
-                  </form>
+                  <p className="text-xs text-muted-foreground">
+                    비밀번호는 로그인 화면의 비밀번호 찾기에서 메일로 변경할 수
+                    있습니다.
+                  </p>
                 </>
               )}
             </DialogContent>

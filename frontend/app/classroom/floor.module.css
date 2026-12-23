@@ -55,9 +55,14 @@
 }
 .person svg {
   height: 4.6cqw;
+  opacity: 1;
+  transition: opacity 0.4s ease;
 }
 .person[data-offline="true"] svg {
-  opacity: 0.52;
+  opacity: 0.35;
+}
+.person i {
+  transition: background-color 0.4s ease;
 }
 .person span {
   white-space: nowrap;
@@ -91,7 +96,9 @@
   max-width: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .person {
+  .person,
+  .person svg,
+  .person i {
     transition: none;
   }
 }

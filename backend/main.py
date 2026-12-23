@@ -52,7 +52,7 @@ app.add_middleware(
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, error: RequestValidationError):
     # 입력 검증 오류에도 비밀번호와 인증 코드가 반환되지 않도록 한다.
-    if request.url.path.rstrip("/") in {"/auth/student", "/classroom/password"}:
+    if request.url.path.rstrip("/") in {"/auth/student", "/auth/setup", "/auth/setup/account"}:
         return JSONResponse(status_code=422, content={"detail": "로그인 정보와 비밀번호 길이를 확인하세요."})
     return await request_validation_exception_handler(request, error)
 

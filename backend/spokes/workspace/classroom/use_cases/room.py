@@ -1,12 +1,13 @@
-import logging
-import secrets
 import time
 
 from fastapi import HTTPException
 
 from backend.shared.auth.login.use_cases.interactors.login_interactor import GOOGLE_ADMIN_EMAIL
 from ..domain.member import team_number
-from .access import student, invite
+from .access import student
+
+# 하트비트는 15초마다 오고, 45초 동안 갱신이 없는 탭은 접속 종료로 본다.
+EXPIRY = 45
 
 
 def require(condition, message="이 공간에 접근할 권한이 없습니다."):
@@ -23,7 +24,8 @@ def interact(store, actor, action):
     for _ in range(5):
         snap = store.read("room")
         result = process(snap, actor, action)
-        if store.write("room", snap):
+        # view는 화면 갱신용 조회라 접속 상태를 저장하지 않는다.
+        if action.kind == "view" or store.write("room", snap):
             return result
     raise HTTPException(409, "잠시 후 다시 시도하세요.")
 
@@ -43,7 +45,7 @@ def process(snap, actor, action):
     chats = room.setdefault("chats", {})
     tab = uid + ":" + action.tab
     for key, value in list(tabs.items()):
-        if now - value["seen"] > 40:
+        if now - value["seen"] > EXPIRY:
             del tabs[key]
 
     def online(member):
@@ -106,7 +108,7 @@ def process(snap, actor, action):
         profile = profiles.get(key, {})
         sessions = online(key)
         place = places.get(key, home(u)) if sessions else home(u)
-        status = "away" if home(u) == "teacher" and now - room.get("teacher_away", 0) < 40 else "offline"
+        status = "away" if home(u) == "teacher" and now - room.get("teacher_away", 0) < EXPIRY else "offline"
         if sessions:
             status = "away" if all(t["away"] for t in sessions) else (
                 "meeting" if place == "meeting" else "online")
@@ -114,31 +116,9 @@ def process(snap, actor, action):
                     avatar=str(profile.get("avatar") or u["avatar_id"] or key),
                     place=place, status=status)
         if admin:
-            item.update(configured=u["configured"], github=profile.get("github"), project=profile.get("project"))
+            item.update(github=profile.get("github"), project=profile.get("project"))
         roster.append(item)
     return dict(admin=admin, roster=roster, notice=room.get("notice", ""),
                 me=dict(id=uid, email=actor.email, last_login_at=me["last_login_at"], **profiles.get(uid, {})),
                 meeting={"link": meeting["link"]} if allowed else None,
                 chats={key: value for key, value in chats.items() if admin or key == home(me)})
-
-
-def invite_students(store, target, shared_code, send_invitation):
-    users = target_students(store.read("room")["users"], target)
-    if not users:
-        raise HTTPException(422, "발송할 대상이 없습니다.")
-    shared = f"{secrets.randbelow(1000000):06d}" if shared_code else None
-    sent = skipped = failed = 0
-    for user in users:
-        if user["configured"]:
-            skipped += 1
-            continue
-        try:
-            code = shared or f"{secrets.randbelow(1000000):06d}"
-            if invite(store, user["email"], code, send_invitation):
-                sent += 1
-            else:
-                skipped += 1
-        except Exception as error:
-            logging.warning("Classroom invitation failed (%s)", type(error).__name__)
-            failed += 1
-    return {"sent": sent, "skipped": skipped, "failed": failed}
