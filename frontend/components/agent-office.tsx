@@ -7,6 +7,7 @@ import { ArrowUpRight, Mail, Sparkles, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
+import { ToolLoft } from "./tool-loft";
 import { OfficeViewport } from "./office-viewport";
 import { OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
@@ -101,6 +102,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               ))}
             </svg>
           )}
+          {!demo && <ToolLoft />}
           <ul>
             {agents.map(agent => {
               const label = "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
