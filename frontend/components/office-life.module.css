@@ -153,3 +153,54 @@
   .board { padding-top: 6px; }
   .board + div { padding-block: 68px 80px; }
 }
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 6px 14px;
+  color: #302a27;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.shortcuts .bubble::after { content: none; }
+.shortcuts h2, .shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 5px;
+}
+
+.shortcuts h2 {
+  padding-block: 3px 7px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #d5c5a4;
+  font-weight: 750;
+}
+
+.shortcuts a { min-height: 40px; }
+.shortcuts img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.shortcuts a:hover, .shortcuts a:focus-visible {
+  background: #d9f5e9;
+  color: #0b594c;
+}
+.shortcuts a:focus-visible { outline: 2px solid #14715e; }
+
+@media (min-width: 768px) and (max-width: 1239px) {
+  .shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1240px) {
+  .shortcuts {
+    position: absolute;
+    inset: 0;
+    grid-template-columns: repeat(2, 164px);
+    place-content: space-between;
+    padding-inline: 8px;
+    pointer-events: none;
+  }
+
+  .shortcuts .bubble { pointer-events: auto; }
+  .shortcuts a { min-height: 30px; }
+}

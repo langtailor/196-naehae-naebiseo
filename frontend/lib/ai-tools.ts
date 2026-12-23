@@ -6,9 +6,12 @@ const qwen = ["Qwen", "https://chat.qwen.ai/", "qwen.svg"] as const;
 
 export const officeTools = [qwen, claude, chatGPT, gemini, grok] as const;
 
-export const aiTools = [
-  chatGPT, claude, gemini, grok,
+export const aiChatTools = [chatGPT, claude, gemini, grok] as const;
+
+export const aiExtensions = [
   ["Hugging Face", "https://huggingface.co/langtailor", "huggingface.svg"],
   ["Higgsfield", "https://higgsfield.ai/", "higgsfield.png"],
   ["Ollama", "https://ollama.com/", "ollama.svg"],
 ] as const;
+
+export const aiTools = [...aiChatTools, ...aiExtensions] as const;

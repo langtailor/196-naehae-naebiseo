@@ -1,3 +1,4 @@
+import { devTools, infraTools } from "@/lib/dev-tools";
 import { aiTools } from "@/lib/ai-tools";
 import Image from "next/image";
 import { AtSign, Mail, NotebookPen } from "lucide-react";
@@ -33,15 +34,7 @@ const groups = [
   },
   {
     title: "개발 도구",
-    links: [
-      ["GitHub", "https://github.com/langtailor", "github.svg"],
-      ["Cloudflare", "https://www.cloudflare.com/", "cloudflare.svg"],
-      ["Vercel", "https://vercel.com/", "vercel.svg"],
-      ["Neon", "https://neon.com/", "neon.svg"],
-      ["Docker", "https://www.docker.com/", "docker.svg"],
-      ["Kubernetes", "https://kubernetes.io/", "kubernetes.svg"],
-      ["AWS", "https://aws.amazon.com/", "aws.svg"],
-    ],
+    links: [...devTools, ...infraTools],
   },
   {
     title: "AI 도구",
