@@ -21,7 +21,7 @@ import { developerDesk, familySeats } from "./family-office";
 const adminAgents = [
   { name: "개발자", room: "제품 개발실", ...developerDesk },
   { name: "바리스타", room: "자유 게시판", x: 477, y: 383, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron" },
-  { name: "취미 사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
+  { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   { name: "AI 강사", room: "강의실", x: 393, y: 490, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
@@ -131,7 +131,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             {agents.map(agent => {
               const label = "workstation" in agent ? "개발자" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === "AI 강사";
-              const photographer = !demo && agent.name === "취미 사진작가";
+              const photographer = !demo && agent.name === "사진작가";
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
                 : agent.name === "페르소나" ? personaHref : null;
