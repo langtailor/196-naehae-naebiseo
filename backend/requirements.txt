@@ -6,7 +6,6 @@ python-multipart==0.0.20
 pydantic
 httpx
 supabase
-resend
 sqlalchemy[asyncio]==2.0.49
 psycopg[binary]==3.3.4
 pandas==3.0.3

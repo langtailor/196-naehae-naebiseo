@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from copy import deepcopy
 
 import pytest
@@ -9,6 +10,8 @@ from backend.shared.auth.login.use_cases.dtos.login_dto import LoginUser
 from backend.spokes.admin.mail.adapter.inbound.api.v1.router import admin_router
 from backend.spokes.admin.mail.use_cases.services import admin_service
 from backend.spokes.workspace.classroom.adapter.inbound import router
+from backend.shared.mail import gmail_sender
+from backend.spokes.workspace.classroom.adapter.outbound import mail
 from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 from backend.spokes.workspace.classroom.use_cases import access, room
 
@@ -57,7 +60,8 @@ def classroom_app(monkeypatch, store, outbox):
     monkeypatch.setattr(auth, "ClassroomStore", lambda: store)
     monkeypatch.setattr(auth, "send_invitation", outbox)
     monkeypatch.setattr(admin_service, "ClassroomStore", lambda: store)
-    monkeypatch.setattr(admin_service, "send_invitation", outbox)
+    monkeypatch.setattr(admin_service, "gmail_session", lambda: nullcontext(None))
+    monkeypatch.setattr(admin_service, "invitation_sender", lambda send: outbox)
     monkeypatch.setattr(auth.login_service, "get_user", lambda _: LoginUser(role="admin", email=access.GOOGLE_ADMIN_EMAIL))
     return app
 
@@ -148,6 +152,17 @@ def test_failed_mail_is_counted():
     assert result == {"sent": 0, "skipped": 2, "failed": 2, "error": "mail down"}
     # 메일이 나가지 않은 학생은 미초대로 남아 다시 일괄 초대할 수 있다.
     assert access.invitation_states(store) == {"1": "not_invited", "2": "not_invited"}
+
+def test_invitation_mail_uses_site_link(monkeypatch):
+    sent = []
+    mail.invitation_sender(lambda *args: sent.append(args))("a@example.org", "<김>", "token-value")
+    to, subject, text, body = sent[0]
+    assert to == "a@example.org" and subject == "[내비서] 수강생 계정 초대 안내"
+    assert "https://naebiseo.com/auth/set-password?token=token-value" in text and "&lt;김&gt;" in body
+    monkeypatch.delenv("GMAIL_USER", raising=False)
+    with pytest.raises(gmail_sender.MailConfigError):
+        gmail_sender.send_mail("a@example.org", "제목", "본문")
+
 
 def test_view_does_not_mark_presence():
     store = Memory()

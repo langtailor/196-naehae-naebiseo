@@ -1,4 +1,5 @@
-from backend.spokes.workspace.classroom.adapter.outbound.mail import send_invitation
+from backend.shared.mail.gmail_sender import gmail_session
+from backend.spokes.workspace.classroom.adapter.outbound.mail import invitation_sender
 from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 from backend.spokes.workspace.classroom.use_cases import access
 from ...adapter.outbound.repositories.admin_repository import AdminRepository
@@ -29,4 +30,7 @@ class AdminService:
 
     def invite_students(self, request: InvitationRequest) -> InvitationResult:
         ids = None if request.all_uninvited else [str(user_id) for user_id in request.user_ids]
-        return InvitationResult(**access.invite(ClassroomStore(), ids, send_invitation))
+        store = ClassroomStore()
+        # Gmail 로그인을 먼저 확인하고, 한 연결로 모두 보낸다.
+        with gmail_session() as send:
+            return InvitationResult(**access.invite(store, ids, invitation_sender(send)))

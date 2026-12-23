@@ -1,10 +1,8 @@
 import importlib.util
-import os
 from pathlib import Path
 import re
 import sys
 import types
-import resend
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -29,6 +27,7 @@ from backend.spokes.launcher.feature.adapter.inbound.api.v1.router.feature_route
 from backend.shared.auth.login.adapter.inbound.api.v1.router.login_router import router as login_router
 from backend.shared.auth.login.adapter.inbound.api.v1.router.login_router import me as require_login
 
+from backend.shared.mail.gmail_sender import MailConfigError, MailSendError, send_mail
 from backend.spokes.workspace.classroom.adapter.inbound.router import router as classroom_router
 from backend.spokes.admin.mail.adapter.inbound.api.v1.router.admin_router import router as admin_router
 
@@ -57,11 +56,6 @@ async def validation_error(request: Request, error: RequestValidationError):
     return await request_validation_exception_handler(request, error)
 
 
-resend.api_key = os.getenv("RESEND_API_KEY")
-# 인증한 도메인 주소가 없으면 Resend 테스트 주소로 보낸다(계정 주인에게만 발송 가능).
-RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "onboarding@resend.dev")
-
-
 class SendEmailRequest(BaseModel):
     recipient: str = Field(min_length=3, max_length=320, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     subject: str = Field(min_length=1, max_length=200)
@@ -76,16 +70,11 @@ class SendEmailResult(BaseModel):
 def send_email(data: SendEmailRequest, request: Request) -> SendEmailResult:
     # 로그인한 관리자만 보낼 수 있다. 로그인이 없으면 401을 그대로 돌려준다.
     require_login(request)
-    if not resend.api_key:
-        raise HTTPException(status_code=500, detail="메일 발송 설정(RESEND_API_KEY)이 없습니다.")
     try:
-        sent = resend.Emails.send({
-            "from": RESEND_FROM_EMAIL,
-            "to": [data.recipient],
-            "subject": data.subject,
-            "text": data.body,
-        })
-    except resend.exceptions.ResendError as error:
-        raise HTTPException(status_code=502, detail=f"메일을 보내지 못했습니다: {error}") from error
-    return SendEmailResult(id=sent["id"])
+        message_id = send_mail(data.recipient, data.subject, data.body)
+    except MailConfigError as error:
+        raise HTTPException(status_code=500, detail=str(error)) from error
+    except MailSendError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
+    return SendEmailResult(id=message_id)
 
