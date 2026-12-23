@@ -3,6 +3,14 @@ import { langFolder } from "@/lib/langfolder";
 
 export const developerDesk = { x: 835, y: 251, workstation: productLab } as const;
 
+export const quantSeat = {
+  name: "랭퀀트", role: "자동매매", room: "자동매매실",
+  intro: "시장 데이터를 분석하고 자동매매 전략을 설계합니다.",
+  icon: "/images/랭패밀리-아이콘/랭퀀트-과녁.webp", href: "https://langquants.com/",
+  x: 1178, y: 396, hair: "#503936", shirt: "#347369", style: "bob", accessory: "tie",
+  color: "#a7bfd1", path: "M1060 106 L1360 248 1360 340 1315 365 1315 440 1215 505 1025 365 1025 280 1060 230 Z",
+} as const;
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
@@ -39,13 +47,7 @@ export const familySeats = [
     x: 1400, y: 515, hair: "#36243a", shirt: "#2978c6", style: "bun", accessory: "glasses",
     color: "#246ac7", path: "M1360 248 L1660 390 1660 530 1470 610 1215 505 1315 440 1315 365 1360 340 Z",
   },
-  {
-    name: "랭퀀트", role: "자동매매", room: "자동매매실",
-    intro: "시장 데이터를 분석하고 자동매매 전략을 설계합니다.",
-    icon: "/images/랭패밀리-아이콘/랭퀀트-과녁.webp", href: "https://langquants.com/",
-    x: 1178, y: 396, hair: "#503936", shirt: "#347369", style: "bob", accessory: "tie",
-    color: "#a7bfd1", path: "M1060 106 L1360 248 1360 340 1315 365 1315 440 1215 505 1025 365 1025 280 1060 230 Z",
-  },
+  quantSeat,
   {
     name: "내비서", role: "랭테일러 비서", room: "비서실",
     intro: "랭테일러의 일정과 요청을 정리하고 담당자를 안내합니다.",
