@@ -30,6 +30,7 @@ from backend.shared.auth.login.controller.login_controller import router as logi
 from backend.shared.auth.login.controller.login_controller import me as require_login
 
 from backend.spokes.workspace.classroom.adapter.inbound.router import router as classroom_router
+from backend.spokes.admin.mail.adapter.inbound.api.v1.router.admin_router import router as admin_router
 
 app = FastAPI()
 app.include_router(titanic_router)
@@ -38,6 +39,7 @@ app.include_router(seoul_allocation_router)
 app.include_router(feature_router)
 app.include_router(login_router)
 app.include_router(classroom_router)
+app.include_router(admin_router)
 FRONTEND_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173", "https://naebiseo.com", "https://www.naebiseo.com"]
 app.add_middleware(
     CORSMiddleware,

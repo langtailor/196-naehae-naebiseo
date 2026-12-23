@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,6 +51,9 @@ export function MailBoard() {
             onClick={() => setMode("write")}
           >
             메일 쓰기
+          </Button>
+          <Button asChild size="sm" variant="outline">
+            <Link href="/admin/mail/address-book">주소록</Link>
           </Button>
         </div>
       </header>
