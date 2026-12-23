@@ -18,7 +18,7 @@ const adminAgents = [
   { name: "프로듀서", room: "공지사항", x: 831, y: 293, hair: "#403239", shirt: "#334768", style: "short", accessory: "tie" },
   { name: "바리스타", room: "자유 게시판", x: 477, y: 383, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron" },
   { name: "취미 사진작가", room: "출사 게시판", x: 611, y: 333, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
-  { name: "정보 강사", room: "정보 게시판", x: 393, y: 490, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
+  { name: "AI 강사", room: "강의실", x: 393, y: 490, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
@@ -35,7 +35,6 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
   const office = demo ? familyOffice : adminOffice;
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<(typeof familySeats)[number]>(familySeats[0]);
-  const [classroomBubble, setClassroomBubble] = useState(false);
   function openSeat(seat: (typeof familySeats)[number]) {
     setSelected(seat);
     dialog.current?.showModal();
@@ -105,8 +104,10 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <ul>
             {agents.map(agent => {
               const label = "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
-              const href = agent.name === "메일관리자" ? mailHref : agent.name === "페르소나" ? personaHref : null;
-              const classroom = !demo && agent.name === "정보 강사";
+              const classroom = !demo && agent.name === "AI 강사";
+              const href = classroom ? "/classroom"
+                : agent.name === "메일관리자" ? mailHref
+                : agent.name === "페르소나" ? personaHref : null;
               const content = (
                 <>
                   {"workstation" in agent && (
@@ -122,7 +123,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     {label}
                     {href && <ArrowUpRight size={13} />}
                   </span>
-                  {!("workstation" in agent) && !(classroom && classroomBubble) && (
+                  {!("workstation" in agent) && !classroom && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{"brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
@@ -132,28 +133,13 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 : "flex h-[5cqw] w-[6cqw] items-end justify-center";
               return (
                 <li key={agent.name}
-                  className={`group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10 ${classroom && classroomBubble ? "z-20" : ""}`}
+                  className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
                   style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
                   {href ? (
                     <Link href={href} aria-label={agent.name}
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>
-                  ) : classroom ? (
-                    <>
-                      <button type="button" aria-label={label} aria-expanded={classroomBubble} aria-controls="classroom-bubble"
-                        className={`${marker} cursor-pointer rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}
-                        onClick={() => setClassroomBubble(open => !open)}>
-                        {content}
-                      </button>
-                      {classroomBubble && (
-                        <Link id="classroom-bubble" href="/classroom"
-                          className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-3 py-1.5 text-sm font-bold text-primary shadow-lg hover:underline focus-visible:outline-2 focus-visible:outline-emerald-800">
-                          강의실 입장
-                          <span aria-hidden className="absolute top-full left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-white" />
-                        </Link>
-                      )}
-                    </>
                   ) : "role" in agent ? (
                     <button type="button" aria-label={label} aria-haspopup="dialog"
                       className={`${marker} cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-emerald-800`}
