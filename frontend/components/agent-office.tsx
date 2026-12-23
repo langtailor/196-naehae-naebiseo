@@ -12,14 +12,14 @@ import { ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
 import { OfficeViewport } from "./office-viewport";
-import { OfficeMotion } from "./office-life";
+import { DeveloperAndroid, OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
-import { familySeats } from "./family-office";
+import { developerDesk, familySeats } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
-  { name: "프로듀서", room: "공지사항", x: 831, y: 293, hair: "#403239", shirt: "#334768", style: "short", accessory: "tie" },
+  { name: "개발자", room: "제품 개발실", ...developerDesk },
   { name: "바리스타", room: "자유 게시판", x: 477, y: 383, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron" },
   { name: "취미 사진작가", room: "출사 게시판", x: 611, y: 333, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   { name: "AI 강사", room: "강의실", x: 393, y: 490, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
@@ -79,12 +79,13 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="pointer-events-none absolute inset-0 size-full">
               {!demo && (
                 <>
-                  {/* 두 도면의 좌표가 같아 회의실 부분만 원목 바닥으로 덮는다. */}
+                  {/* 랭패밀리 도면에서 중앙 바닥과 안드로이드 뒤의 벽만 가져온다. */}
                   <filter id="office-floor-blend"><feGaussianBlur stdDeviation="5" /></filter>
-                  <mask id="office-crest">
+                  <mask id="office-overlays">
                     <path fill="white" filter="url(#office-floor-blend)" d="M730 353H940L971 394 1050 436V511L890 606H780L620 511V436L700 394Z" />
+                    <path fill="white" d="M966 77H1029V208L1000 215H966Z" />
                   </mask>
-                  <image href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-crest)" />
+                  <image href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-overlays)" />
                 </>
               )}
               {/* LangBrain? — pixel lettering aligned with the floor crest. */}
@@ -125,7 +126,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           {!demo && <ToolLoft />}
           <ul>
             {agents.map(agent => {
-              const label = "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
+              const label = "workstation" in agent ? "개발자" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === "AI 강사";
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
@@ -173,6 +174,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               );
             })}
           </ul>
+          <DeveloperAndroid />
           {demo && <OfficeMotion />}
           </div>
         </div>

@@ -1,13 +1,15 @@
 import productLab from "@/assets/product-lab.webp";
 import { langFolder } from "@/lib/langfolder";
 
+export const developerDesk = { x: 835, y: 251, workstation: productLab } as const;
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
     name: "랭테일러", role: "제품 개발실", room: "제품 개발실",
     intro: "업무에 필요한 AI 제품을 설계하고, 시제품을 개발해 성능을 검증합니다.",
     icon: "/images/랭패밀리-아이콘/랭테일러-바늘.webp", href: "https://langtailor.com/",
-    x: 835, y: 251, workstation: productLab,
+    ...developerDesk,
     color: "#09524b", path: "M610 106 L835 0 1060 106 1045 280 910 350 755 350 630 280 Z",
   },
   {
