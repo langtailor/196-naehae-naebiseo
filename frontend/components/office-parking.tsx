@@ -1,5 +1,4 @@
 import { OfficeAvatar } from "./office-avatar";
-import styles from "./office-parking.module.css";
 
 const cars = [
   { bay: 3, paint: "#2776b5", highlight: "#65bcf2" },
@@ -75,11 +74,11 @@ export function OfficeParking() {
           <path fill="#fff9e7" fillRule="evenodd" d="M-12-89H8v4h5v16H8v4H-4v9h-8ZM-4-82v10h9v-10Z" />
         </g>
       </svg>
-      <div className={styles.walker}>
-        <OfficeAvatar walking hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
+      <div className="absolute bottom-[7%] left-[64%]">
+        <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
       </div>
-      <div className={`${styles.walker} ${styles.returning}`}>
-        <OfficeAvatar walking hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip={false} />
+      <div className="absolute bottom-[21.4%] left-[79%]">
+        <OfficeAvatar hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip />
       </div>
     </div>
   );
