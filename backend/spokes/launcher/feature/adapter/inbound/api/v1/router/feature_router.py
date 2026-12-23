@@ -1,4 +1,4 @@
-from fastapi import APIRouter, BackgroundTasks, File, HTTPException, UploadFile
+from fastapi import APIRouter, File, HTTPException, UploadFile
 
 router = APIRouter(prefix="/feature")
 
@@ -14,9 +14,9 @@ feature_service = FeatureService()
 
 
 @router.post("/lunar-calendar/export")
-def export_lunar_csv(background_tasks: BackgroundTasks):
-    background_tasks.add_task(feature_service.download_lunar_calendar)
-    return {"status": "started"}
+def export_lunar_csv():
+    # KASI_API_KEY를 설정할 때까지 음력 변환 요청을 막는다.
+    raise HTTPException(status_code=503, detail="음력 변환 기능은 현재 사용할 수 없습니다.")
 
 
 @router.post("/upload")
