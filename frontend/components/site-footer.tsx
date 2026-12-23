@@ -1,14 +1,12 @@
+import { socialLinks } from "@/lib/social-links";
 import { langUtilities } from "@/lib/lang-utilities";
 import { devTools, infraTools } from "@/lib/dev-tools";
 import { aiTools } from "@/lib/ai-tools";
 import Image from "next/image";
-import { AtSign, Mail, NotebookPen } from "lucide-react";
+import { Mail, NotebookPen } from "lucide-react";
 
-const socialLinks = [
-  ["YouTube", "https://www.youtube.com/@langtaylor", "youtube.svg"],
-  ["Instagram", "https://www.instagram.com/langtailor/", "instagram.svg"],
-  ["Threads", "https://www.threads.com/@langtailor", AtSign],
-  ["X", "https://x.com/langtaylor", "x.svg"],
+const footerLinks = [
+  ...socialLinks,
   ["이메일", "mailto:taylor@langtailor.com", Mail],
 ] as const;
 
@@ -50,7 +48,7 @@ export function SiteFooter() {
             <p>내 일에 맞게 , AI 를 재단하다</p>
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {socialLinks.map(([name, href, Icon]) => (
+            {footerLinks.map(([name, href, Icon]) => (
               <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer" className="grid h-11 w-9 place-items-center hover:text-foreground">
                 {typeof Icon === "string" ? (
                   <Image src={`/footer/${Icon}`} alt="" width={22} height={22} unoptimized className="dark:brightness-150" />

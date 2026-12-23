@@ -7,7 +7,7 @@ import { ArrowUpRight, Mail, Sparkles, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
-import { LangUtilities } from "./office-popover";
+import { LangUtilities, SocialShortcuts } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
@@ -21,7 +21,7 @@ import { developerDesk, familySeats } from "./family-office";
 const adminAgents = [
   { name: "개발자", room: "제품 개발실", ...developerDesk },
   { name: "바리스타", room: "자유 게시판", x: 477, y: 383, hair: "#834a30", shirt: "#fff7e2", style: "bun", accessory: "apron" },
-  { name: "취미 사진작가", room: "출사 게시판", x: 611, y: 333, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
+  { name: "취미 사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   { name: "AI 강사", room: "강의실", x: 393, y: 490, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
@@ -131,6 +131,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             {agents.map(agent => {
               const label = "workstation" in agent ? "개발자" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === "AI 강사";
+              const photographer = !demo && agent.name === "취미 사진작가";
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
                 : agent.name === "페르소나" ? personaHref : null;
@@ -149,7 +150,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     {label}
                     {href && <ArrowUpRight size={13} />}
                   </span>
-                  {!("workstation" in agent) && !classroom && (
+                  {!("workstation" in agent) && !classroom && !photographer && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{"brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
@@ -166,6 +167,11 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>
+                  ) : photographer ? (
+                    <button type="button" aria-label={agent.name} aria-haspopup="dialog" popoverTarget="office-social"
+                      className={`${marker} cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-emerald-800`}>
+                      {content}
+                    </button>
                   ) : "role" in agent ? (
                     <button type="button" aria-label={label} aria-haspopup="dialog"
                       className={`${marker} cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-emerald-800`}
@@ -177,6 +183,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               );
             })}
           </ul>
+          {!demo && <SocialShortcuts />}
           <DeveloperAndroid />
           {demo && <OfficeMotion />}
           </div>

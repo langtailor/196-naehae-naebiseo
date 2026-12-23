@@ -201,3 +201,12 @@
 }
 .shortcuts a:focus-visible { outline: 2px solid #14715e; }
 .shortcuts img.utilityIcon { width: 33px; height: 33px; background: white; border-radius: 3px; }
+
+/* 팝오버를 연 버튼을 따라가되 좁은 화면에서는 양쪽 여백을 남긴다. */
+.shortcuts.aboveTrigger {
+  position-anchor: auto;
+  width: min(328px, 92vw);
+  left: clamp(min(164px, 46vw) + 8px, anchor(center, 50%), 100vw - min(164px, 46vw) - 8px);
+  top: clamp(180px, anchor(top, 60%), 100dvh);
+  transform: translate(-50%, calc(-100% - 10px));
+}
