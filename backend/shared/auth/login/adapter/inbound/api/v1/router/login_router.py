@@ -3,8 +3,8 @@ from backend.spokes.workspace.classroom.use_cases import access
 from fastapi import Depends, APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 
-from backend.shared.auth.login.model.login_model import StudentLogin, LoginUser, LogoutResult
-from backend.shared.auth.login.service.login_service import LoginConfigError, LoginDeniedError, LoginFailedError, LoginService
+from backend.shared.auth.login.use_cases.dtos.login_dto import StudentLogin, LoginUser, LogoutResult
+from backend.shared.auth.login.use_cases.interactors.login_interactor import LoginConfigError, LoginDeniedError, LoginFailedError, LoginService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 login_service = LoginService()

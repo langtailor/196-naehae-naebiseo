@@ -4,8 +4,8 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from backend.shared.auth.login.controller import login_controller as auth
-from backend.shared.auth.login.model.login_model import LoginUser
+from backend.shared.auth.login.adapter.inbound.api.v1.router import login_router as auth
+from backend.shared.auth.login.use_cases.dtos.login_dto import LoginUser
 from backend.spokes.workspace.classroom.adapter.inbound import router
 from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 from backend.spokes.workspace.classroom.use_cases import access, room

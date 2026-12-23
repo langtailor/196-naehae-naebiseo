@@ -6,7 +6,7 @@ from argon2 import PasswordHasher, Type
 from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import HTTPException
 
-from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL
+from backend.shared.auth.login.use_cases.interactors.login_interactor import GOOGLE_ADMIN_EMAIL
 from ..domain.member import active_student
 
 hasher = PasswordHasher(type=Type.ID)

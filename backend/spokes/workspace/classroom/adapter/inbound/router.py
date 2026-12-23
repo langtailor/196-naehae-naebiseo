@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, SecretStr
 
-from backend.shared.auth.login.controller.login_controller import current_user, me, student_cookie
+from backend.shared.auth.login.adapter.inbound.api.v1.router.login_router import current_user, me, student_cookie
 from ...use_cases import access, room
 from ..outbound.mail import send_invitation
 from ..outbound.store import ClassroomStore

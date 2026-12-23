@@ -5,7 +5,7 @@ from supabase import ClientOptions, create_client
 from supabase_auth import SyncMemoryStorage, User
 from supabase_auth.errors import AuthError
 
-from backend.shared.auth.login.model.login_model import LoginUser
+from backend.shared.auth.login.use_cases.dtos.login_dto import LoginUser
 
 
 class LoginConfigError(Exception):

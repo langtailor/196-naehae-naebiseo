@@ -4,7 +4,7 @@ import time
 
 from fastapi import HTTPException
 
-from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL
+from backend.shared.auth.login.use_cases.interactors.login_interactor import GOOGLE_ADMIN_EMAIL
 from ..domain.member import team_number
 from .access import student, invite
 

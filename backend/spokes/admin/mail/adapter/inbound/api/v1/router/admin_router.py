@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from backend.shared.auth.login.controller.login_controller import me as require_admin
+from backend.shared.auth.login.adapter.inbound.api.v1.router.login_router import me as require_admin
 from ......use_cases.dtos.user_dto import UserDto
 from ......use_cases.services.admin_service import AdminService
 from .....outbound.repositories.admin_repository import AdminRepositoryConfigError, AdminRepositoryError

@@ -13,7 +13,7 @@ def manage(action: str, project_ref: str):
     from dotenv import load_dotenv
     from supabase import create_client
 
-    root = Path(__file__).resolve().parents[3]
+    root = Path(__file__).resolve().parents[5]
     load_dotenv(root / ".env")
     url = os.environ["SUPABASE_URL"]
     if urlsplit(url).hostname != f"{project_ref}.supabase.co":

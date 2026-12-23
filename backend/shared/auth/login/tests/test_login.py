@@ -6,8 +6,8 @@ from unittest.mock import patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from backend.shared.auth.login.controller.login_controller import ACCESS_TOKEN_COOKIE, CODE_VERIFIER_COOKIE, router
-from backend.shared.auth.login.service.login_service import GOOGLE_ADMIN_EMAIL, _create_supabase_client
+from backend.shared.auth.login.adapter.inbound.api.v1.router.login_router import ACCESS_TOKEN_COOKIE, CODE_VERIFIER_COOKIE, router
+from backend.shared.auth.login.use_cases.interactors.login_interactor import GOOGLE_ADMIN_EMAIL, _create_supabase_client
 from backend.spokes.workspace.classroom.adapter.outbound.store import ClassroomStore
 
 
@@ -18,7 +18,7 @@ class GoogleLoginTest(unittest.TestCase):
         app.dependency_overrides[ClassroomStore] = object
         self.client = TestClient(app, follow_redirects=False)
         self.client.cookies.set(CODE_VERIFIER_COOKIE, "verifier")
-        client = patch("backend.shared.auth.login.service.login_service._create_supabase_client")
+        client = patch("backend.shared.auth.login.use_cases.interactors.login_interactor._create_supabase_client")
         auth = client.start().return_value.auth
         self.auth = auth
         self.addCleanup(client.stop)
@@ -79,7 +79,7 @@ class GoogleLoginTest(unittest.TestCase):
 
 
 class GoogleLoginConfigTest(unittest.TestCase):
-    @patch("backend.shared.auth.login.service.login_service.create_client")
+    @patch("backend.shared.auth.login.use_cases.interactors.login_interactor.create_client")
     def test_explicit_public_key_precedes_legacy_key(self, create):
         env = {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_KEY": "old",
                "SUPABASE_PUBLISHABLE_KEY": " current ", "SUPABASE_SECRET_KEY": "private"}
