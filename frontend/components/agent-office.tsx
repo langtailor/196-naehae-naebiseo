@@ -65,9 +65,9 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         </div>
       )}
       <OfficeViewport demo={demo}>
-        {/* 원본 도면 좌표를 유지하고 복층 위 64px, 우측 89px, 정원 아래 219px을 확보한다. */}
-        <div className={`${demo ? "min-w-[840px]" : "mx-auto min-w-[885px] lg:max-w-[calc((100svh-12rem)*1760/1224)] before:block before:pt-[calc(100%*64/1760)] after:block after:pt-[calc(100%*219/1760)]"}`}>
-          <div className={`relative isolate [container-type:inline-size] ${demo ? "" : "w-[calc(100%*1671/1760)]"}`}>
+        {/* 원본 도면 좌표를 유지하고 복층 위 76px, 우측 201px, 정원 아래 219px을 확보한다. */}
+        <div className={`${demo ? "min-w-[840px]" : "mx-auto min-w-[942px] lg:max-w-[calc((100svh-12rem)*1872/1236)] before:block before:pt-[calc(100%*76/1872)] after:block after:pt-[calc(100%*219/1872)]"}`}>
+          <div className={`relative isolate [container-type:inline-size] ${demo ? "" : "w-[calc(100%*1671/1872)]"}`}>
           {!demo && <GardenDeck />}
           <Image src={office}
             alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "중앙에 LangBrain? 로고가 새겨진 도트 사무실"}
