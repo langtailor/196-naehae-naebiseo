@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ToolPopover, toolMenus } from "@/components/office-popover";
 import { ProjectCards } from "@/components/project-cards";
 import hero from "@/public/logo/langkeep_education_hero.png";
 
@@ -26,12 +27,19 @@ export default function HomePage() {
           랭테일러가 운영하는 교육용 AI 실습 공간입니다.
         </p>
         <p className="mt-3 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
-          등록한 이메일로 로그인해 강의실에서 팀 프로젝트를 진행하세요.<br />
+          등록한 이메일로 <Link href="/login" className="font-medium underline underline-offset-4">로그인</Link>해 강의실에서 팀 프로젝트를 진행하세요.<br />
           처음 접속할 때는 이메일로 받은 초기 비밀번호와 인증 코드가 필요합니다.
         </p>
-        <Button asChild className="mt-6 h-11 rounded-xl px-5">
-          <Link href="/login">수강생 로그인 <ArrowRight aria-hidden /></Link>
-        </Button>
+        <div className="mt-6 grid grid-cols-2 gap-3 text-left">
+          {Object.values(toolMenus).map(menu => (
+            <div key={menu.id}>
+              <Button type="button" popoverTarget={menu.id} aria-haspopup="dialog" className="h-11 w-full cursor-pointer rounded-xl px-5">
+                {menu.name} <ArrowRight aria-hidden />
+              </Button>
+              <ToolPopover menu={menu} />
+            </div>
+          ))}
+        </div>
       </section>
       <section aria-labelledby="features-title" className="pt-12 pb-20 text-center sm:pt-20 sm:pb-28 lg:w-[calc(100vw-3rem)] lg:max-w-[1240px] lg:self-center">
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">

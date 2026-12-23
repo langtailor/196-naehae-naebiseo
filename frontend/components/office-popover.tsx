@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import { aiChatTools, aiExtensions } from "@/lib/ai-tools";
+import { devTools, infraTools } from "@/lib/dev-tools";
 import { socialLinks } from "@/lib/social-links";
 import { langUtilities } from "@/lib/lang-utilities";
 import styles from "./office-life.module.css";
@@ -54,6 +56,36 @@ export function SocialShortcuts() {
           </a>
         ))}
       </nav>
+    </OfficePopover>
+  );
+}
+
+export const toolMenus = {
+  ai: {
+    id: "office-ai", name: "AI 도구",
+    groups: [["AI 도구", aiChatTools], ["AI 확장", aiExtensions]],
+  },
+  devops: {
+    id: "office-devops", name: "데브옵스",
+    groups: [["개발 도구", devTools], ["인프라", infraTools]],
+  },
+} as const;
+
+export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof toolMenus] }) {
+  const { id, name, groups } = menu;
+  return (
+    <OfficePopover id={id} title={name + " 바로가기"}>
+      {groups.map(([title, links]) => (
+        <section key={title}>
+          <h3><i aria-hidden />{title}</h3>
+          {links.map(([label, href, icon]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              <Image src={`/footer/${icon}`} width={20} height={20} unoptimized alt="" />
+              {label}
+            </a>
+          ))}
+        </section>
+      ))}
     </OfficePopover>
   );
 }

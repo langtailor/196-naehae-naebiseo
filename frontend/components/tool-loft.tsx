@@ -1,7 +1,4 @@
-import Image from "next/image";
-import { OfficePopover } from "./office-popover";
-import { aiChatTools, aiExtensions } from "@/lib/ai-tools";
-import { devTools, infraTools } from "@/lib/dev-tools";
+import { ToolPopover, toolMenus } from "./office-popover";
 import { OfficeAvatar } from "./office-avatar";
 
 // 1층 원본의 12시와 3시 꼭짓점을 기준으로 외벽과 복층의 긴 변을 맞춘다.
@@ -26,14 +23,12 @@ export function OfficeWallCap() {
 
 const stations = [
   {
-    id: "office-ai", name: "AI 도구", x: 1340,
+    menu: toolMenus.ai, x: 1340,
     avatar: { hair: "#553670", shirt: "#9760db", style: "bun", accessory: "headset" },
-    groups: [["AI 도구", aiChatTools], ["AI 확장", aiExtensions]],
   },
   {
-    id: "office-devops", name: "데브옵스", x: 1585,
+    menu: toolMenus.devops, x: 1585,
     avatar: { hair: "#263955", shirt: "#15769a", style: "cap", accessory: "glasses" },
-    groups: [["개발 도구", devTools], ["인프라", infraTools]],
   },
 ] as const;
 
@@ -103,29 +98,17 @@ export function ToolLoft() {
           </g>
         </g>
       </svg>
-      {stations.map(({ id, name, x, avatar, groups }) => (
-        <div key={id}>
-          <button type="button" popoverTarget={id} aria-label={name} aria-haspopup="dialog"
+      {stations.map(({ menu, x, avatar }) => (
+        <div key={menu.id}>
+          <button type="button" popoverTarget={menu.id} aria-label={menu.name} aria-haspopup="dialog"
             style={{ left: x / 1671 * 100 + "%", top: ((x - apexX) * slope - 95) / 941 * 100 + "%" }}
             className="absolute flex h-[5cqw] w-[7cqw] -translate-x-1/2 -translate-y-full cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-mt-1">
             <OfficeAvatar {...avatar} flip={x > 1415} />
             <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
-              <span className="size-1.5 rounded-full bg-emerald-400" />{name}
+              <span className="size-1.5 rounded-full bg-emerald-400" />{menu.name}
             </span>
           </button>
-          <OfficePopover id={id} title={name + " 바로가기"}>
-            {groups.map(([title, links]) => (
-              <section key={title}>
-                <h3><i aria-hidden />{title}</h3>
-                {links.map(([label, href, icon]) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer">
-                    <Image src={`/footer/${icon}`} width={20} height={20} unoptimized alt="" />
-                    {label}
-                  </a>
-                ))}
-              </section>
-            ))}
-          </OfficePopover>
+          <ToolPopover menu={menu} />
         </div>
       ))}
     </>

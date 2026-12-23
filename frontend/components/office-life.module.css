@@ -160,7 +160,7 @@
   inset: auto;
   left: 50%;
   top: 50%;
-  top: clamp(9rem, anchor(center), 100dvh - 9rem);
+  top: clamp(9rem, anchor(center, 50%), 100dvh - 9rem);
   transform: translate(-50%, -50%);
   margin: 0;
   border: 0;

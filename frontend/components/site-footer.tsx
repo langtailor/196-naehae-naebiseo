@@ -1,104 +1,27 @@
-import { socialLinks } from "@/lib/social-links";
-import { langUtilities } from "@/lib/lang-utilities";
-import { devTools, infraTools } from "@/lib/dev-tools";
-import { aiTools } from "@/lib/ai-tools";
 import Image from "next/image";
-import { Mail, NotebookPen } from "lucide-react";
-
-const footerLinks = [
-  ...socialLinks,
-  ["이메일", "mailto:taylor@langtailor.com", Mail],
-] as const;
-
-const groups = [
-  {
-    title: "랭패밀리",
-    links: langUtilities,
-  },
-  {
-    title: "학습",
-    links: [
-      ["VS Code", "https://code.visualstudio.com/download", "vscode.png"],
-      ["Evernote", "https://evernote.com/", "evernote.svg"],
-      ["Notion", "https://www.notion.so/", NotebookPen],
-      ["CLASS101", "https://class101.net/ko?viewMode=svod", "class101.webp"],
-    ],
-  },
-  {
-    title: "개발 도구",
-    links: [...devTools, ...infraTools],
-  },
-  {
-    title: "AI 도구",
-    links: aiTools,
-  },
-] as const;
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-white px-5 py-11 font-sans text-sm text-muted-foreground antialiased min-[801px]:px-7 min-[901px]:py-16 min-[1101px]:px-12 dark:bg-[#2e2e2e]">
-      <div className="mx-auto grid max-w-[640px] items-start gap-9 md:max-w-[768px] min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)] min-[901px]:gap-12 lg:max-w-[1024px] xl:max-w-[1240px]">
-        <div>
-          <a href="https://langtailor.com/" className="flex w-fit items-center gap-2.5 text-[23px] font-bold tracking-[-0.04em] text-foreground">
-            <Image src="/logo/langtailor-logo.webp" alt="" width={40} height={40} unoptimized />
-            LangTailor
-          </a>
-          <div className="mt-5 text-base">
-            <p className="font-semibold text-foreground">Tailored AI For You</p>
-            <p>내 일에 맞게 , AI 를 재단하다</p>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {footerLinks.map(([name, href, Icon]) => (
-              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noopener noreferrer" className="grid h-11 w-9 place-items-center hover:text-foreground">
-                {typeof Icon === "string" ? (
-                  <Image src={`/footer/${Icon}`} alt="" width={22} height={22} unoptimized className="dark:brightness-150" />
-                ) : (
-                  <Icon size={22} aria-hidden="true" />
-                )}
-              </a>
-            ))}
-          </div>
-          <p className="mt-6 text-[13px]">© LangTailor</p>
-        </div>
-        <nav aria-label="하단 바로가기" className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {groups.map(({ title, links }) => {
-            const family = title === "랭패밀리";
-            const size = family ? 33 : 22;
-            const directory = family ? "/images/랭패밀리-아이콘" : "/footer";
-            return (
-              <div key={title}>
-                <h2 className="mb-2 text-[15px] font-bold text-foreground">{title}</h2>
-                <ul>
-                  {links.map(([name, href, Icon]) => (
-                    <li key={name}>
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex min-h-[38px] items-center gap-2 hover:text-foreground hover:underline hover:underline-offset-3"
-                      >
-                        {typeof Icon === "string" ? (
-                          <Image
-                            src={`${directory}/${Icon}`}
-                            alt=""
-                            width={size}
-                            height={size}
-                            unoptimized
-                            className={`shrink-0 object-contain ${family ? "size-[33px]" : "size-[22px]"} ${Icon === "github.svg" ? "dark:brightness-150" : "dark:rounded-[3px] dark:bg-white"}`}
-                          />
-                        ) : (
-                          <Icon size={size} aria-hidden="true" />
-                        )}
-                        {name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </nav>
+    <footer className="border-t border-border bg-white px-4 py-9 text-center font-sans text-sm text-muted-foreground dark:bg-[#2e2e2e]">
+      <div className="flex flex-col items-center justify-center gap-2 min-[400px]:flex-row min-[400px]:gap-4">
+        <Link href="/" className="flex items-center gap-2 text-[23px] font-bold tracking-[-0.04em] text-foreground">
+          <Image src="/logo/langtailor-logo.webp" alt="" width={40} height={40} unoptimized />
+          Naebiseo
+        </Link>
+        <p className="min-[400px]:border-l min-[400px]:pl-4">
+          A product by <a href="https://langtailor.com/" className="font-bold text-foreground hover:underline">LangTailor</a>
+        </p>
       </div>
+      <p className="mt-4 text-xl font-bold tracking-tight text-foreground">Tailored AI for You.</p>
+      <p className="mt-1">내 일에 맞게, AI를 재단하다.</p>
+      <p className="mt-5 break-keep">
+        <strong className="text-foreground">랭테일러(LangTailor)</strong>가 설계하고 개발합니다.
+      </p>
+      <a href="mailto:taylor@langtailor.com" className="mt-1 inline-block font-semibold text-foreground underline underline-offset-2">
+        taylor@langtailor.com
+      </a>
+      <p className="mt-5 text-xs">© LangTailor. All rights reserved.</p>
     </footer>
   );
 }
