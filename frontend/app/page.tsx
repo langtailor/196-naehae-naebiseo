@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectCards } from "@/components/project-cards";
-import { MemberChat } from "@/components/chat";
 import hero from "@/public/logo/langkeep_education_hero.png";
 
 export default function HomePage() {
@@ -55,7 +54,6 @@ export default function HomePage() {
         </div>
         <ProjectCards />
       </section>
-      <MemberChat />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import robot from "@/assets/lab-android.webp";
 import { ProjectCard, cardActionClass, CardActionLabel } from "./project-card";
 
 const projects = [
@@ -29,6 +30,15 @@ const projects = [
     description: "사주팔자부터 성격 유형, 타로, 궁합까지 다양한 알고리즘과 생성형 AI를 결합해 나를 탐색해 보세요.",
     tags: ["Rule Engine", "Gemini API", "PWA"],
     href: "/persona",
+  },
+  {
+    title: "질문을 바꾸면 로컬 LLM의 답도 달라질까?",
+    category: "생성형 AI",
+    image: "/images/persona/09-self-discovery.webp",
+    icon: robot,
+    description: "로컬 언어 모델에 같은 질문을 해 보세요. 답변의 길이나 독자를 지정했을 때 설명이 어떻게 달라지는지 비교해 보세요.",
+    tags: ["로컬 LLM", "프롬프트", "답변 비교"],
+    href: "/local-llm",
   },
 ];
 
@@ -69,7 +79,7 @@ export function ProjectCards() {
                   alt=""
                   width={104}
                   height={104}
-                  className={`absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm ${project.href === "/seoul-cctv" ? "scale-[0.67]" : ""}`}
+                  className={`absolute bottom-0 left-0 w-20 translate-y-1/2 min-[375px]:w-[104px] drop-shadow-sm ${project.href === "/seoul-cctv" ? "scale-[0.67]" : ""} ${project.href === "/local-llm" ? "aspect-square scale-[0.58] object-contain" : ""}`}
                 />
               )}
             </div>
