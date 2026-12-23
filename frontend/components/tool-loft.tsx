@@ -4,14 +4,34 @@ import { aiChatTools, aiExtensions } from "@/lib/ai-tools";
 import { devTools, infraTools } from "@/lib/dev-tools";
 import { OfficeAvatar } from "./office-avatar";
 
+// 1층 원본의 12시와 3시 꼭짓점을 기준으로 외벽과 복층의 긴 변을 맞춘다.
+const apexX = 835;
+const cornerX = 1660;
+const cornerY = 392;
+const slope = cornerY / (cornerX - apexX);
+const loftX = cornerX - 490;
+const loftY = (loftX - apexX) * slope;
+
+export const officeOutline = `polygon(0 0, ${apexX / 1671 * 100}% 0, ${cornerX / 1671 * 100}% ${cornerY / 941 * 100}%, 100% ${cornerY / 941 * 100}%, 100% 100%, 0 100%)`;
+
+export function OfficeWallCap() {
+  return (
+    <g transform={`matrix(1 ${slope} 0 1 ${apexX} 0)`}>
+      <rect width={cornerX - apexX} height="14" fill="#dba988" />
+      <rect y="1" width={cornerX - apexX} height="9" fill="#fff0db" />
+      <rect y="11" width={cornerX - apexX} height="2" fill="#efc7ab" />
+    </g>
+  );
+}
+
 const stations = [
   {
-    id: "office-ai", name: "AI 도구", x: 1340, y: 120,
+    id: "office-ai", name: "AI 도구", x: 1340,
     avatar: { hair: "#553670", shirt: "#9760db", style: "bun", accessory: "headset" },
     groups: [["AI 도구", aiChatTools], ["AI 확장", aiExtensions]],
   },
   {
-    id: "office-devops", name: "데브옵스", x: 1585, y: 247,
+    id: "office-devops", name: "데브옵스", x: 1585,
     avatar: { hair: "#263955", shirt: "#15769a", style: "cap", accessory: "glasses" },
     groups: [["개발 도구", devTools], ["인프라", infraTools]],
   },
@@ -20,18 +40,18 @@ const stations = [
 export function ToolLoft() {
   return (
     <>
-      {/* 우측 외벽의 기울기 0.52에 맞춰 기존 0.5 투영의 높이를 1.04배로 보정한다. */}
+      {/* 도면의 앞쪽 난간 밑변은 로컬 좌표 (0, 174)에서 시작한다. */}
       <svg aria-hidden="true" viewBox="0 0 1671 941" shapeRendering="crispEdges"
         className="pointer-events-none absolute inset-0 -z-10 size-full overflow-visible">
-        <g transform="translate(1170 -47) scale(1 1.04)">
+        <g transform={`translate(${loftX} ${loftY}) scale(1 ${2 * slope}) translate(0 -174)`}>
           {/* 우측 끝을 1층 모서리에 연결하는 창과 기둥 */}
           <g transform="translate(490 419) skewY(-26.565)">
-            <path fill="#80c8d4" stroke="#a87252" strokeWidth="4" d="M0 0h200v134H0Z" />
+            <path fill="#80c8d4" stroke="#a87252" strokeWidth="4" d="M0 0h200v146H0Z" />
             <path fill="#c3f5f5" d="M10 85 62 12h15L10 108Zm128 35 50-70v21l-35 49Z" />
             {[0, 94, 188].map(x => (
-              <rect key={x} x={x} width="12" height="134" fill="#ffdfbd" stroke="#c69675" strokeWidth="2" />
+              <rect key={x} x={x} width="12" height="146" fill="#ffdfbd" stroke="#c69675" strokeWidth="2" />
             ))}
-            <path fill="#ac714b" d="M0 128h200v7H0z" />
+            <path fill="#ac714b" d="M0 140h200v7H0z" />
           </g>
           <path fill="#965334" stroke="#683d2d" strokeWidth="3" d="M0 174 690 319v16l-200 100L0 190Z" />
           <path fill="#d6915e" d="M0 174l490 245v14L0 188Z" />
@@ -83,10 +103,10 @@ export function ToolLoft() {
           </g>
         </g>
       </svg>
-      {stations.map(({ id, name, x, y, avatar, groups }) => (
+      {stations.map(({ id, name, x, avatar, groups }) => (
         <div key={id}>
           <button type="button" popoverTarget={id} aria-label={name} aria-haspopup="dialog"
-            style={{ left: x / 1671 * 100 + "%", top: y / 941 * 100 + "%" }}
+            style={{ left: x / 1671 * 100 + "%", top: ((x - apexX) * slope - 95) / 941 * 100 + "%" }}
             className="absolute flex h-[5cqw] w-[7cqw] -translate-x-1/2 -translate-y-full cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-mt-1">
             <OfficeAvatar {...avatar} flip={x > 1415} />
             <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">

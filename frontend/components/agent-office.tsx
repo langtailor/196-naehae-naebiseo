@@ -8,7 +8,7 @@ import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { LangUtilities } from "./office-popover";
-import { ToolLoft } from "./tool-loft";
+import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
 import { OfficeViewport } from "./office-viewport";
@@ -69,9 +69,11 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         <div className={`${demo ? "min-w-[840px]" : "mx-auto min-w-[942px] lg:max-w-[calc((100svh-12rem)*1872/1236)] before:block before:pt-[calc(100%*76/1872)] after:block after:pt-[calc(100%*219/1872)]"}`}>
           <div className={`relative isolate [container-type:inline-size] ${demo ? "" : "w-[calc(100%*1671/1872)]"}`}>
           {!demo && <GardenDeck />}
-          <Image src={office}
-            alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "중앙에 LangBrain? 로고가 새겨진 도트 사무실"}
-            priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
+          <div className="drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]">
+            <Image src={office} style={demo ? undefined : { clipPath: officeOutline }}
+              alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "중앙에 LangBrain? 로고가 새겨진 도트 사무실"}
+              priority unoptimized className="block h-auto w-full" />
+          </div>
           {demo && (
             <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
               className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
@@ -85,7 +87,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     <path fill="white" filter="url(#office-floor-blend)" d="M730 353H940L971 394 1050 436V511L890 606H780L620 511V436L700 394Z" />
                     <path fill="white" d="M966 77H1029V208L1000 215H966Z" />
                   </mask>
-                  <image href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-overlays)" />
+                  <image style={{ clipPath: officeOutline }} href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-overlays)" />
+                  <OfficeWallCap />
                 </>
               )}
               {/* LangBrain? — pixel lettering aligned with the floor crest. */}
