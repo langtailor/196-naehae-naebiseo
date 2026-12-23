@@ -4,15 +4,22 @@ type AvatarProps = {
   style: "short" | "bob" | "bun" | "cap";
   accessory?: "glasses" | "camera" | "headset" | "mail" | "apron" | "tie";
   flip: boolean;
+  walking?: boolean;
 };
 
-export function OfficeAvatar({ hair, shirt, style, accessory, flip }: AvatarProps) {
+export function OfficeAvatar({ hair, shirt, style, accessory, flip, walking }: AvatarProps) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 28" shapeRendering="crispEdges"
       className="h-[5cqw] w-auto drop-shadow-sm">
       <ellipse cx="10" cy="26" rx="8" ry="1.6" fill="#311c26" opacity=".32" />
       <g transform={flip ? "translate(20 0) scale(-1 1)" : undefined}>
-        <path fill="#231e30" d="M6 16h9v2h2v5h-2v3h-4v-3H9v3H5v-3H4v-5h2z" />
+        {walking ? (
+          <>
+            <path fill="#231e30" d="M6 16h9v2h2v5H4v-5h2z" />
+            <path data-foot="left" fill="#231e30" d="M5 22h4v4H5z" />
+            <path data-foot="right" fill="#231e30" d="M11 22h4v4h-4z" />
+          </>
+        ) : <path fill="#231e30" d="M6 16h9v2h2v5h-2v3h-4v-3H9v3H5v-3H4v-5h2z" />}
         <path fill="#5d5b76" d="M7 21h7v3h-2v-2H9v2H7z" />
         <path fill={shirt} d="M7 16h7v2h2v3h-2v1H7v-2H5v-2h2z" />
         <path fill="#fff" opacity=".5" d="M7 17h2v1H7zm-2 1h1v2H5z" />

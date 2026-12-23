@@ -1,0 +1,86 @@
+import { OfficeAvatar } from "./office-avatar";
+import styles from "./office-parking.module.css";
+
+const cars = [
+  { bay: 3, paint: "#2776b5", highlight: "#65bcf2" },
+  { bay: 1, paint: "#bc4342", highlight: "#ff8271" },
+  { bay: 0, paint: "#acbaca", highlight: "#f9fafc" },
+];
+
+function ParkedCar({ bay, paint, highlight }: (typeof cars)[number]) {
+  const u = 34 + bay * 117;
+  return (
+    <g transform={`translate(${900 + u + 93} ${932 + (93 - u) * 0.54})`} stroke="#25243a" strokeWidth="3" strokeLinejoin="round">
+      <path fill="#15182a" opacity=".46" d="M-6 6 68-34 208 40 135 81Z" />
+      <path fill={paint} d="M0-26 72-65 204 6V30l-72 39L0-2Z" />
+      <path fill={highlight} d="M0-26 72-65 204 6l-72 39Z" />
+      <path fill={paint} d="M12-20 31-44 99-80l20 10 34 44 18 14-68 37Z" />
+      <path fill="#253850" d="M21-20 33-38 74-16 94 19Z" />
+      <path stroke={paint} strokeWidth="5" d="M48-31v28" />
+      <path fill={highlight} d="M31-44 99-80l47 25-68 37Z" />
+      <path fill="#29425a" d="M78-18 146-55 171-12 103 25Z" />
+      <path fill="#7fb5c8" stroke="none" d="M84-17 145-50l5 9-61 33Zm17 24 58-32 3 6-58 32Z" />
+      <path fill="#dfecfa" opacity=".7" stroke="none" d="M40-44 99-75l8 4-59 31Z" />
+      <path fill="#293047" d="M132 45 204 6v23l-72 40Z" />
+      <g transform="translate(132 45) skewY(-28.37)" stroke="none">
+        <path fill="#fff1a6" d="M4 3h16v8H4zm48 0h16v8H52Z" />
+        <path fill="#d5e4ea" d="M26 11h20v8H26ZM3 20h66v3H3Z" />
+      </g>
+      <g transform="skewY(28.37)">
+        <path stroke="none" fill="#ffcb67" d="M1-23h8v10H1zm120 0h8v8h-8Z" />
+        <path d="M8-7h112M61-36v26M67-23h9M29-23h9" fill="none" strokeWidth="2" />
+        {[25, 105].map(x => (
+          <g key={x}>
+            <ellipse cx={x} cy="-4" rx="13" ry="17" fill="#242032" />
+            <ellipse cx={x} cy="-4" rx="8" ry="11" fill="#bcc9d5" />
+            <ellipse cx={x} cy="-4" rx="2" ry="4" fill="#51536b" />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+}
+
+export function OfficeParking() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none">
+      <svg viewBox="0 0 1760 1160" shapeRendering="crispEdges"
+        className="absolute -z-10 left-0 top-0 h-auto w-[calc(100%*1760/1671)] drop-shadow-md">
+        <path fill="#504354" stroke="#403039" strokeWidth="3" d="M900 1064 1214 1102 1744 816v18l-530 286-314-40Z" />
+        <path fill="#ab8061" d="M900 1064 1214 1102v16l-314-40Z" />
+        <path fill="#666879" stroke="#e1bc92" strokeWidth="5" d="M900 932 1430 646 1744 816 1214 1102 900 1064Z" />
+        {/* 사무실 외벽에 평행한 인도, 주차면, 진입 차로 */}
+        <g transform="matrix(1 -.54 1 .54 900 932)">
+          <path fill="#dbb991" stroke="#91674f" strokeWidth="3" d="M0-10h530v73H0Z" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect key={i} x={i * 44 + 1} y="1" width="42" height="56" fill={i % 2 ? "#ffe2b6" : "#f6d4a5"} />
+          ))}
+          <path fill="#54596a" d="M0 68h530v166H0Z" />
+          <path stroke="#fff4cf" strokeWidth="4" d="M14 75H482" />
+          {Array.from({ length: 5 }, (_, i) => (
+            <path key={i} stroke="#fff4cf" strokeWidth="4" d={`M${14 + i * 117} 73v157`} />
+          ))}
+          {Array.from({ length: 4 }, (_, i) => (
+            <path key={i} stroke="#ffbe45" strokeDasharray="15 9" strokeWidth="7" d={`M${38 + i * 117} 84h66`} />
+          ))}
+          <path stroke="#ffe3a0" strokeWidth="4" strokeDasharray="25 16" d="M0 273h530" />
+          <path fill="#fff4cf" d="M430 286h42v-7l20 12-20 12v-7h-42ZM492 250h-42v-7l-20 12 20 12v-7h42Z" />
+          <path stroke="#ffedc6" strokeWidth="5" strokeDasharray="10 5" d="M503 74v150m10-150v150m10-150v150" />
+        </g>
+        {cars.map(car => <ParkedCar key={car.bay} {...car} />)}
+        <g transform="translate(953 1046)">
+          <ellipse rx="20" ry="7" fill="#383543" />
+          <path fill="#c8d6dd" stroke="#333047" strokeWidth="3" d="M-4 0v-62h8V0Z" />
+          <rect x="-27" y="-100" width="54" height="54" rx="5" fill="#2166a5" stroke="#fff9e7" strokeWidth="4" />
+          <path fill="#fff9e7" fillRule="evenodd" d="M-12-89H8v4h5v16H8v4H-4v9h-8ZM-4-82v10h9v-10Z" />
+        </g>
+      </svg>
+      <div className={styles.walker}>
+        <OfficeAvatar walking hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
+      </div>
+      <div className={`${styles.walker} ${styles.returning}`}>
+        <OfficeAvatar walking hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip={false} />
+      </div>
+    </div>
+  );
+}

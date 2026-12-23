@@ -9,6 +9,7 @@ import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { LangUtilities } from "./office-popover";
 import { ToolLoft } from "./tool-loft";
+import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
 import { OfficeViewport } from "./office-viewport";
 import { OfficeMotion } from "./office-life";
@@ -119,6 +120,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               ))}
             </svg>
           )}
+          {!demo && <OfficeParking />}
           {!demo && <GardenDetails />}
           {!demo && <ToolLoft />}
           <ul>
