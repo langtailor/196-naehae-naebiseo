@@ -39,15 +39,6 @@ export function ToolLoft() {
       <svg aria-hidden="true" viewBox="0 0 1671 941" shapeRendering="crispEdges"
         className="pointer-events-none absolute inset-0 -z-10 size-full overflow-visible">
         <g transform={`translate(${loftX} ${loftY}) scale(1 ${2 * slope}) translate(0 -174)`}>
-          {/* 우측 끝을 1층 모서리에 연결하는 창과 기둥 */}
-          <g transform="translate(490 419) skewY(-26.565)">
-            <path fill="#80c8d4" stroke="#a87252" strokeWidth="4" d="M0 0h200v146H0Z" />
-            <path fill="#c3f5f5" d="M10 85 62 12h15L10 108Zm128 35 50-70v21l-35 49Z" />
-            {[0, 94, 188].map(x => (
-              <rect key={x} x={x} width="12" height="146" fill="#ffdfbd" stroke="#c69675" strokeWidth="2" />
-            ))}
-            <path fill="#ac714b" d="M0 140h200v7H0z" />
-          </g>
           <path fill="#965334" stroke="#683d2d" strokeWidth="3" d="M0 174 690 319v16l-200 100L0 190Z" />
           <path fill="#d6915e" d="M0 174l490 245v14L0 188Z" />
           <path fill="#fff0cd" stroke="#c27b50" strokeWidth="3" d="M0 174 200 74l490 245-200 100Z" />
