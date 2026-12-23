@@ -7,6 +7,7 @@ import { ArrowUpRight, Mail, Sparkles, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
+import { LangUtilities } from "./office-popover";
 import { ToolLoft } from "./tool-loft";
 import { GardenDeck, GardenDetails } from "./office-garden";
 import { OfficeViewport } from "./office-viewport";
@@ -63,19 +64,28 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         </div>
       )}
       <OfficeViewport demo={demo}>
-        {/* 캐릭터 좌표는 원본 941 높이에 두고, 정원이 늘어난 219px만 아래에 확보한다. */}
-        <div className={`min-w-[840px] [container-type:inline-size] ${demo ? "" : "mx-auto lg:max-w-[calc((100svh-12rem)*1671/1160)] after:block after:pt-[calc(100%*219/1671)]"}`}>
-          <div className="relative isolate">
+        {/* 원본 도면 좌표를 유지하고 복층 위 64px, 우측 89px, 정원 아래 219px을 확보한다. */}
+        <div className={`${demo ? "min-w-[840px]" : "mx-auto min-w-[885px] lg:max-w-[calc((100svh-12rem)*1760/1224)] before:block before:pt-[calc(100%*64/1760)] after:block after:pt-[calc(100%*219/1760)]"}`}>
+          <div className={`relative isolate [container-type:inline-size] ${demo ? "" : "w-[calc(100%*1671/1760)]"}`}>
           {!demo && <GardenDeck />}
           <Image src={office}
-            alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
+            alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "중앙에 LangBrain? 로고가 새겨진 도트 사무실"}
             priority unoptimized className="block h-auto w-full drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]" />
           {demo && (
             <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
               className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
           )}
-          {demo && (
-            <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
+          <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="pointer-events-none absolute inset-0 size-full">
+              {!demo && (
+                <>
+                  {/* 두 도면의 좌표가 같아 회의실 부분만 원목 바닥으로 덮는다. */}
+                  <filter id="office-floor-blend"><feGaussianBlur stdDeviation="5" /></filter>
+                  <mask id="office-crest">
+                    <path fill="white" filter="url(#office-floor-blend)" d="M730 353H940L971 394 1050 436V511L890 606H780L620 511V436L700 394Z" />
+                  </mask>
+                  <image href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-crest)" />
+                </>
+              )}
               {/* LangBrain? — pixel lettering aligned with the floor crest. */}
               <g transform="translate(740 507) scale(3.4 3.1)" fill="#99560e" fillRule="evenodd" pointerEvents="none">
                 <path d="M0 0h1.3v5.8H5V7H0Z" />
@@ -89,6 +99,10 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 <path transform="translate(45)" d="M0 2h4v1h1v4H3.8V3.2H1.2V7H0Z" />
                 <path transform="translate(51)" fill="#09665e" d="M1 0h4v1h1v2H5v1H3.6v1H2V3h1.4V2h1V1.3H1.5V2H0V1h1Zm1 6h1.6v1.5H2Z" />
               </g>
+          </svg>
+          {!demo && <LangUtilities />}
+          {demo && (
+            <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
               {/* Neural network display on the angled whiteboard. */}
               <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
                 <rect width="76" height="54" rx="2" fill="#102f46" />
