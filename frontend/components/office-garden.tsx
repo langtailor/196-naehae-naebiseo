@@ -28,18 +28,22 @@ function Lantern({ x, y }: { x: number; y: number }) {
 
 export function GardenDeck() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 1671 941" shapeRendering="crispEdges"
-      className="pointer-events-none absolute inset-0 size-full drop-shadow-md">
+    <svg aria-hidden="true" viewBox="0 0 1671 1160" shapeRendering="crispEdges"
+      className="pointer-events-none absolute left-0 top-0 h-auto w-full drop-shadow-md">
       {/* 원본 사무실 아래로 뒷변을 살짝 겹쳐 바닥 사이에 틈이 생기지 않게 한다. */}
-      <path fill="#9b5737" stroke="#744129" strokeWidth="3" d="M20 691v18l400 216 160-87v-17Z" />
-      <path fill="#d38c55" d="M20 691v16l400 216v-16Z" />
+      <path fill="#9b5737" stroke="#744129" strokeWidth="3" d="M20 691v18l800 432 80-43v-18Z" />
+      <path fill="#d38c55" d="M20 691v16l800 432v-16Z" />
+      <path fill="#ffdeb0" stroke="#ae7045" strokeWidth="3" d="M180 605 900 927v153l-80 43L20 691Z" />
+      <path fill="#a5bd57" stroke="#778943" strokeWidth="3" d="M180 613 893 933v143l-73 39L34 691Z" />
       <g transform="matrix(1 .54 -1 .54 180 605)">
-        <rect width="400" height="160" fill="#ffdeb0" stroke="#ae7045" strokeWidth="3" />
-        <rect x="7" y="7" width="386" height="146" fill="#a5bd57" stroke="#778943" strokeWidth="3" />
-        <path fill="#6a943e" d="M10 12h300v32H10zm0 101h294v37H10z" />
-        <path fill="#c19b72" d="M320 0h72v160h-72zM60 56h260v48H60z" />
-        {Array.from({ length: 7 }, (_, i) => (
-          <rect key={i} x={62 + i * 37} y="58" width="34" height="44" rx="4" fill={i % 2 ? "#ffe5bf" : "#f5d3a5"} />
+        <path fill="#6a943e" d="M10 12h300v32H10zm0 101h294v37H10zm402 0h350v37H412Z" />
+        <path fill="#c19b72" d="M320 0h72v160h-72zM60 56h629v48H60z" />
+        {[[62, 7], [394, 8]].map(([start, count]) => (
+          <g key={start}>
+            {Array.from({ length: count }, (_, i) => (
+              <rect key={i} x={start + i * 37} y="58" width="34" height="44" rx="4" fill={i % 2 ? "#ffe5bf" : "#f5d3a5"} />
+            ))}
+          </g>
         ))}
         {Array.from({ length: 6 }, (_, i) => (
           <rect key={i} x="322" y={2 + i * 27} width="68" height="24" fill="#ffe4b9" />
@@ -51,8 +55,8 @@ export function GardenDeck() {
 
 export function GardenDetails() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 1671 941" shapeRendering="crispEdges"
-      className="pointer-events-none absolute inset-0 size-full">
+    <svg aria-hidden="true" viewBox="0 0 1671 1160" shapeRendering="crispEdges"
+      className="pointer-events-none absolute left-0 top-0 h-auto w-full">
       <g transform="matrix(1 .54 -1 .54 159 617)">
         {/* 나무 벤치 */}
         <rect x="134" y="18" width="102" height="31" fill="#3b4228" opacity=".5" />
@@ -73,12 +77,17 @@ export function GardenDetails() {
       ))}
       <GardenTree x={123} y={710} />
       <GardenTree x={225} y={688} scale={0.61} />
-      {Array.from({ length: 13 }, (_, i) => (
-        <g key={i} transform={`translate(${72 + i * 20} ${705 + i * 10.8})`}>
-          <path fill="#42652c" d="M-14 0v-11h6v-7H6v6h8V1H6v4H-7V0Z" />
-          <path fill="#92c54b" d="M-11-11h9v8h-6v-4h-3zm17 2h6v6H6z" />
-          <path fill={["#fff0bf","#fb8492","#ffbc42"][i % 3]} d="M-6-14v-6h4v-4h6v4h4v6H4v4h-6v-4Z" />
-          <path fill="#fcdd63" d="M-1-19h5v5h-5z" />
+      <GardenTree x={845} y={1030} scale={0.82} />
+      {[[0, 13], [390, 17]].map(([offset, count]) => (
+        <g key={offset} transform={`translate(${offset} ${offset * 0.54})`}>
+          {Array.from({ length: count }, (_, i) => (
+            <g key={i} transform={`translate(${72 + i * 20} ${705 + i * 10.8})`}>
+              <path fill="#42652c" d="M-14 0v-11h6v-7H6v6h8V1H6v4H-7V0Z" />
+              <path fill="#92c54b" d="M-11-11h9v8h-6v-4h-3zm17 2h6v6H6z" />
+              <path fill={["#fff0bf","#fb8492","#ffbc42"][i % 3]} d="M-6-14v-6h4v-4h6v4h4v6H4v4h-6v-4Z" />
+              <path fill="#fcdd63" d="M-1-19h5v5h-5z" />
+            </g>
+          ))}
         </g>
       ))}
       <Lantern x={335} y={851} />

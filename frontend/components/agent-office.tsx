@@ -63,8 +63,9 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
         </div>
       )}
       <OfficeViewport demo={demo}>
-        {/* 데스크톱에서 상단 메뉴와 제목, 그림자 여백을 뺀 높이에 원본 비율로 맞춘다. */}
-        <div className={`relative isolate min-w-[840px] [container-type:inline-size] ${demo ? "" : "mx-auto lg:max-w-[calc((100svh-12rem)*1671/941)]"}`}>
+        {/* 캐릭터 좌표는 원본 941 높이에 두고, 정원이 늘어난 219px만 아래에 확보한다. */}
+        <div className={`min-w-[840px] [container-type:inline-size] ${demo ? "" : "mx-auto lg:max-w-[calc((100svh-12rem)*1671/1160)] after:block after:pt-[calc(100%*219/1671)]"}`}>
+          <div className="relative isolate">
           {!demo && <GardenDeck />}
           <Image src={office}
             alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "공용 회의실을 중심으로 각 공간이 이어지는 도트 사무실"}
@@ -157,6 +158,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             })}
           </ul>
           {demo && <OfficeMotion />}
+          </div>
         </div>
       </OfficeViewport>
       {demo && (
