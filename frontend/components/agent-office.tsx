@@ -26,7 +26,7 @@ const adminAgents = [
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
-  { name: "게이머", room: "미니게임", x: 551, y: 683, hair: "#403754", shirt: "#6952bd", style: "short", accessory: "headset" },
+  { name: "게이머", room: "게임개발실", x: 551, y: 683, hair: "#403754", shirt: "#6952bd", style: "short", accessory: "headset" },
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
   { name: "페르소나", room: "페르소나 관리", x: 209, y: 536, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses" },
   { name: "메일관리자", room: "메일 관리", x: 1322, y: 502, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
@@ -47,6 +47,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
   const agents = demo ? familySeats : adminAgents;
   const mailHref = "/admin/mail";
   const personaHref = "/admin/persona";
+  const gameDevHref = "/admin/game-dev";
   return (
     <section aria-labelledby="agent-office-title">
       {demo ? (
@@ -134,7 +135,9 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               const photographer = !demo && agent.name === "사진작가";
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
-                : agent.name === "페르소나" ? personaHref : null;
+                : agent.name === "페르소나" ? personaHref
+                : !demo && agent.name === "게이머" ? gameDevHref
+                : null;
               const content = (
                 <>
                   {"workstation" in agent && (
