@@ -4,7 +4,8 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from backend.shared.auth.login.adapter.inbound.api.v1.router.login_router import current_user
-from ...use_cases import room
+from ...use_cases import agent_chat, room
+from ..outbound.gemini import generate_replies
 from ..outbound.store import ClassroomStore
 
 router = APIRouter(prefix="/classroom", tags=["classroom"])
@@ -60,6 +61,37 @@ class Room(BaseModel):
     chats: dict[str, list[Message]]
 
 
+class AgentChatRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+
+
+class LoungeAgent(BaseModel):
+    name: str
+    role: str
+
+
+class AgentMessage(BaseModel):
+    sender: Literal["user", "agent"]
+    name: str
+    text: str
+    time: int
+
+
+class AgentChat(BaseModel):
+    agents: list[LoungeAgent]
+    messages: list[AgentMessage]
+
+
 @router.post("/room", response_model=Room | None, response_model_exclude_unset=True)
 def classroom(action: Action, actor=Depends(current_user), store=Depends(ClassroomStore)):
     return room.interact(store, actor, action)
+
+
+@router.get("/agents", response_model=AgentChat)
+def agent_history(actor=Depends(current_user), store=Depends(ClassroomStore)):
+    return agent_chat.history(store, actor)
+
+
+@router.post("/agents/chat", response_model=AgentChat)
+def agent_message(data: AgentChatRequest, actor=Depends(current_user), store=Depends(ClassroomStore)):
+    return agent_chat.send(store, actor, data.text, generate_replies)

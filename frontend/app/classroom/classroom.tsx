@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { api, ApiError } from "@/lib/api";
 import { Floor, type Member, colors, labels } from "./floor";
+import { AgentChat } from "./agent-chat";
 
 type Room = {
   admin: boolean;
@@ -66,6 +67,7 @@ function Target({ members }: { members: Member[] }) {
 export function Classroom({ admin }: { admin: boolean }) {
   const [room, setRoom] = useState<Room | null>(null);
   const [panel, setPanel] = useState<Panel | null>(null);
+  const [meetingTab, setMeetingTab] = useState<"invite" | "agents">("invite");
   const [selected, setSelected] = useState("");
   const [team, setTeam] = useState("team:1");
   const [message, setMessage] = useState("");
@@ -128,13 +130,15 @@ export function Classroom({ admin }: { admin: boolean }) {
   const current = room?.roster.find((m) => m.id === selected);
   const channel = admin ? team : "team:" + self?.team;
   const online = room?.roster.filter((m) => m.status !== "offline").length;
-  const open = (p: Panel | null) => {
+  const open = (p: Panel | null, tab: "invite" | "agents" = "invite") => {
     setMessage("");
+    setMeetingTab(tab);
     setPanel(p);
   };
   const enter = async (target: string) => {
+    // 강의실 바닥의 중앙 회의실을 누르면 에이전트 채팅 탭을 먼저 보여 준다.
     if (target === "meeting") {
-      open("회의실");
+      open("회의실", "agents");
       return;
     }
     if (await update("move", { target })) open(null);
@@ -245,7 +249,9 @@ export function Classroom({ admin }: { admin: boolean }) {
                 <DialogTitle>{panel}</DialogTitle>
                 <DialogDescription>
                   {panel === "회의실"
-                    ? "강사가 초대한 구성원만 참가할 수 있습니다."
+                    ? meetingTab === "agents"
+                      ? "라운지 에이전트들과 나누는 대화는 나에게만 보입니다."
+                      : "강사가 초대한 구성원만 참가할 수 있습니다."
                     : panel === "팀 채팅"
                       ? "소속 팀과 강사에게만 표시됩니다."
                       : panel === "강의 관리"
@@ -318,6 +324,31 @@ export function Classroom({ admin }: { admin: boolean }) {
                 </>
               )}
               {panel === "회의실" && (
+                <div role="tablist" aria-label="회의실 메뉴" className="flex gap-2">
+                  {(
+                    [
+                      ["invite", "회의 초대"],
+                      ["agents", "에이전트 채팅"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <Button
+                      key={value}
+                      role="tab"
+                      aria-selected={meetingTab === value}
+                      variant={meetingTab === value ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => {
+                        setMessage("");
+                        setMeetingTab(value);
+                      }}
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+              {panel === "회의실" && meetingTab === "agents" && <AgentChat />}
+              {panel === "회의실" && meetingTab === "invite" && (
                 <>
                   {admin && (
                     <form
