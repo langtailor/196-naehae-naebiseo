@@ -50,7 +50,7 @@ class GoogleLoginTest(unittest.TestCase):
 
     def test_admin(self):
         response = self.client.get("/auth/google/callback?code=example")
-        self.assertEqual(response.headers["location"], "/admin")
+        self.assertEqual(response.headers["location"], "/")
         self.assertEqual(self.client.get("/auth/me").json(), {"email": GOOGLE_ADMIN_EMAIL, "role": "admin"})
         self.assertEqual(self.client.get("/auth/session").json(), {"role": "admin"})
         self.user.email = "other@example.org"

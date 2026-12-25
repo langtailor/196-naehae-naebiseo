@@ -67,7 +67,7 @@ export function LoginForm({ error, notice }: { error?: string; notice?: string }
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    if (role) router.replace(role === "admin" ? "/admin" : "/classroom");
+    if (role) router.replace("/");
   }, [role, router]);
 
   if (role) return null;

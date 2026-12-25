@@ -108,7 +108,7 @@ def google_callback(request: Request, code: str | None = None):
         return failed
     except (LoginConfigError, LoginFailedError):
         return failed
-    response = RedirectResponse("/admin", status_code=302)
+    response = RedirectResponse("/", status_code=302)
     response.delete_cookie(CODE_VERIFIER_COOKIE)
     response.delete_cookie(access.COOKIE)
     response.set_cookie(ACCESS_TOKEN_COOKIE, access_token, max_age=expires_in, httponly=True,

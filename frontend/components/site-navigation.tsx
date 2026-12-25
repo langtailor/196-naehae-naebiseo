@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./site-navigation.module.css";
-import { LogOut, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { SeoulClock } from "./seoul-clock";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
@@ -73,17 +73,13 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
           </span>
         </Link>
         <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
-          <Link href={!loggedIn ? "/login" : role === "admin" ? "/admin" : "/classroom"}>
-            {!loggedIn ? "로그인" : role === "admin" ? "관리자" : "강의실"}
-          </Link>
+          {loggedIn ? (
+            <button type="button" onClick={logout}>로그아웃</button>
+          ) : (
+            <Link href="/login">로그인</Link>
+          )}
         </Button>
         <SeoulClock />
-        {loggedIn && (
-          <Button type="button" variant="ghost" size="icon" className="size-[38px]"
-            aria-label="로그아웃" title="로그아웃" onClick={logout}>
-            <LogOut aria-hidden="true" />
-          </Button>
-        )}
         <Button
           type="button"
           variant="outline"

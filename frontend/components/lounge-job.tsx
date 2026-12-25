@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { ArrowRight, ArrowUpRight, LockKeyhole, LockKeyholeOpen } from "lucide-react";
 import { jobs, brandLink, type Job, type JobTitle } from "@/lib/lounge-roles";
 import type { Session } from "@/lib/store";
 import { OfficePopover, ToolGroups } from "./office-popover";
@@ -24,6 +24,7 @@ export function JobMarker({ title, children, className, style, placement = "belo
   const context = useContext(JobContext);
   if (!context) return null;
   const job: Job = jobs[title];
+  const AccessIcon = locked(job.action, context.role) ? LockKeyhole : LockKeyholeOpen;
   const position = {
     above: "absolute bottom-full", below: "absolute top-full",
     right: "absolute bottom-full left-3/4", side: "absolute left-full ml-1 translate-y-[0.8cqw]",
@@ -41,7 +42,7 @@ export function JobMarker({ title, children, className, style, placement = "belo
         {placement !== "inline" && <span className="size-1.5 rounded-full bg-emerald-400" />}
         <span>
           {title}
-          {locked(job.action, context.role) && <LockKeyhole size={11} className="ml-1 inline-block align-middle" />}
+          {job.action && "access" in job.action && <AccessIcon size={11} className="ml-1 inline-block align-middle" />}
           <ArrowUpRight aria-hidden="true" className="ml-0.5 inline-block size-[1.1em] align-middle" />
         </span>
       </span>
