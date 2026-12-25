@@ -62,7 +62,7 @@ export const jobs = {
   Developer: {
     ko: "소프트웨어 개발자",
     description: "프로그램을 설계하고 코드를 작성해 문제를 해결합니다. 개발 지식 검색에서 강의 영상과 예제 코드를 찾아보세요.",
-    family: [["LangTailor", "AI 제품 개발과 교육"], ["LangCook", "재사용할 개발 레시피"]],
+    family: [["LangTailor", "AI 제품 개발과 교육"]],
     groups: [["코드와 질문", [github, ["Stack Overflow", "https://stackoverflow.com/", CodeXml]]], ["공식 문서", [mdn, python]]],
     action: { label: "개발 지식 검색", menu: "development-search" },
   },
