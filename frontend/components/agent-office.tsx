@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, Upload, X } from "lucide-react";
+import { ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
@@ -11,6 +11,8 @@ import { LangUtilities, SocialShortcuts } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
+import { useAppStore } from "@/lib/store";
+import { LoungeHeader } from "./lounge";
 import { OfficeViewport } from "./office-viewport";
 import { DeveloperAndroid, OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
@@ -36,7 +38,8 @@ const adminAgents = [
 
 type OfficeSeat = (typeof familySeats)[number] | Extract<(typeof adminAgents)[number], { role: string }>;
 
-export function AgentOffice({ demo = false }: { demo?: boolean }) {
+export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; lounge?: boolean }) {
+  const role = useAppStore(state => state.role);
   const office = demo ? familyOffice : adminOffice;
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<OfficeSeat>(familySeats[0]);
@@ -49,8 +52,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
   const mailHref = "/admin/mail";
   const gameDevHref = "/admin/game-dev";
   return (
-    <section aria-labelledby="agent-office-title">
-      {demo ? (
+    <section aria-labelledby="agent-office-title" className="relative">
+      {lounge ? <LoungeHeader role={role} /> : demo ? (
         <h1 id="agent-office-title" className="sr-only">랭패밀리 사무실</h1>
       ) : (
         <div className="mb-3 flex flex-wrap items-center gap-3">
@@ -138,6 +141,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 : agent.name === "메일관리자" ? mailHref
                 : !demo && agent.name === cookSeat.name ? gameDevHref
                 : null;
+              const privateTask = href === mailHref || href === gameDevHref || agent.name === secretarySeat.name;
+              const blocked = lounge && (classroom ? !role : privateTask && role !== "admin");
               const content = (
                 <>
                   {"workstation" in agent && (
@@ -151,7 +156,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                   <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
                     {label}
-                    {href && !classroom && <ArrowUpRight size={13} />}
+                    {blocked ? <LockKeyhole size={11} /> : href && !classroom && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && !classroom && !photographer && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
@@ -165,7 +170,13 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                 <li key={agent.name}
                   className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
                   style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
-                  {href ? (
+                  {blocked ? (
+                    <button type="button" aria-label={label} aria-haspopup="dialog"
+                      popoverTarget={role ? "lounge-admin" : "lounge-login"}
+                      className={marker + " cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-emerald-800"}>
+                      {content}
+                    </button>
+                  ) : href ? (
                     <Link href={href} aria-label={classroom ? label + " · 강의실 이동" : agent.name}
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}

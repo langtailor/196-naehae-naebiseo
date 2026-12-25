@@ -7,6 +7,7 @@ export const devTools = [
 
 export const infraTools = [
   ["Docker", "https://www.docker.com/", "docker.svg"],
+  ["Docker Hub", "https://hub.docker.com/", "docker.svg"],
   ["Kubernetes", "https://kubernetes.io/", "kubernetes.svg"],
   ["AWS", "https://aws.amazon.com/", "aws.svg"],
 ] as const;

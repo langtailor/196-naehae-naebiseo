@@ -78,11 +78,11 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
             <small className="text-muted-foreground">{slogan}</small>
           </span>
         </Link>
-        {loggedIn && (
-          <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
-            <Link href={role === "admin" ? "/admin" : "/classroom"}>{role === "admin" ? "관리자" : "강의실"}</Link>
-          </Button>
-        )}
+        <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
+          <Link href={!loggedIn ? "/login" : role === "admin" ? "/admin" : "/classroom"}>
+            {!loggedIn ? "로그인" : role === "admin" ? "관리자" : "강의실"}
+          </Link>
+        </Button>
         <SeoulClock />
         <Popover>
           <PopoverTrigger asChild>
