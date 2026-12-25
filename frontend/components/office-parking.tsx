@@ -1,54 +1,52 @@
-import Image from "next/image";
-import { claude } from "@/lib/ai-tools";
+import { chatGPT, claude, gemini } from "@/lib/ai-tools";
 import { OfficeAvatar } from "./office-avatar";
 
 const cars = [
-  { bay: 3, paint: "#2776b5", highlight: "#65bcf2" },
-  { bay: 1, paint: "#bc4342", highlight: "#ff8271" },
-  { bay: 0, paint: "#acbaca", highlight: "#f9fafc" },
+  { bay: 3, service: chatGPT, roof: "#c1edff", paint: "#2776b5", highlight: "#65bcf2" },
+  { bay: 1, service: gemini, roof: "#fffdf6", paint: "#bc4342", highlight: "#ff8271" },
+  { bay: 0, service: claude, roof: "#fffdf6", paint: "#acbaca", highlight: "#f9fafc" },
 ];
 
-function carPosition(bay: number) {
+function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[number]) {
   const u = 34 + bay * 117;
-  return { x: 900 + u + 93, y: 932 + (93 - u) * 0.54 };
-}
-
-function ParkedCar({ bay, paint, highlight }: (typeof cars)[number]) {
-  const { x, y } = carPosition(bay);
+  const [name, href, icon] = service;
   return (
-    <g transform={`translate(${x} ${y})`} stroke="#25243a" strokeWidth="3" strokeLinejoin="round">
-      <path fill="#15182a" opacity=".46" d="M-6 6 68-34 208 40 135 81Z" />
-      <path fill={paint} d="M0-26 72-65 204 6V30l-72 39L0-2Z" />
-      <path fill={highlight} d="M0-26 72-65 204 6l-72 39Z" />
-      <path fill={paint} d="M12-20 31-44 99-80l20 10 34 44 18 14-68 37Z" />
-      <path fill="#253850" d="M21-20 33-38 74-16 94 19Z" />
-      <path stroke={paint} strokeWidth="5" d="M48-31v28" />
-      <path fill={highlight} d="M31-44 99-80l47 25-68 37Z" />
-      <path fill="#29425a" d="M78-18 146-55 171-12 103 25Z" />
-      <path fill="#7fb5c8" stroke="none" d="M84-17 145-50l5 9-61 33Zm17 24 58-32 3 6-58 32Z" />
-      <path fill="#dfecfa" opacity=".7" stroke="none" d="M40-44 99-75l8 4-59 31Z" />
-      <path fill="#293047" d="M132 45 204 6v23l-72 40Z" />
-      <g transform="translate(132 45) skewY(-28.37)" stroke="none">
-        <path fill="#fff1a6" d="M4 3h16v8H4zm48 0h16v8H52Z" />
-        <path fill="#d5e4ea" d="M26 11h20v8H26ZM3 20h66v3H3Z" />
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name + " 바로가기 (새 탭)"}
+      className="pointer-events-auto cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-amber-300">
+      <title>{name} 바로가기</title>
+      <g transform={`translate(${900 + u + 93} ${932 + (93 - u) * 0.54})`} stroke="#25243a" strokeWidth="3" strokeLinejoin="round">
+        <path fill="#15182a" opacity=".46" pointerEvents="none" d="M-6 6 68-34 208 40 135 81Z" />
+        <path fill={paint} d="M0-26 72-65 204 6V30l-72 39L0-2Z" />
+        <path fill={highlight} d="M0-26 72-65 204 6l-72 39Z" />
+        <path fill={paint} d="M12-20 31-44 99-80l20 10 34 44 18 14-68 37Z" />
+        <path fill="#253850" d="M21-20 33-38 74-16 94 19Z" />
+        <path stroke={paint} strokeWidth="5" d="M48-31v28" />
+        <path fill={roof} d="M31-44 99-80l47 25-68 37Z" />
+        <path fill="#29425a" d="M78-18 146-55 171-12 103 25Z" />
+        <path fill="#7fb5c8" stroke="none" d="M84-17 145-50l5 9-61 33Zm17 24 58-32 3 6-58 32Z" />
+        <image href={`/footer/${icon}`} transform="translate(58.5 -67) scale(1 .6)" width="60" height="60" />
+        <path fill="#293047" d="M132 45 204 6v23l-72 40Z" />
+        <g transform="translate(132 45) skewY(-28.37)" stroke="none">
+          <path fill="#fff1a6" d="M4 3h16v8H4zm48 0h16v8H52Z" />
+          <path fill="#d5e4ea" d="M26 11h20v8H26ZM3 20h66v3H3Z" />
+        </g>
+        <g transform="skewY(28.37)">
+          <path stroke="none" fill="#ffcb67" d="M1-23h8v10H1zm120 0h8v8h-8Z" />
+          <path d="M8-7h112M61-36v26M67-23h9M29-23h9" fill="none" strokeWidth="2" />
+          {[25, 105].map(x => (
+            <g key={x}>
+              <ellipse cx={x} cy="-4" rx="13" ry="17" fill="#242032" />
+              <ellipse cx={x} cy="-4" rx="8" ry="11" fill="#bcc9d5" />
+              <ellipse cx={x} cy="-4" rx="2" ry="4" fill="#51536b" />
+            </g>
+          ))}
+        </g>
       </g>
-      <g transform="skewY(28.37)">
-        <path stroke="none" fill="#ffcb67" d="M1-23h8v10H1zm120 0h8v8h-8Z" />
-        <path d="M8-7h112M61-36v26M67-23h9M29-23h9" fill="none" strokeWidth="2" />
-        {[25, 105].map(x => (
-          <g key={x}>
-            <ellipse cx={x} cy="-4" rx="13" ry="17" fill="#242032" />
-            <ellipse cx={x} cy="-4" rx="8" ry="11" fill="#bcc9d5" />
-            <ellipse cx={x} cy="-4" rx="2" ry="4" fill="#51536b" />
-          </g>
-        ))}
-      </g>
-    </g>
+    </a>
   );
 }
 
 export function OfficeParking() {
-  const whiteCar = carPosition(0);
   return (
     <div className="pointer-events-none">
       <svg aria-hidden="true" viewBox="0 0 1760 1160" shapeRendering="crispEdges"
@@ -74,7 +72,6 @@ export function OfficeParking() {
           <path fill="#fff4cf" d="M430 286h42v-7l20 12-20 12v-7h-42ZM492 250h-42v-7l-20 12 20 12v-7h42Z" />
           <path stroke="#ffedc6" strokeWidth="5" strokeDasharray="10 5" d="M503 74v150m10-150v150m10-150v150" />
         </g>
-        {cars.map(car => <ParkedCar key={car.bay} {...car} />)}
         <g transform="translate(953 1046)">
           <ellipse rx="20" ry="7" fill="#383543" />
           <path fill="#c8d6dd" stroke="#333047" strokeWidth="3" d="M-4 0v-62h8V0Z" />
@@ -82,13 +79,10 @@ export function OfficeParking() {
           <path fill="#fff9e7" fillRule="evenodd" d="M-12-89H8v4h5v16H8v4H-4v9h-8ZM-4-82v10h9v-10Z" />
         </g>
       </svg>
-      <a href={claude[1]} target="_blank" rel="noopener noreferrer"
-        aria-label="Claude 바로가기 (새 탭)" title="Claude 바로가기"
-        style={{ left: (whiteCar.x + 88.5) / 1671 * 100 + "%", top: (whiteCar.y - 49) / 941 * 100 + "%" }}
-        className="group pointer-events-auto absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-orange-600">
-        <Image src={`/footer/${claude[2]}`} alt="" width={48} height={48} unoptimized
-          className="size-[3.5cqw] max-w-none scale-y-[0.54] transition-transform group-hover:scale-x-110 group-hover:scale-y-[0.59]" />
-      </a>
+      <svg viewBox="0 0 1760 1160" shapeRendering="crispEdges" aria-label="AI 서비스 바로가기"
+        className="absolute left-0 top-0 h-auto w-[calc(100%*1760/1671)]">
+        {cars.map(car => <ParkedCar key={car.bay} {...car} />)}
+      </svg>
       <div className="absolute bottom-[7%] left-[64%]">
         <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
       </div>

@@ -1,6 +1,6 @@
-const chatGPT = ["ChatGPT", "https://chatgpt.com/", "chatgpt.svg"] as const;
+export const chatGPT = ["ChatGPT", "https://chatgpt.com/", "chatgpt.svg"] as const;
 export const claude = ["Claude", "https://claude.ai/", "claude.svg"] as const;
-const gemini = ["Gemini", "https://gemini.google.com/", "gemini.svg"] as const;
+export const gemini = ["Gemini", "https://gemini.google.com/", "gemini.svg"] as const;
 const grok = ["Grok", "https://grok.com/", "grok.svg"] as const;
 const qwen = ["Qwen", "https://chat.qwen.ai/", "qwen.svg"] as const;
 
