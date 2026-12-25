@@ -58,6 +58,8 @@ const economy = ["경제 통계", [ecos, kosis]] as const;
 const classroom = { label: "강의실 입장", access: "classroom" } as const;
 export const projectAction = { label: "실습 프로젝트 보기", href: "https://www.naebiseo.com/projects" } as const;
 
+export const loungeUtilities: Job["family"] = [["Naebiseo", "내비서 에이전트 라운지"]];
+
 export const jobs = {
   Developer: {
     ko: "소프트웨어 개발자",
@@ -170,7 +172,7 @@ export const jobs = {
   },
   Students: {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
-    family: [["Naebiseo", "내비서 에이전트 라운지"]], groups: [], action: projectAction,
+    family: loungeUtilities, groups: [], action: projectAction,
   },
   "Team Members": {
     ko: "프로젝트 팀원", description: "서로의 작업을 공유하고 어려운 문제의 해결 방법을 함께 찾습니다.",

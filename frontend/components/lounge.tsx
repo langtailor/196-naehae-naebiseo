@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Session } from "@/lib/store";
+import { loungeUtilities } from "@/lib/lounge-roles";
+import { JobAction, JobUtilities } from "./lounge-job";
+import styles from "./office-life.module.css";
 import { OfficePopover } from "./office-popover";
 import hero from "@/public/logo/langkeep_education_hero.png";
 
@@ -19,11 +22,12 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
         <span className="flex items-center gap-1 group-hover:underline">내비서 소개 <ArrowRight size={14} /></span>
       </Link>
       {!role && (
-        <OfficePopover id="lounge-login" title="로그인이 필요합니다">
+        <OfficePopover id="lounge-login" title="로그인이 필요합니다" className={styles.job}>
           <div className="col-span-2 border-t border-dashed border-[#d5c5a4] pt-3">
             강의실은 수강생과 강사가 이용할 수 있어요. 메일 관리와 게임개발실은 강사 전용입니다.
-            <Link href="/login" className="mt-2 font-bold text-[#126852]">로그인하기 <ArrowRight size={16} /></Link>
           </div>
+          <JobUtilities family={loungeUtilities} />
+          <JobAction action={{ href: "/login", label: "로그인하기" }} role={role} />
         </OfficePopover>
       )}
       {role === "student" && (

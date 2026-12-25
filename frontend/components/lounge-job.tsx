@@ -60,7 +60,28 @@ export function JobMarker({ title, children, className, style, placement = "belo
   );
 }
 
-function JobAction({ action, role }: { action: NonNullable<Job["action"]>; role: Role }) {
+export function JobUtilities({ family }: { family: Job["family"] }) {
+  if (!family.length) return null;
+  return (
+    <section className="col-span-2">
+      <h3><i aria-hidden />랭 유틸리티</h3>
+      {family.map(([name, description]) => {
+        const { href, icon } = brandLink(name);
+        return (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
+            <Image src={icon} width={20} height={20} unoptimized alt="" />
+            <span className="flex flex-wrap items-center gap-x-2">
+              <strong>{name}</strong><span className="text-xs text-[#695744]">{description}</span>
+            </span>
+            <ArrowUpRight size={14} className="ml-auto shrink-0" />
+          </a>
+        );
+      })}
+    </section>
+  );
+}
+
+export function JobAction({ action, role }: { action: NonNullable<Job["action"]>; role: Role }) {
   const blocked = locked(action, role);
   const style = "col-span-2 flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#146651] px-3 font-semibold text-white";
   if ("menu" in action || blocked) {
@@ -91,23 +112,7 @@ export function LoungeJobs({ role, children }: { role: Role; children: ReactNode
           <p className="-mt-3 font-semibold text-[#126852]">{job.ko}</p>
           <p className="mt-2 break-keep leading-relaxed">{job.description}</p>
         </div>
-        {job.family.length > 0 && (
-          <section className="col-span-2">
-            <h3><i aria-hidden />랭 유틸리티</h3>
-            {job.family.map(([name, description]) => {
-              const { href, icon } = brandLink(name);
-              return (
-                <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
-                  <Image src={icon} width={20} height={20} unoptimized alt="" />
-                  <span className="flex flex-wrap items-center gap-x-2">
-                    <strong>{name}</strong><span className="text-xs text-[#695744]">{description}</span>
-                  </span>
-                  <ArrowUpRight size={14} className="ml-auto shrink-0" />
-                </a>
-              );
-            })}
-          </section>
-        )}
+        <JobUtilities family={job.family} />
         <ToolGroups groups={job.groups} />
         {job.action && <JobAction action={job.action} role={role} />}
       </OfficePopover>
