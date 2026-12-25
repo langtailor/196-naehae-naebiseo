@@ -1,0 +1,189 @@
+import {
+  BookOpen, Boxes, Camera, ChartLine, CodeXml, Database, Film, GitPullRequest,
+  ImageIcon, Landmark, Mail, Notebook, Package,
+  Send, Speech, Table2, Terminal, type LucideIcon,
+} from "lucide-react";
+import { aiCreation, aiDevelopment, chatGPT, claude, gemini, grok } from "./ai-tools";
+import { dbaMenu } from "./dba-tools";
+import { devTools, infraTools } from "./dev-tools";
+import { langFolder } from "./langfolder";
+import { socialLinks } from "./social-links";
+import { brainSeat, cookSeat, cutSeat, familySeats, keepSeat, quantSeat } from "@/components/family-office";
+
+export type ToolLink = readonly [string, string, string | LucideIcon, string?];
+export type ToolGroup = readonly [string, readonly ToolLink[]];
+
+const brands = {
+  Naebiseo: { href: "/", icon: "/logo/langtailor-logo.webp" },
+  LangTailor: familySeats[0],
+  LangCook: cookSeat,
+  LangCut: cutSeat,
+  LangKeep: keepSeat,
+  LangQuants: quantSeat,
+  LangBrain: brainSeat,
+};
+
+export type Job = {
+  ko: string;
+  description: string;
+  family: [keyof typeof brands, string][];
+  groups: readonly ToolGroup[];
+  action?: { label: string } & (
+    | { menu: string } | { href: string } | { access: "classroom" | "mail" }
+  );
+};
+
+export function brandLink(name: keyof typeof brands) {
+  const { href, icon } = brands[name];
+  return { href, icon };
+}
+
+const github = devTools[0];
+const huggingFace = aiDevelopment[0];
+const elevenLabs = aiCreation[0];
+const mdn = ["MDN", "https://developer.mozilla.org/ko/", CodeXml] as const;
+const python = ["Python", "https://docs.python.org/ko/3/", Terminal] as const;
+const markdown = ["Markdown Guide", "https://www.markdownguide.org/", BookOpen] as const;
+const review = ["GitHub 리뷰", "https://docs.github.com/en/pull-requests", GitPullRequest] as const;
+const photos = ["사진 자료", [
+  ["Unsplash", "https://unsplash.com/", Camera],
+  ["Pexels", "https://www.pexels.com/", ImageIcon],
+]] as const;
+const market = ["시장 데이터", [
+  ["TradingView", "https://www.tradingview.com/", ChartLine],
+  ["한국거래소", "https://data.krx.co.kr/", Landmark],
+]] as const;
+const [portal, kosis, , ecos] = dbaMenu.groups[1][1];
+const economy = ["경제 통계", [ecos, kosis]] as const;
+const classroom = { label: "강의실 입장", access: "classroom" } as const;
+const projects = { label: "실습 프로젝트 보기", menu: "lounge-projects" } as const;
+
+export const jobs = {
+  Developer: {
+    ko: "소프트웨어 개발자",
+    description: "프로그램을 설계하고 코드를 작성해 문제를 해결합니다. 개발 지식 검색에서 강의 영상과 예제 코드를 찾아보세요.",
+    family: [["LangTailor", "AI 제품 개발과 교육"], ["LangCook", "재사용할 개발 레시피"]],
+    groups: [["코드와 질문", [github, ["Stack Overflow", "https://stackoverflow.com/", CodeXml]]], ["공식 문서", [mdn, python]]],
+    action: { label: "개발 지식 검색", menu: "development-search" },
+  },
+  "Mail Administrator": {
+    ko: "메일 관리자",
+    description: "이메일 발송과 수신 상태를 관리합니다. 내비서에서는 강사가 메일 목록을 확인하고 새 메일을 작성할 수 있습니다.",
+    family: [["Naebiseo", "강사용 메일 관리"]],
+    groups: [["메일 서비스", [["Gmail", "https://mail.google.com/", Mail]]], ["발송 도구", [["Resend", "https://resend.com/", Send]]]],
+    action: { label: "메일 관리", access: "mail" },
+  },
+  Instructor: {
+    ko: "AI 강사",
+    description: "AI 활용 방법을 가르치고 수강생의 실습을 돕습니다. 강의실에 들어가 팀원과 프로젝트를 진행해 보세요.",
+    family: [["Naebiseo", "실시간 강의실과 팀 실습"], ["LangTailor", "AI 교육과 프로젝트 설계"]],
+    groups: [["개발 문서", [python, mdn]], ["학습 자료", [markdown, huggingFace]]],
+    action: classroom,
+  },
+  Reviewer: {
+    ko: "심사위원",
+    description: "프로젝트가 목표에 맞게 동작하는지 살펴보고 개선점을 제안합니다. 실습 예제를 골라 코드와 결과를 비교해 보세요.",
+    family: [["Naebiseo", "실습 프로젝트 모음"]],
+    groups: [["프로젝트", [github]], ["코드 검토", [review]]],
+    action: projects,
+  },
+  "Film Photographer": {
+    ko: "필름 사진작가",
+    description: "빛과 구도를 조절해 사진을 찍고 색감을 다듬습니다. 사진 자료와 이미지 모델을 살펴보세요.",
+    family: [["LangCut", "사진을 활용한 영상 제작"]],
+    groups: [photos, ["이미지 도구", [huggingFace, aiCreation[1]]]],
+  },
+  Announcer: {
+    ko: "아나운서",
+    description: "대본을 다듬고 내용에 맞는 목소리와 속도로 내레이션을 녹음합니다. 글을 음성으로 바꾸는 도구를 비교해 보세요.",
+    family: [["LangCut", "영상 내레이션과 자막"]],
+    groups: [["음성 제작", [elevenLabs]], ["음성 합성", [["Google TTS", "https://cloud.google.com/text-to-speech", Speech]]]],
+  },
+  "Record Manager": {
+    ko: "기록관리자",
+    description: "메모와 문서에 제목과 분류를 붙여 다시 찾기 쉽게 정리합니다. 마크다운으로 노트를 작성하는 법을 알아보세요.",
+    family: [["LangKeep", "마크다운 노트와 개인 기록"]],
+    groups: [["작성 방법", [markdown]], ["노트 도구", [["Obsidian", "https://obsidian.md/", Notebook], ["Notion", "https://www.notion.com/", BookOpen]]]],
+  },
+  DBA: {
+    ko: "데이터베이스 관리자",
+    description: "데이터를 저장할 표를 설계하고 접근 권한과 백업을 관리합니다. 공개 데이터를 골라 조회 연습에 활용해 보세요.",
+    family: [["LangCook", "데이터베이스 개발 레시피"]],
+    groups: dbaMenu.groups,
+  },
+  "Quant Trader": {
+    ko: "퀀트 트레이더",
+    description: "가격과 거래량을 분석하고 정해진 규칙으로 매매하는 전략을 연구합니다. 시장 데이터와 경제 지표를 비교해 보세요.",
+    family: [["LangQuants", "금융 데이터 분석과 자동매매 연구"]],
+    groups: [market, economy],
+  },
+  "Data Engineer": {
+    ko: "데이터 엔지니어",
+    description: "문서와 표에서 필요한 값을 추출하고 오류를 정리해 AI가 읽기 좋은 마크다운이나 CSV로 바꿉니다. 여기서는 파일을 업로드할 수 있습니다.",
+    family: [["LangKeep", "변환한 자료의 기록과 지식 관리"]],
+    groups: [["개발 도구", [["pandas", "https://pandas.pydata.org/", Table2], huggingFace]], ["데이터셋", [["Kaggle", "https://www.kaggle.com/", Database], portal]]],
+    action: { label: "파일 업로드", href: langFolder.uploadHref },
+  },
+  "Video Creator": {
+    ko: "영상 제작자",
+    description: "장면을 기획하고 영상에 목소리와 자막을 더합니다. 이미지 생성부터 영상 편집까지 필요한 도구를 찾아보세요.",
+    family: [["LangCut", "AI 영상과 숏폼 제작"]],
+    groups: [["생성 도구", [["ComfyUI", "https://www.comfy.org/", Boxes], huggingFace]], ["편집과 음성", [["FFmpeg", "https://ffmpeg.org/", Film], elevenLabs]]],
+  },
+  DevOps: {
+    ko: "데브옵스 엔지니어",
+    description: "서버를 관리하고 프로그램이 같은 환경에서 실행되도록 준비합니다. 코드 변경부터 배포까지 자동화하는 도구를 살펴보세요.",
+    family: [["LangCook", "서버와 배포 설정 레시피"]],
+    groups: [["개발 도구", [...devTools, ["GitHub Actions", "https://github.com/features/actions", "github.svg"]]], ["인프라", infraTools]],
+  },
+  "Component Engineer": {
+    ko: "컴포넌트 엔지니어",
+    description: "여러 프로젝트에서 다시 쓸 수 있는 화면과 기능을 만듭니다. 프롬프트와 AI 작업 지침인 스킬도 함께 정리합니다.",
+    family: [["LangCook", "컴포넌트와 개발 레시피"]],
+    groups: [["코드와 UI", [github, ["shadcn/ui", "https://ui.shadcn.com/", Boxes]]], ["패키지", [["npm 문서", "https://docs.npmjs.com/", Package], ["PyPI", "https://pypi.org/", Package]]]],
+  },
+  "AI Engineer": {
+    ko: "AI 엔지니어",
+    description: "언어 모델이 관련 문서를 찾아 답하는 검색 증강 생성(RAG)과 여러 작업을 수행하는 AI 에이전트를 개발합니다.",
+    family: [["LangBrain", "개인 지식과 AI를 연결하는 세컨드 브레인"]],
+    groups: [["모델과 실행", [huggingFace, ["Ollama", "https://ollama.com/", "ollama.svg"]]], ["AI 개발", [["OpenAI", "https://openai.com/", "chatgpt.svg"], ["Anthropic", "https://www.anthropic.com/", "claude.svg"]]]],
+  },
+  "AI Specialist": {
+    ko: "AI 활용 전문가",
+    description: "작업에 맞는 AI 도구를 고르고 결과를 비교합니다. 같은 질문을 여러 모델에 입력해 답변의 차이를 살펴보세요.",
+    family: [["LangCook", "AI 활용 레시피"], ["LangBrain", "개인 지식 활용"]],
+    groups: [["대화형 AI", [chatGPT, claude, gemini, grok]], ["모델과 제작", [huggingFace, elevenLabs]]],
+    action: { label: "AI 도구 전체 보기", menu: "office-ai" },
+  },
+  "Social Media Manager": {
+    ko: "소셜 미디어 매니저",
+    description: "채널에 맞게 글과 영상을 다듬고 게시 일정을 관리합니다. 각 채널에서 공개된 콘텐츠를 확인해 보세요.",
+    family: [["LangCut", "홍보 영상 제작"], ["LangTailor", "제품과 교육 소식"]],
+    groups: [["영상과 사진", socialLinks.slice(0, 2)], ["소셜 채널", socialLinks.slice(2)]],
+  },
+  Photographer: {
+    ko: "사진작가", description: "행사와 일상의 장면을 촬영하고 콘텐츠에 쓸 사진을 고릅니다.",
+    family: [["LangCut", "사진과 영상 콘텐츠"]], groups: [photos, ["이미지 제작", [aiCreation[1]]]],
+  },
+  "Market Analyst": {
+    ko: "시장 분석가", description: "시장 가격과 경제 통계를 비교하고 변화의 원인을 조사합니다.",
+    family: [["LangQuants", "시장 데이터 분석"]], groups: [market, economy],
+  },
+  Students: {
+    ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
+    family: [["Naebiseo", "실습 프로젝트"]], groups: [["학습 자료", [python]], ["웹 개발", [mdn]]], action: projects,
+  },
+  "Team Members": {
+    ko: "프로젝트 팀원", description: "서로의 작업을 공유하고 어려운 문제의 해결 방법을 함께 찾습니다.",
+    family: [["Naebiseo", "팀 프로젝트 실습"]], groups: [["협업", [github]], ["작업 검토", [review]]], action: projects,
+  },
+  "Lounge Guide": {
+    ko: "라운지 안내 로봇", description: "라운지에서 만날 수 있는 직무와 실습 주제를 안내합니다. 캐릭터를 선택해 업무와 도구를 살펴보세요.",
+    family: [["Naebiseo", "에이전트 라운지"]], groups: [["개발 입문", [python]], ["기록 방법", [markdown]]], action: projects,
+  },
+  "Lab Assistant": {
+    ko: "실습 보조 로봇", description: "개발에 필요한 부품과 도구를 알아보는 역할입니다. 패키지와 예제 코드를 찾아보세요.",
+    family: [["LangCook", "개발 부품과 예제"]], groups: [["예제", [github]], ["패키지", [["PyPI", "https://pypi.org/", Package]]]],
+  },
+} satisfies Record<string, Job>;
+export type JobTitle = keyof typeof jobs;

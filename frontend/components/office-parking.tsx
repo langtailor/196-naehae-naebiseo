@@ -1,3 +1,4 @@
+import { JobMarker } from "./lounge-job";
 import { chatGPT, claude, gemini, grok } from "@/lib/ai-tools";
 import { ToolPopover, toolMenus } from "./office-popover";
 import { OfficeAvatar } from "./office-avatar";
@@ -79,7 +80,7 @@ function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[numbe
   );
 }
 
-export function OfficeParking() {
+export function OfficeParking({ lounge }: { lounge: boolean }) {
   return (
     <>
       <svg aria-hidden="true" viewBox="0 0 1760 1160" shapeRendering="crispEdges"
@@ -125,19 +126,30 @@ export function OfficeParking() {
           Perplexity · AI 검색 ↗
         </span>
       </a>
-      {Object.values(toolMenus).map(menu => (
-        <button key={menu.id} type="button" popoverTarget={menu.id} aria-haspopup="dialog"
-          className={`absolute flex cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-1 ${menu === toolMenus.ai ? "bottom-[7%] left-[64%]" : "bottom-[21.4%] left-[79%]"}`}>
-          {menu === toolMenus.ai ? (
-            <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
-          ) : (
-            <OfficeAvatar hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip />
-          )}
-          <span className="absolute bottom-full left-3/4 flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
-            <span className="size-1.5 rounded-full bg-emerald-400" />{menu.name}
-          </span>
-        </button>
-      ))}
+      {Object.values(toolMenus).map(menu => {
+        const ai = menu === toolMenus.ai;
+        const position = ai ? "bottom-[7%] left-[64%]" : "bottom-[21.4%] left-[79%]";
+        const avatar = ai ? (
+          <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
+        ) : (
+          <OfficeAvatar hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip />
+        );
+        if (lounge) return (
+          <JobMarker key={menu.id} title={ai ? "AI Specialist" : "DevOps"} placement="right"
+            className={`absolute motion-safe:hover:-translate-y-1 ${position}`}>
+            {avatar}
+          </JobMarker>
+        );
+        return (
+          <button key={menu.id} type="button" popoverTarget={menu.id} aria-haspopup="dialog"
+            className={`absolute flex cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-1 ${position}`}>
+            {avatar}
+            <span className="absolute bottom-full left-3/4 flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
+              <span className="size-1.5 rounded-full bg-emerald-400" />{menu.name}
+            </span>
+          </button>
+        );
+      })}
       {Object.values(toolMenus).map(menu => <ToolPopover key={menu.id} menu={menu} />)}
     </>
   );

@@ -7,6 +7,7 @@ import { ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
+import { JobMarker, LoungeJobs } from "./lounge-job";
 import { ClassroomScene } from "./classroom-scene";
 import { dbaMenu } from "@/lib/dba-tools";
 import { LangUtilities, SocialShortcuts, ToolPopover } from "./office-popover";
@@ -25,18 +26,18 @@ import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, k
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
-  { name: "랭테일러", room: "개발자 서재", ...developerDesk },
-  { name: "강의실 입장", room: "강의실", x: 134, y: 538, hair: keepSeat.hair, shirt: keepSeat.shirt, style: keepSeat.style, accessory: keepSeat.accessory },
-  { name: "랭킵 · 마크다운 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
-  { name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
-  { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
-  { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
-  { ...cookSeat, externalHref: cookSeat.href },
-  { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
-  { name: "메일관리자", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
-  cutSeat,
-  brainSeat,
-  folderSeat,
+  { job: "Developer", name: "랭테일러", room: "개발자 서재", ...developerDesk },
+  { job: "Instructor", name: "강의실 입장", room: "강의실", x: 134, y: 538, hair: keepSeat.hair, shirt: keepSeat.shirt, style: keepSeat.style, accessory: keepSeat.accessory },
+  { job: "Record Manager", name: "랭킵 · 마크다운 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
+  { job: "DBA", name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
+  { job: "Reviewer", name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
+  { job: "Announcer", name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
+  { ...cookSeat, job: "Component Engineer", externalHref: cookSeat.href },
+  { job: "Film Photographer", name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
+  { job: "Mail Administrator", name: "메일관리자", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
+  { ...cutSeat, job: "Video Creator" },
+  { ...brainSeat, job: "AI Engineer" },
+  { ...folderSeat, job: "Data Engineer" },
 ] as const;
 
 type OfficeSeat = (typeof familySeats)[number] | Extract<(typeof adminAgents)[number], { role: string }>;
@@ -57,7 +58,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
 
   const agents = demo ? familySeats : adminAgents;
   const mailHref = "/admin/mail";
-  return (
+  const map = (
     <section aria-labelledby="agent-office-title" className="relative">
       {lounge ? <LoungeHeader role={role} /> : demo ? (
         <h1 id="agent-office-title" className="sr-only">랭패밀리 사무실</h1>
@@ -128,11 +129,22 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               ))}
             </svg>
           )}
-          {!demo && <OfficeParking />}
+          {!demo && <OfficeParking lounge={lounge} />}
           {!demo && <GardenDetails />}
-          {!demo && <ToolLoft />}
+          {!demo && <ToolLoft lounge={lounge} />}
           <ul>
             {agents.map(agent => {
+              if (lounge && "job" in agent) {
+                return (
+                  <li key={agent.job} className="absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
+                    style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
+                    <JobMarker title={agent.job} placement={agent.job === "DBA" ? "above" : "below"}
+                      className={"workstation" in agent ? "h-[10cqw] w-[11cqw]" : "h-[5cqw] w-[6cqw]"}>
+                      {"workstation" in agent ? <DeveloperAvatar /> : <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
+                    </JobMarker>
+                  </li>
+                );
+              }
               const classroom = agent.name === "강의실 입장";
               const label = agent.name === "메일관리자" ? "메일관리자 · 통신실"
                 : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
@@ -196,9 +208,21 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               );
             })}
           </ul>
-          {!demo && <ToolPopover menu={dbaMenu} />}
-          {!demo && (
+          {lounge && (
             <>
+              <JobMarker title="Social Media Manager" placement="inline" className="absolute left-[70.6%] top-[57.3%] -translate-x-1/2 -translate-y-full" />
+              <JobMarker title="Photographer" className="absolute left-[39.8%] top-[101.17%] -translate-x-1/2 -translate-y-full">
+                <OfficeAvatar hair="#382836" shirt="#517a55" style="cap" accessory="camera" flip={false} />
+              </JobMarker>
+              <JobMarker title="Lounge Guide" placement="above" className="absolute left-1/2 top-1/2 h-[9cqw] w-[6%] -translate-x-1/2 -translate-y-1/2" />
+              <JobMarker title="Lab Assistant" placement="side" className="absolute left-[38.3%] top-[67.6%] h-[3.4cqw] w-[4%] -translate-x-1/2 -translate-y-full" />
+              <JobMarker title="Students" className="absolute left-[18.5%] top-[59.6%] h-[8.4cqw] w-[10%] -translate-x-1/2 -translate-y-full" />
+              <JobMarker title="Team Members" className="absolute left-[19.5%] top-[81.6%] h-[7cqw] w-[7.6%] -translate-x-1/2 -translate-y-full" />
+            </>
+          )}
+          {!demo && !lounge && (
+            <>
+              <ToolPopover menu={dbaMenu} />
               <div className="pointer-events-none absolute left-[39.8%] top-[101.17%] -translate-x-1/2 -translate-y-full">
                 <OfficeAvatar hair="#382836" shirt="#517a55" style="cap" accessory="camera" flip={false} />
               </div>
@@ -268,4 +292,5 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
       </dialog>
     </section>
   );
+  return lounge ? <LoungeJobs role={role}>{map}</LoungeJobs> : map;
 }

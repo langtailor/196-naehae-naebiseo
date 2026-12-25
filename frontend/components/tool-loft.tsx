@@ -1,3 +1,4 @@
+import { JobMarker } from "./lounge-job";
 import familyOffice from "@/assets/family-office.webp";
 import { quantSeat } from "./family-office";
 import { OfficeAvatar } from "./office-avatar";
@@ -30,7 +31,7 @@ const stations = [
   { name: quantSeat.name + " · " + quantSeat.role, href: quantSeat.href, x: 1490, avatar: quantSeat },
 ] as const;
 
-export function ToolLoft() {
+export function ToolLoft({ lounge }: { lounge: boolean }) {
   return (
     <>
       {/* 도면의 앞쪽 난간 밑변은 로컬 좌표 (0, 174)에서 시작한다. */}
@@ -80,6 +81,12 @@ export function ToolLoft() {
       {stations.map(station => {
         const { x, avatar } = station;
         const style = { left: x / 1671 * 100 + "%", top: ((x - apexX) * slope - 82) / 941 * 100 + "%" };
+        if (lounge) return (
+          <JobMarker key={x} title={"href" in station ? "Quant Trader" : "Market Analyst"}
+            style={style} className="absolute h-[5cqw] w-[7cqw] -translate-x-1/2 -translate-y-full">
+            <OfficeAvatar {...avatar} flip={x > 1415} />
+          </JobMarker>
+        );
         if (!("href" in station)) {
           return (
             <div key={x} style={style} className="pointer-events-none absolute -translate-x-1/2 -translate-y-full">

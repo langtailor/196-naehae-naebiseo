@@ -2,15 +2,16 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { aiCreation, aiDevelopment } from "@/lib/ai-tools";
+import type { ToolGroup } from "@/lib/lounge-roles";
 import type { dbaMenu } from "@/lib/dba-tools";
 import { devTools, infraTools } from "@/lib/dev-tools";
 import { socialLinks } from "@/lib/social-links";
 import { langUtilities } from "@/lib/lang-utilities";
 import styles from "./office-life.module.css";
 
-export function OfficePopover({ id, title, children, aboveTrigger = false }: { id: string; title: string; children: ReactNode; aboveTrigger?: boolean }) {
+export function OfficePopover({ id, title, children, aboveTrigger = false, className = "" }: { id: string; title: string; children: ReactNode; aboveTrigger?: boolean; className?: string }) {
   return (
-    <div id={id} role="dialog" popover="auto" aria-label={title} className={`${styles.bubble} ${styles.shortcuts} ${aboveTrigger ? styles.aboveTrigger : ""}`}>
+    <div id={id} role="dialog" popover="auto" aria-label={title} className={`${styles.bubble} ${styles.shortcuts} ${aboveTrigger ? styles.aboveTrigger : ""} ${className}`}>
       <div className="col-span-2 flex items-center justify-between pl-1">
         <h2 className="text-base font-bold">{title}</h2>
         <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label="닫기" className="cursor-pointer rounded p-2 hover:bg-black/10">
@@ -71,6 +72,14 @@ export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof to
   const { id, name, groups } = menu;
   return (
     <OfficePopover id={id} title={name + " 바로가기"}>
+      <ToolGroups groups={groups} />
+    </OfficePopover>
+  );
+}
+
+export function ToolGroups({ groups }: { groups: readonly ToolGroup[] }) {
+  return (
+    <>
       {groups.map(([title, links]) => (
         <section key={title}>
           <h3><i aria-hidden />{title}</h3>
@@ -86,6 +95,6 @@ export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof to
           ))}
         </section>
       ))}
-    </OfficePopover>
+    </>
   );
 }

@@ -216,3 +216,19 @@
   top: 50%;
   width: min(440px, 92vw);
 }
+
+.shortcuts.bubble.job {
+  top: 50%;
+  width: min(416px, 92vw);
+  max-height: min(90dvh, 100dvh - 32px);
+  overscroll-behavior: contain;
+  color-scheme: light;
+  gap: 12px 8px;
+}
+.job section { min-width: 0; }
+.job section a { overflow-wrap: anywhere; }
+.job section svg { flex: none; }
+.job > a:hover, .job > a:focus-visible, .job > button:hover {
+  color: white;
+  background: #0b503e;
+}

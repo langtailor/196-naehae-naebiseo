@@ -1,0 +1,97 @@
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { jobs, brandLink, type Job, type JobTitle } from "@/lib/lounge-roles";
+import type { Session } from "@/lib/store";
+import { OfficePopover, ToolGroups } from "./office-popover";
+import styles from "./office-life.module.css";
+
+type Role = Session["role"] | null;
+const JobContext = createContext<{ select: (title: JobTitle) => void; role: Role } | null>(null);
+
+function locked(action: Job["action"], role: Role) {
+  return action && "access" in action && (!role || (action.access === "mail" && role !== "admin"));
+}
+
+export function JobMarker({ title, children, className, style, placement = "below" }: {
+  title: JobTitle;
+  children?: ReactNode;
+  className: string;
+  style?: CSSProperties;
+  placement?: "above" | "below" | "right" | "side" | "inline";
+}) {
+  const context = useContext(JobContext);
+  if (!context) return null;
+  const job: Job = jobs[title];
+  const position = {
+    above: "absolute bottom-full", below: "absolute top-full",
+    right: "absolute bottom-full left-3/4", side: "absolute left-full ml-1 translate-y-[0.8cqw]",
+    inline: "w-[8em] text-balance leading-tight",
+  }[placement];
+  return (
+    <button type="button" aria-label={title} aria-haspopup="dialog" popoverTarget="lounge-job"
+      onClick={() => context.select(title)} style={style}
+      className={`${className} flex cursor-pointer items-center justify-center rounded focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-emerald-600 hover:z-10`}>
+      {children}
+      <span className={`${position} ${placement === "inline" ? "" : "whitespace-nowrap"} flex items-center justify-center gap-1 rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md hover:bg-[#d9f5e9]`}>
+        {placement !== "inline" && <span className="size-1.5 rounded-full bg-emerald-400" />}
+        {title}
+        {locked(job.action, context.role) && <LockKeyhole size={11} />}
+      </span>
+    </button>
+  );
+}
+
+function JobAction({ action, role }: { action: NonNullable<Job["action"]>; role: Role }) {
+  const blocked = locked(action, role);
+  const style = "col-span-2 flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#146651] px-3 font-semibold text-white";
+  if ("menu" in action || blocked) {
+    const target = "menu" in action ? action.menu : role ? "lounge-admin" : "lounge-login";
+    return (
+      <button type="button" className={style} aria-haspopup="dialog" onClick={event => {
+        event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover();
+        document.getElementById(target)?.showPopover();
+      }}>
+        {blocked && <LockKeyhole size={15} />}
+        {action.label}{blocked && (role ? " · 강사 전용" : " · 로그인 필요")}
+        <ArrowRight size={15} />
+      </button>
+    );
+  }
+  const href = "href" in action ? action.href : action.access === "classroom" ? "/classroom" : "/admin/mail";
+  return <Link className={style} href={href}>{action.label}<ArrowRight size={15} /></Link>;
+}
+
+export function LoungeJobs({ role, children }: { role: Role; children: ReactNode }) {
+  const [title, select] = useState<JobTitle>("Developer");
+  const job: Job = jobs[title];
+  return (
+    <JobContext.Provider value={{ role, select }}>
+      {children}
+      <OfficePopover id="lounge-job" title={title} className={styles.job}>
+        <div className="col-span-2 px-1">
+          <p className="-mt-3 font-semibold text-[#126852]">{job.ko}</p>
+          <p className="mt-2 break-keep leading-relaxed">{job.description}</p>
+        </div>
+        <section className="col-span-2">
+          <h3><i aria-hidden />Lang Family</h3>
+          {job.family.map(([name, description]) => {
+            const { href, icon } = brandLink(name);
+            return (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
+                <Image src={icon} width={20} height={20} unoptimized alt="" />
+                <span className="flex flex-wrap items-center gap-x-2">
+                  <strong>{name}</strong><span className="text-xs text-[#695744]">{description}</span>
+                </span>
+                <ArrowUpRight size={14} className="ml-auto shrink-0" />
+              </a>
+            );
+          })}
+        </section>
+        <ToolGroups groups={job.groups} />
+        {job.action && <JobAction action={job.action} role={role} />}
+      </OfficePopover>
+    </JobContext.Provider>
+  );
+}
