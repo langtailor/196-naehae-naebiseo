@@ -10,7 +10,7 @@ import familyOffice from "@/assets/family-office.webp";
 import { JobMarker, LoungeJobs } from "./lounge-job";
 import { ClassroomScene } from "./classroom-scene";
 import { dbaMenu } from "@/lib/dba-tools";
-import { LangUtilities, SocialShortcuts, ToolPopover } from "./office-popover";
+import { SocialShortcuts, ToolPopover } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
@@ -119,7 +119,6 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           </svg>
           <Image src={android} alt={demo ? "AI 연구실의 안드로이드 로봇" : "라운지 중앙 로봇"} unoptimized
             className={`pointer-events-none absolute h-auto w-[6%] drop-shadow-md ${demo ? "bottom-[41%] left-[8%]" : "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"}`} />
-          {!demo && <LangUtilities />}
           {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
               {familySeats.map(seat => (

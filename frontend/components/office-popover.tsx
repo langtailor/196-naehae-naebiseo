@@ -25,8 +25,9 @@ export function OfficePopover({ id, title, children, aboveTrigger = false, class
 
 export function LangUtilities() {
   return (
-    <OfficePopover id="lang-utilities" title="랭 유틸리티">
-      <nav aria-label="랭 유틸리티" className="col-span-2 grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1 border-t border-dashed border-[#d5c5a4] pt-2">
+    <section className="col-span-2">
+      <h3><i aria-hidden />랭 유틸리티</h3>
+      <nav aria-label="랭 유틸리티" className="grid grid-flow-col grid-rows-3 gap-x-3 gap-y-1">
         {langUtilities.map(([name, href, icon]) => (
           <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
             <Image src={`/images/랭패밀리-아이콘/${icon}`} width={33} height={33} alt="" unoptimized className={styles.utilityIcon} />
@@ -34,7 +35,7 @@ export function LangUtilities() {
           </a>
         ))}
       </nav>
-    </OfficePopover>
+    </section>
   );
 }
 
