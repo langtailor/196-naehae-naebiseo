@@ -29,7 +29,7 @@ export type Job = {
   family: [keyof typeof brands, string][];
   groups: readonly ToolGroup[];
   action?: { label: string } & (
-    | { menu: string } | { href: string } | { access: "classroom" | "mail" }
+    | { menu: string } | { href: string } | { access: "classroom" | "mail" | "student" }
   );
 };
 
@@ -208,7 +208,7 @@ export const jobs = {
   },
   Students: {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
-    family: loungeUtilities, groups: [], action: projectAction,
+    family: loungeUtilities, groups: [], action: { label: "강의실 입장", access: "student" },
   },
   "Security Engineer": {
     ko: "보안 담당자",

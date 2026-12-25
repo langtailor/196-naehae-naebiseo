@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type CSSProperties, type ReactNode
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, LockKeyhole, LockKeyholeOpen } from "lucide-react";
-import { jobs, brandLink, type Job, type JobTitle } from "@/lib/lounge-roles";
+import { jobs, brandLink, projectAction, type Job, type JobTitle } from "@/lib/lounge-roles";
 import type { Session } from "@/lib/store";
 import { OfficePopover, ToolGroups } from "./office-popover";
 import styles from "./office-life.module.css";
@@ -11,7 +11,7 @@ type Role = Session["role"] | null;
 const JobContext = createContext<{ select: (title: JobTitle) => void; role: Role } | null>(null);
 
 function locked(action: Job["action"], role: Role) {
-  return action && "access" in action && (!role || (action.access === "mail" && role !== "admin"));
+  return action && "access" in action && role !== (action.access === "student" ? "student" : "admin");
 }
 
 export function JobMarker({ title, children, className, style, placement = "below" }: {
@@ -49,9 +49,9 @@ export function JobMarker({ title, children, className, style, placement = "belo
     </>
   );
   if (title === "Instructor") {
-    return context.role
+    return !locked(job.action, context.role)
       ? <Link {...marker} href="/classroom">{content}</Link>
-      : <button {...marker} type="button" aria-haspopup="dialog" popoverTarget="lounge-login">{content}</button>;
+      : <button {...marker} type="button" aria-haspopup="dialog" popoverTarget={context.role ? "lounge-admin" : "lounge-login"}>{content}</button>;
   }
   return (
     <button {...marker} type="button" aria-haspopup="dialog" popoverTarget="lounge-job"
@@ -86,19 +86,19 @@ export function JobAction({ action, role }: { action: NonNullable<Job["action"]>
   const blocked = locked(action, role);
   const style = "col-span-2 flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#146651] px-3 font-semibold text-white";
   if ("menu" in action || blocked) {
-    const target = "menu" in action ? action.menu : role ? "lounge-admin" : "lounge-login";
+    const target = "menu" in action ? action.menu : !role ? "lounge-login" : role === "admin" ? "lounge-student" : "lounge-admin";
     return (
       <button type="button" className={style} aria-haspopup="dialog" onClick={event => {
         event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover();
         document.getElementById(target)?.showPopover();
       }}>
         {blocked && <LockKeyhole size={15} />}
-        {action.label}{blocked && (role ? " · 강사 전용" : " · 로그인 필요")}
+        {action.label}{blocked && (!role ? " · 로그인 필요" : role === "admin" ? " · 수강생 전용" : " · 강사 전용")}
         <ArrowRight size={15} />
       </button>
     );
   }
-  const href = "href" in action ? action.href : action.access === "classroom" ? "/classroom" : "/admin/mail";
+  const href = "href" in action ? action.href : action.access === "mail" ? "/admin/mail" : "/classroom";
   return <Link className={style} href={href}>{action.label}<ArrowRight size={15} /></Link>;
 }
 
@@ -115,6 +115,7 @@ export function LoungeJobs({ role, children }: { role: Role; children: ReactNode
         </div>
         <JobUtilities family={job.family} />
         <ToolGroups groups={job.groups} />
+        {title === "Students" && <JobAction action={projectAction} role={role} />}
         {job.action && <JobAction action={job.action} role={role} />}
       </OfficePopover>
     </JobContext.Provider>

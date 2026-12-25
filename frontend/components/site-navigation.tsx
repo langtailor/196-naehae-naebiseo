@@ -74,7 +74,9 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
         </Link>
         <Button asChild variant="outline" className="h-[38px] rounded-[10px] px-2 shadow-none sm:px-3">
           {loggedIn ? (
-            <button type="button" onClick={logout}>로그아웃</button>
+            <button type="button" onClick={logout}>
+              {role === "admin" ? "관리자 로그아웃" : "수강생 로그아웃"}
+            </button>
           ) : (
             <Link href="/login">로그인</Link>
           )}

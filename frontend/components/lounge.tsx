@@ -24,7 +24,7 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
       {!role && (
         <OfficePopover id="lounge-login" title="로그인이 필요합니다" className={styles.job}>
           <div className="col-span-2 border-t border-dashed border-[#d5c5a4] pt-3">
-            강의실은 수강생과 강사가 이용할 수 있어요. 메일 관리와 게임개발실은 강사 전용입니다.
+            수강생은 Students에서, 강사는 Instructor에서 강의실에 입장할 수 있어요. 메일 관리와 게임개발실은 강사 전용입니다.
           </div>
           <JobUtilities family={loungeUtilities} />
           <JobAction action={{ href: "/login", label: "로그인하기" }} role={role} />
@@ -32,7 +32,12 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
       )}
       {role === "student" && (
         <OfficePopover id="lounge-admin" title="관리자 전용 공간입니다">
-          <Link className="col-span-2 font-bold text-[#126852]" href="/classroom">강의실로 이동 <ArrowRight size={16} /></Link>
+          <p className="col-span-2">수강생은 Students에서 강의실에 입장해 주세요.</p>
+        </OfficePopover>
+      )}
+      {role === "admin" && (
+        <OfficePopover id="lounge-student" title="수강생 전용 입구입니다">
+          <p className="col-span-2">강사는 Instructor에서 강의실에 입장해 주세요.</p>
         </OfficePopover>
       )}
     </>
