@@ -7,7 +7,7 @@ import { ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
-import { LoungeAssistant } from "./lounge-assistant";
+import { ClassroomScene } from "./classroom-scene";
 import { LangUtilities, SocialShortcuts } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
@@ -26,7 +26,7 @@ import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, k
 const adminAgents = [
   { name: "랭테일러", room: "개발자 서재", ...developerDesk },
   { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
-  keepSeat,
+  { ...keepSeat, x: 134, y: 538 },
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
@@ -78,11 +78,9 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           {!demo && <GardenDeck />}
           <div className="drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]">
             <Image src={office} style={demo ? undefined : { clipPath: officeOutline }}
-              alt={demo ? "랭패밀리 사무실" : "중앙에 내비서가 있는 도트 사무실"}
+              alt={demo ? "랭패밀리 사무실" : "중앙에 로봇이 있는 도트 사무실"}
               priority unoptimized className="block h-auto w-full" />
           </div>
-          <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
-              className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
           <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="pointer-events-none absolute inset-0 size-full">
               {!demo && (
                 <>
@@ -103,8 +101,8 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               )}
               <DeveloperStudy />
               <BrainWorkstation />
-              {/* Neural network display on the angled whiteboard. */}
-              <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
+              {!demo && <ClassroomScene />}
+              <g transform={demo ? "translate(284 406) skewY(-26)" : "translate(116 372) skewY(-24) scale(2.08 1.86)"}>
                 <rect width="76" height="54" rx="2" fill="#102f46" />
                 <path d="M10 14 38 9 66 27 38 45 10 14M10 40 38 9M10 40 38 45M10 14 38 27 10 40M38 27H66"
                   stroke="#55bbdf" strokeWidth="2" fill="none" />
@@ -118,7 +116,8 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 </svg>
               )}
           </svg>
-          {!demo && <LoungeAssistant role={role} />}
+          <Image src={android} alt={demo ? "AI 연구실의 안드로이드 로봇" : "라운지 중앙 로봇"} unoptimized
+            className={`pointer-events-none absolute h-auto w-[6%] drop-shadow-md ${demo ? "bottom-[41%] left-[8%]" : "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"}`} />
           {!demo && <LangUtilities />}
           {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
@@ -134,9 +133,9 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           {!demo && <ToolLoft />}
           <ul>
             {agents.map(agent => {
-              const label = agent.name === "메일관리자" ? "메일관리자 · 통신실"
-                : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === keepSeat.name;
+              const label = classroom ? "강의실 입장" : agent.name === "메일관리자" ? "메일관리자 · 통신실"
+                : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const shortcut = "workstation" in agent ? "development-search"
                 : demo ? null
                 : agent.name === "사진작가" ? "office-social" : null;
@@ -174,7 +173,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                       {content}
                     </button>
                   ) : href ? (
-                    <Link href={href} aria-label={classroom ? label + " · 강의실 이동" : agent.name}
+                    <Link href={href} aria-label={classroom ? label : agent.name}
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>

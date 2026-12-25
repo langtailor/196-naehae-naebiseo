@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, LockKeyhole, PanelsTopLeft, Sparkles, Terminal } from "lucide-react";
+import { ArrowRight, Grid2X2, PanelsTopLeft, Sparkles, Terminal } from "lucide-react";
 import { projects } from "@/lib/projects";
 import type { Session } from "@/lib/store";
 import { OfficePopover, toolMenus } from "./office-popover";
@@ -43,7 +43,7 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
           </h1>
         </div>
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
-          <button type="button" popoverTarget="lounge-projects" className={control + " lg:hidden"}>
+          <button type="button" popoverTarget="lounge-projects" className={control}>
             <PanelsTopLeft size={15} /> 실습 프로젝트
           </button>
           {Object.values(toolMenus).map(({ id, name }) => (
@@ -51,15 +51,9 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
               {id === toolMenus.ai.id ? <Sparkles size={15} /> : <Terminal size={15} />} {name}
             </button>
           ))}
-          {role ? (
-            <Link className={control + " bg-primary text-primary-foreground hover:bg-primary/90"} href="/classroom">
-              <GraduationCap size={16} /> 강의실 입장
-            </Link>
-          ) : (
-            <button className={control + " bg-primary text-primary-foreground hover:bg-primary/90"} type="button" popoverTarget="lounge-login">
-              <LockKeyhole size={14} /> 강의실 입장
-            </button>
-          )}
+          <button type="button" popoverTarget="lang-utilities" className={control}>
+            <Grid2X2 size={15} /> 랭 유틸리티
+          </button>
         </div>
       </div>
       <Link href="/about" className="group relative z-10 mx-auto flex w-full max-w-72 flex-col items-center gap-1 rounded-lg text-sm font-semibold lg:absolute lg:top-13 lg:left-3 lg:mx-0 lg:w-[28vw] lg:max-w-96">
