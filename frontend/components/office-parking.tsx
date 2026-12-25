@@ -1,4 +1,4 @@
-import { chatGPT, claude, gemini } from "@/lib/ai-tools";
+import { chatGPT, claude, gemini, grok } from "@/lib/ai-tools";
 import { OfficeAvatar } from "./office-avatar";
 
 const cars = [
@@ -6,6 +6,35 @@ const cars = [
   { bay: 1, service: claude, roof: "#ffe1bf", paint: "#ec934f", highlight: "#ffbd80" },
   { bay: 0, service: gemini, roof: "#fffdf6", paint: "#acbaca", highlight: "#f9fafc" },
 ];
+
+function GrokParkingMark() {
+  const [name, href] = grok;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name + " 바로가기 (새 탭)"}
+      className="pointer-events-auto cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-amber-300">
+      <title>Grok 바로가기</title>
+      <g transform="matrix(1 .54 -1 .54 1381 805) scale(.81)" shapeRendering="geometricPrecision">
+        <defs>
+          <linearGradient id="parking-grok-silver" x1="0" y1="1" x2="1" y2="0">
+            <stop stopColor="#888b91" />
+            <stop offset=".35" stopColor="#e2e3e6" />
+            <stop offset=".54" stopColor="#fff" />
+            <stop offset="1" stopColor="#aaaeb6" />
+          </linearGradient>
+        </defs>
+        <rect x="-22" y="-8" width="140" height="112" fill="transparent" />
+        <rect y="4" width="96" height="96" rx="19" fill="#262836" />
+        <rect width="96" height="96" rx="19" fill="#101014" stroke="#c4c6cb" strokeWidth="2" />
+        <path fill="url(#parking-grok-silver)" stroke="#fff" strokeWidth="1.5"
+          d="M1 36C25 5 78 10 95 56V77Q95 95 77 95H19Q1 95 1 77Z" />
+        <g fill="#09090b" transform="rotate(-32 56 48)">
+          <rect x="39" y="30" width="13" height="32" rx="6.5" />
+          <rect x="67" y="31" width="10" height="30" rx="5" />
+        </g>
+      </g>
+    </a>
+  );
+}
 
 function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[number]) {
   const u = 34 + bay * 117;
@@ -82,6 +111,7 @@ export function OfficeParking() {
       </svg>
       <svg viewBox="0 0 1760 1160" shapeRendering="crispEdges" aria-label="AI 서비스 바로가기"
         className="absolute left-0 top-0 h-auto w-[calc(100%*1760/1671)]">
+        <GrokParkingMark />
         {cars.map(car => <ParkedCar key={car.bay} {...car} />)}
       </svg>
       <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer"
