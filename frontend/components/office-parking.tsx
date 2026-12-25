@@ -75,7 +75,7 @@ export function OfficeParking() {
         <g transform="translate(953 1046)">
           <ellipse rx="20" ry="7" fill="#383543" />
           <path fill="#c8d6dd" stroke="#333047" strokeWidth="3" d="M-4 0v-62h8V0Z" />
-          <rect x="-27" y="-100" width="54" height="54" rx="5" fill="#2166a5" stroke="#fff9e7" strokeWidth="4" />
+          <rect x="-27" y="-100" width="54" height="54" rx="5" fill="#167D83" stroke="#fff9e7" strokeWidth="4" />
           <path fill="#fff9e7" fillRule="evenodd" d="M-12-89H8v4h5v16H8v4H-4v9h-8ZM-4-82v10h9v-10Z" />
         </g>
       </svg>
@@ -83,6 +83,14 @@ export function OfficeParking() {
         className="absolute left-0 top-0 h-auto w-[calc(100%*1760/1671)]">
         {cars.map(car => <ParkedCar key={car.bay} {...car} />)}
       </svg>
+      <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer"
+        aria-label="Perplexity AI 검색 (새 탭)"
+        style={{ left: 953 / 1671 * 100 + "%", top: 996 / 941 * 100 + "%" }}
+        className="group pointer-events-auto absolute h-[6.3cqw] w-[3.6cqw] min-w-11 -translate-x-1/2 -translate-y-1/2 rounded focus-visible:outline-2 focus-visible:outline-teal-300">
+        <span className="pointer-events-none absolute bottom-full left-1/2 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded bg-[#fffaf0] px-2 py-1 text-xs font-semibold text-[#205358] shadow-md group-hover:block group-focus-visible:block">
+          Perplexity · AI 검색 ↗
+        </span>
+      </a>
       <div className="absolute bottom-[7%] left-[64%]">
         <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
       </div>
