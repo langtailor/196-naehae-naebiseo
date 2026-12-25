@@ -62,12 +62,12 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
           )}
         </div>
       </div>
-      <Link href="/about" className="group relative z-10 mx-auto flex w-52 flex-col items-center rounded-lg text-sm font-semibold lg:absolute lg:top-14 lg:left-3 lg:mx-0 lg:w-64 xl:w-72">
-        <span className="flex items-center gap-1 group-hover:underline">내비서 소개 <ArrowRight size={14} /></span>
+      <Link href="/about" className="group relative z-10 mx-auto flex w-full max-w-72 flex-col items-center gap-1 rounded-lg text-sm font-semibold lg:absolute lg:top-13 lg:left-3 lg:mx-0 lg:w-[28vw] lg:max-w-96">
         <span className="relative block aspect-[2.8] w-full overflow-hidden">
-          <Image src={hero} alt="" sizes="(min-width: 1280px) 432px, (min-width: 1024px) 384px, 312px"
+          <Image src={hero} alt="" sizes="(min-width: 1372px) 576px, (min-width: 1024px) 42vw, 432px"
             className="absolute -top-[42%] -left-[23.25%] h-auto w-[150%] max-w-none" />
         </span>
+        <span className="flex items-center gap-1 group-hover:underline">내비서 소개 <ArrowRight size={14} /></span>
       </Link>
       {!role && (
         <OfficePopover id="lounge-login" title="로그인이 필요합니다">
