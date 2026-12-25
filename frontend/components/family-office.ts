@@ -34,6 +34,14 @@ export const cookSeat = {
   color: "#314e73", path: "M200 610 L415 515 600 510 755 610 470 785 Z",
 } as const;
 
+export const cutSeat = {
+  name: "랭컷", role: "영상제작실", room: "영상제작실",
+  intro: "영상 기획부터 나레이션, 자막, 숏폼 제작을 맡습니다.",
+  icon: "/images/랭패밀리-아이콘/랭컷-가위.webp", href: "https://langcut.com/",
+  x: 1053, y: 657, hair: "#382836", shirt: "#cc6640", style: "cap", accessory: "camera",
+  color: "#314e73", path: "M1470 610 L1240 535 1070 510 920 610 1200 785 Z",
+} as const;
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
@@ -43,13 +51,7 @@ export const familySeats = [
     ...developerDesk,
     color: "#09524b", path: "M610 106 L835 0 1060 106 1045 280 910 350 755 350 630 280 Z",
   },
-  {
-    name: "랭컷", role: "영상제작실", room: "영상제작실",
-    intro: "영상 기획부터 나레이션, 자막, 숏폼 제작을 맡습니다.",
-    icon: "/images/랭패밀리-아이콘/랭컷-가위.webp", href: "https://langcut.com/",
-    x: 1053, y: 657, hair: "#382836", shirt: "#cc6640", style: "cap", accessory: "camera",
-    color: "#314e73", path: "M1470 610 L1240 535 1070 510 920 610 1200 785 Z",
-  },
+  cutSeat,
   cookSeat,
   {
     name: "랭킵", role: "AI 연구원", room: "AI 연구실",
