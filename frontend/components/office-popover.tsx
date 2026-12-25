@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
-import { aiCreation, aiDevelopment } from "@/lib/ai-tools";
+import { aiToolGroups } from "@/lib/ai-tools";
 import type { ToolGroup } from "@/lib/lounge-roles";
 import type { dbaMenu } from "@/lib/dba-tools";
 import { devTools, infraTools } from "@/lib/dev-tools";
@@ -60,7 +60,7 @@ export function SocialShortcuts() {
 export const toolMenus = {
   ai: {
     id: "office-ai", name: "AI 도구",
-    groups: [["개발 · 모델", aiDevelopment], ["콘텐츠 제작", aiCreation]],
+    groups: aiToolGroups,
   },
   devops: {
     id: "office-devops", name: "데브옵스",

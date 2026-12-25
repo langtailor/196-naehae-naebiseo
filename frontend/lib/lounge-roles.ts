@@ -3,7 +3,7 @@ import {
   ImageIcon, Landmark, Mail, Notebook, Package,
   Send, Speech, Table2, Terminal, type LucideIcon,
 } from "lucide-react";
-import { aiCreation, aiDevelopment, chatGPT, claude, gemini, grok } from "./ai-tools";
+import { aiCreation, aiDevelopment, aiToolGroups } from "./ai-tools";
 import { dbaMenu } from "./dba-tools";
 import { devTools, infraTools } from "./dev-tools";
 import { langFolder } from "./langfolder";
@@ -151,9 +151,8 @@ export const jobs = {
   "AI Specialist": {
     ko: "AI 활용 전문가",
     description: "작업에 맞는 AI 도구를 고르고 결과를 비교합니다. 같은 질문을 여러 모델에 입력해 답변의 차이를 살펴보세요.",
-    family: [["LangCook", "AI 활용 레시피"], ["LangBrain", "개인 지식 활용"]],
-    groups: [["대화형 AI", [chatGPT, claude, gemini, grok]], ["모델과 제작", [huggingFace, elevenLabs]]],
-    action: { label: "AI 도구 전체 보기", menu: "office-ai" },
+    family: [],
+    groups: aiToolGroups,
   },
   "Social Media Manager": {
     ko: "소셜 미디어 매니저",

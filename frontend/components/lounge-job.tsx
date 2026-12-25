@@ -77,21 +77,23 @@ export function LoungeJobs({ role, children }: { role: Role; children: ReactNode
           <p className="-mt-3 font-semibold text-[#126852]">{job.ko}</p>
           <p className="mt-2 break-keep leading-relaxed">{job.description}</p>
         </div>
-        <section className="col-span-2">
-          <h3><i aria-hidden />랭 유틸리티</h3>
-          {job.family.map(([name, description]) => {
-            const { href, icon } = brandLink(name);
-            return (
-              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
-                <Image src={icon} width={20} height={20} unoptimized alt="" />
-                <span className="flex flex-wrap items-center gap-x-2">
-                  <strong>{name}</strong><span className="text-xs text-[#695744]">{description}</span>
-                </span>
-                <ArrowUpRight size={14} className="ml-auto shrink-0" />
-              </a>
-            );
-          })}
-        </section>
+        {job.family.length > 0 && (
+          <section className="col-span-2">
+            <h3><i aria-hidden />랭 유틸리티</h3>
+            {job.family.map(([name, description]) => {
+              const { href, icon } = brandLink(name);
+              return (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded">
+                  <Image src={icon} width={20} height={20} unoptimized alt="" />
+                  <span className="flex flex-wrap items-center gap-x-2">
+                    <strong>{name}</strong><span className="text-xs text-[#695744]">{description}</span>
+                  </span>
+                  <ArrowUpRight size={14} className="ml-auto shrink-0" />
+                </a>
+              );
+            })}
+          </section>
+        )}
         <ToolGroups groups={job.groups} />
         {job.action && <JobAction action={job.action} role={role} />}
       </OfficePopover>

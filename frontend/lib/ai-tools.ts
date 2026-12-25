@@ -23,3 +23,8 @@ export const aiCreation = [
   ["HeyGen", "https://www.heygen.com/", Film, "#097b87"],
   ["Suno", "https://suno.com/", Music, "#dd5429"],
 ] as const;
+
+export const aiToolGroups = [
+  ["개발 · 모델", aiDevelopment],
+  ["콘텐츠 제작", aiCreation],
+] as const;
