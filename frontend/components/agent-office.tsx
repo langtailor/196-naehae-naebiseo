@@ -33,7 +33,11 @@ const adminAgents = [
   { job: "Reviewer", name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { job: "Announcer", name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
   { ...cookSeat, job: "Component Engineer", externalHref: cookSeat.href },
-  { job: "Architect", name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera", loungeAvatar: { shirt: "#246481", accessory: "blueprint" } },
+  {
+    job: "Architect", name: "필름 사진작가", room: "암실", x: 681, y: 554,
+    hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera",
+    loungeAvatar: { hair: "#b5bdc9", style: "senior", shirt: "#246481", accessory: "blueprint" },
+  },
   { job: "Mail Administrator", name: "메일관리자", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   { ...cutSeat, job: "Video Creator" },
   { ...brainSeat, job: "AI Engineer" },

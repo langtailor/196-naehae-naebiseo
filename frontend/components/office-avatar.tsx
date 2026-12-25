@@ -1,7 +1,7 @@
 type AvatarProps = {
   hair: string;
   shirt: string;
-  style: "short" | "bob" | "bun" | "cap";
+  style: "short" | "bob" | "bun" | "cap" | "senior";
   accessory?: "glasses" | "camera" | "headset" | "mail" | "apron" | "tie" | "notebook" | "blueprint" | "phone" | "gamepad" | "shield";
   flip: boolean;
 };
@@ -30,7 +30,14 @@ export function OfficeAvatar({ hair, shirt, style, accessory, flip }: AvatarProp
           <path fill={shirt} stroke="#231e30" d="M4 8V5h2V4h2V3h6v1h2v2h1v2h2v1h-7V8z" />
           <path fill="white" d="M12 5h2v2h-2z" />
         </>}
-        {accessory === "glasses" && <path fill="none" stroke="#262238" d="M5 10h3m0-1h4v3H8zm4 1h2m0-1h3v3h-3z" />}
+        {style === "senior" && <>
+          <path fill="#fff9ed" d="M6 4h8v1h2v1H9v1H6v2H5V6h1z" />
+          <path fill="#ffdaa8" d="M8 8h2V7h5v1h1v1H8z" />
+          <path fill={hair} d="M6 12h2v1h2v1h4v-1h2v2h-2v1H9v-1H7v-1H6z" />
+          <path fill="#fff9ed" d="M10 13h4v1h-4zm0 2h4v1h-4z" />
+          <path fill="#694335" d="M11 14h2v1h-2z" />
+        </>}
+        {(accessory === "glasses" || style === "senior") && <path fill="none" stroke="#262238" d="M5 10h3m0-1h4v3H8zm4 1h2m0-1h3v3h-3z" />}
         {accessory === "headset" && <path stroke="#302a42" fill="#61d5ef" d="M3 12V6h1V4h2V3h8v1H7v1H5v7zm0-3h3v5H3z" />}
         {accessory === "camera" && <>
           <path fill="#21202c" d="M8 18h8v5H8zm2-1h3v1h-3z" />
