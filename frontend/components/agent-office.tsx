@@ -26,7 +26,6 @@ import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, k
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
   { name: "랭테일러", room: "개발자 서재", ...developerDesk },
-  { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   { name: "강의실 입장", room: "강의실", x: 134, y: 538, hair: keepSeat.hair, shirt: keepSeat.shirt, style: keepSeat.style, accessory: keepSeat.accessory },
   { name: "랭킵 · 마크다운 노트", room: "Markdown으로 기록하고 정리하는 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
   { name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
@@ -140,8 +139,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const shortcut = "workstation" in agent ? "development-search"
                 : demo ? null
-                : agent.name === dbaMenu.name ? dbaMenu.id
-                : agent.name === "사진작가" ? "office-social" : null;
+                : agent.name === dbaMenu.name ? dbaMenu.id : null;
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
                 : !demo && agent.name === cookSeat.name ? gameDevHref
@@ -202,7 +200,18 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
             })}
           </ul>
           {!demo && <ToolPopover menu={dbaMenu} />}
-          {!demo && <SocialShortcuts />}
+          {!demo && (
+            <>
+              <div className="pointer-events-none absolute left-[39.8%] top-[101.17%] -translate-x-1/2 -translate-y-full">
+                <OfficeAvatar hair="#382836" shirt="#517a55" style="cap" accessory="camera" flip={false} />
+              </div>
+              <button type="button" popoverTarget="office-social" aria-haspopup="dialog"
+                className="absolute left-[70.5%] top-[57.3%] -translate-x-1/2 -translate-y-full cursor-pointer whitespace-nowrap rounded bg-[#fffaf0] px-2 py-1 text-[clamp(10px,1cqw,13px)] font-bold text-[#302a27] shadow-md hover:bg-[#d9f5e9] focus-visible:outline-2 focus-visible:outline-emerald-800">
+                SNS 바로가기
+              </button>
+              <SocialShortcuts />
+            </>
+          )}
           {!demo && <ProjectMenu />}
           <KnowledgeSearch />
           <OfficeMotion demo={demo} />
