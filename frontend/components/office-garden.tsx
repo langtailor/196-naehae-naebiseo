@@ -1,3 +1,5 @@
+import { OfficeAvatar } from "./office-avatar";
+
 function GardenTree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
@@ -53,6 +55,33 @@ export function GardenDeck() {
   );
 }
 
+function CoffeeBreak() {
+  return (
+    <g>
+      {[false, true].map(right => (
+        <g key={String(right)} transform={right ? "translate(329 683) scale(3)" : "translate(268 650) scale(3)"}>
+          {/* 다리는 산책로 쪽으로, 상체는 서로를 향하게 한다. */}
+          <ellipse cx="5" cy="28" rx="8" ry="2" fill="#604027" opacity=".32" />
+          <path fill="#252238" d="M5 19h11v4h-3v2h-2v4H4v-2H0v-3h2v-3h3Z" />
+          <path fill="#475276" d="M5 20h9v2h-4v4H7v-4H5v2H3v-2h2Z" />
+          <path fill="#faf1da" d="M1 25h4v1H1zm4 2h5v1H5z" />
+          <g transform={right ? "translate(20 0) scale(-1 1)" : undefined}>
+            <svg width="20" height="21" overflow="hidden" className="[&>svg]:h-[28px] [&>svg]:w-[20px]">
+              <OfficeAvatar hair={right ? "#834331" : "#363049"} shirt={right ? "#de6459" : "#288580"}
+                style={right ? "bun" : "short"} flip={false} />
+            </svg>
+            <g transform={right ? "translate(-1 2)" : "translate(0 -1)"}>
+              <path fill="#fffaf0" stroke="#372839" d="M12 14h6v5h-1v1h-4v-1h-1Zm6 1h2v3h-2" />
+              <path fill="#804324" d="M13 15h4v1.5h-4z" />
+              <path fill="#ffca98" stroke="#372839" d="M9 17h4v3H9z" />
+            </g>
+          </g>
+        </g>
+      ))}
+    </g>
+  );
+}
+
 export function GardenDetails() {
   return (
     <svg aria-hidden="true" viewBox="0 0 1671 1160" shapeRendering="crispEdges"
@@ -68,6 +97,7 @@ export function GardenDetails() {
         <path fill="#824122" d="M6-28h6V2H6zm92 0h6V2h-6z" />
         <path fill="#de8c48" d="M0-30h110v10H0zm0 13h110v10H0z" />
       </g>
+      <CoffeeBreak />
       {[0,1,2].map(i => (
         <g key={i} transform={`translate(${340 - i * 11} ${864 + i * 10}) skewY(28.37)`}>
           <path fill="#ad7048" d="M0 0h72v5H0z" />
