@@ -173,9 +173,17 @@ export const jobs = {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
     family: loungeUtilities, groups: [], action: projectAction,
   },
-  "Team Members": {
-    ko: "프로젝트 팀원", description: "서로의 작업을 공유하고 어려운 문제의 해결 방법을 함께 찾습니다.",
-    family: [["Naebiseo", "팀 프로젝트 실습"]], groups: [["협업", [github]], ["작업 검토", [review]]], action: projectAction,
+  Publisher: {
+    ko: "웹 퍼블리셔",
+    description: "디자인 시안을 HTML과 CSS로 구현합니다. 화면을 좁혀도 글과 버튼이 겹치지 않는지, 키보드만으로 메뉴를 열고 닫을 수 있는지 확인해 보세요.",
+    family: [["LangCook", "재사용할 화면 컴포넌트"]],
+    groups: [
+      ["화면 구현", [mdn, ["Tailwind CSS", "https://tailwindcss.com/docs/responsive-design", CodeXml]]],
+      ["호환성과 접근성", [
+        ["Can I use", "https://caniuse.com/", Table2],
+        ["W3C WAI", "https://www.w3.org/WAI/tutorials/", BookOpen],
+      ]],
+    ],
   },
   "Lounge Guide": {
     ko: "라운지 안내 로봇", description: "라운지에서 만날 수 있는 직무와 실습 주제를 안내합니다. 캐릭터를 선택해 업무와 도구를 살펴보세요.",
