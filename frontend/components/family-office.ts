@@ -26,6 +26,14 @@ export const secretarySeat = {
   color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
 } as const;
 
+export const cookSeat = {
+  name: "랭쿡", role: "컴포넌트 조달실", room: "컴포넌트 조달실",
+  intro: "제품 개발에 필요한 컴퓨터 부품과 기계 부품을 조달하고 재고를 관리합니다.",
+  icon: "/images/랭패밀리-아이콘/랭쿡-쓰레드.webp", href: "https://langcook.com/",
+  x: 578, y: 670, hair: "#834a30", shirt: "#347b94", style: "bun", accessory: "glasses",
+  color: "#314e73", path: "M200 610 L415 515 600 510 755 610 470 785 Z",
+} as const;
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
@@ -42,13 +50,7 @@ export const familySeats = [
     x: 1053, y: 657, hair: "#382836", shirt: "#cc6640", style: "cap", accessory: "camera",
     color: "#314e73", path: "M1470 610 L1240 535 1070 510 920 610 1200 785 Z",
   },
-  {
-    name: "랭쿡", role: "컴포넌트 조달실", room: "컴포넌트 조달실",
-    intro: "제품 개발에 필요한 컴퓨터 부품과 기계 부품을 조달하고 재고를 관리합니다.",
-    icon: "/images/랭패밀리-아이콘/랭쿡-쓰레드.webp", href: "https://langcook.com/",
-    x: 578, y: 670, hair: "#834a30", shirt: "#347b94", style: "bun", accessory: "glasses",
-    color: "#314e73", path: "M200 610 L415 515 600 510 755 610 470 785 Z",
-  },
+  cookSeat,
   {
     name: "랭킵", role: "AI 연구원", room: "AI 연구실",
     intro: "AI 모델을 실험하고 연구 결과를 강의와 학생 프로젝트에 활용합니다.",

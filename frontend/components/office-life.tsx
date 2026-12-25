@@ -99,11 +99,11 @@ export function DeveloperAndroid() {
 }
 
 // The robots use the same 1670 × 942 coordinates as the room hit areas.
-export function OfficeMotion() {
+export function OfficeMotion({ demo }: { demo: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 1670 942" className={styles.motion}>
-      <circle className={styles.signal} cx="558" cy="207" r="6" fill="#fff6bc" />
-      <g transform="translate(629 610)">
+      {demo && <circle className={styles.signal} cx="558" cy="207" r="6" fill="#fff6bc" />}
+      <g transform={demo ? "translate(629 610)" : "translate(640 636)"}>
         <ellipse rx="32" ry="8" fill="#421d16" opacity=".25" />
         <g shapeRendering="crispEdges" transform="translate(-30 -55) scale(2.5)">
           <path fill="#232539" d="M4 14h16v8h-4v-2H8v2H4z"/>

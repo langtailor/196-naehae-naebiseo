@@ -15,7 +15,7 @@ import { OfficeViewport } from "./office-viewport";
 import { DeveloperAndroid, OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
-import { developerDesk, familySeats, folderSeat, secretarySeat } from "./family-office";
+import { cookSeat, developerDesk, familySeats, folderSeat, secretarySeat } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
@@ -26,7 +26,7 @@ const adminAgents = [
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
-  { name: "게이머", room: "게임개발실", x: 551, y: 683, hair: "#403754", shirt: "#6952bd", style: "short", accessory: "headset" },
+  cookSeat,
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
   { name: "페르소나", room: "페르소나 관리", x: 209, y: 536, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses" },
   { name: "메일관리자", room: "메일 관리", x: 420, y: 390, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
@@ -84,13 +84,14 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="pointer-events-none absolute inset-0 size-full">
               {!demo && (
                 <>
-                  {/* 랭패밀리 도면에서 중앙 바닥, 개발실 벽, 비서실과 데이터 가공실을 가져온다. */}
+                  {/* 랭패밀리 도면에서 중앙 바닥, 개발실 벽, 비서실, 조달실과 데이터 가공실을 가져온다. */}
                   <filter id="office-floor-blend"><feGaussianBlur stdDeviation="5" /></filter>
                   <mask id="office-overlays">
                     <path fill="white" filter="url(#office-floor-blend)" d="M730 353H940L971 394 1050 436V511L890 606H780L620 511V436L700 394Z" />
                     <path fill="white" d="M966 77H1029V208L1000 215H966Z" />
                     <path fill="white" d="M310 242L611 115V240L629 250V365L516 439 465 413 418 429 418 384 310 337Z" />
                     <path fill="white" d="M1350 344V248L1640 395V510L1470 603 1274 529 1215 517V494L1258 472V390Z" />
+                    <path fill="white" d="M204 586L405 506 448 516 520 540 627 610V672L475 773 204 632Z" />
                   </mask>
                   <image style={{ clipPath: officeOutline }} href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-overlays)" />
                   <OfficeWallCap />
@@ -141,7 +142,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
                 : agent.name === "페르소나" ? personaHref
-                : !demo && agent.name === "게이머" ? gameDevHref
+                : !demo && agent.name === cookSeat.name ? gameDevHref
                 : null;
               const content = (
                 <>
@@ -159,7 +160,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     {href && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && !classroom && !photographer && (
-                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{"brand" in agent ? agent.brand : agent.room}</span>
+                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
               );
@@ -193,7 +194,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           </ul>
           {!demo && <SocialShortcuts />}
           <DeveloperAndroid />
-          {demo && <OfficeMotion />}
+          <OfficeMotion demo={demo} />
           </div>
         </div>
       </OfficeViewport>
