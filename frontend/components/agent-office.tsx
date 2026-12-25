@@ -31,9 +31,9 @@ const adminAgents = [
   { name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
-  cookSeat,
+  { ...cookSeat, externalHref: cookSeat.href },
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
-  { name: "메일관리자", room: "통신실", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
+  { name: "메일관리자", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   cutSeat,
   brainSeat,
   folderSeat,
@@ -57,7 +57,6 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
 
   const agents = demo ? familySeats : adminAgents;
   const mailHref = "/admin/mail";
-  const gameDevHref = "/admin/game-dev";
   return (
     <section aria-labelledby="agent-office-title" className="relative">
       {lounge ? <LoungeHeader role={role} /> : demo ? (
@@ -142,10 +141,8 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 : agent.name === dbaMenu.name ? dbaMenu.id : null;
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
-                : !demo && agent.name === cookSeat.name ? gameDevHref
                 : null;
-              const privateTask = href === mailHref || href === gameDevHref;
-              const blocked = lounge && (classroom ? !role : privateTask && role !== "admin");
+              const blocked = lounge && (classroom ? !role : href === mailHref && role !== "admin");
               const content = (
                 <>
                   {"workstation" in agent && <DeveloperAvatar />}
@@ -155,8 +152,8 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                     {label}
                     {blocked ? <LockKeyhole size={11} /> : ("externalHref" in agent || (href && !classroom)) && <ArrowUpRight size={13} />}
                   </span>
-                  {"room" in agent && !("workstation" in agent) && !classroom && !shortcut && (
-                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
+                  {"room" in agent && !("externalHref" in agent) && agent.name !== folderSeat.name && !classroom && !shortcut && (
+                    <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{"brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
               );
