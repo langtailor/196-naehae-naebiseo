@@ -21,16 +21,7 @@ export default function AboutPage() {
             className="absolute -top-[42%] -left-[23.25%] h-auto w-[150%] max-w-none"
           />
         </div>
-        <h1 className="mt-5 text-[clamp(2rem,10vw,5rem)] leading-tight font-bold tracking-[-0.04em]">
-          내비서 AI 에이전트
-        </h1>
-        <p className="mt-5 text-base font-semibold text-balance break-keep sm:text-xl">
-          랭테일러가 운영하는 교육용 AI 실습 공간입니다.
-        </p>
-        <p className="mt-3 max-w-[24em] text-sm leading-relaxed text-balance break-keep text-foreground/80 sm:max-w-none sm:text-base">
-          라운지에서 AI 도구와 <Link href="/projects" className="font-medium underline underline-offset-4">실습 프로젝트</Link>를 자유롭게 둘러보세요.<br />
-          수강생은 등록한 이메일로 <Link href="/login" className="font-medium underline underline-offset-4">로그인</Link>해 강의실에서 팀 프로젝트를 진행하세요.
-        </p>
+        <h1 className="mt-5 text-3xl font-bold tracking-tight">내비서 소개</h1>
         <div className="mt-6 grid grid-cols-2 gap-3 text-left">
           {Object.values(toolMenus).map(menu => (
             <div key={menu.id}>
