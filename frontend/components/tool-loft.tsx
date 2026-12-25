@@ -25,10 +25,11 @@ export function OfficeWallCap() {
 
 const stations = [
   {
-    x: 1327,
+    job: "Market Analyst", x: 1327,
     avatar: { hair: "#553670", shirt: "#9760db", style: "bun", accessory: "headset" },
   },
-  { name: quantSeat.name + " · " + quantSeat.role, href: quantSeat.href, x: 1490, avatar: quantSeat },
+  { job: "Quant Trader", name: quantSeat.name + " · " + quantSeat.role, href: quantSeat.href, x: 1490, avatar: quantSeat },
+  { job: "App Developer", x: 1648, avatar: { hair: "#3b2849", shirt: "#167c88", style: "bob", accessory: "phone" } },
 ] as const;
 
 export function ToolLoft({ lounge }: { lounge: boolean }) {
@@ -82,11 +83,12 @@ export function ToolLoft({ lounge }: { lounge: boolean }) {
         const { x, avatar } = station;
         const style = { left: x / 1671 * 100 + "%", top: ((x - apexX) * slope - 82) / 941 * 100 + "%" };
         if (lounge) return (
-          <JobMarker key={x} title={"href" in station ? "Quant Trader" : "Market Analyst"}
+          <JobMarker key={x} title={station.job}
             style={style} className="absolute h-[5cqw] w-[7cqw] -translate-x-1/2 -translate-y-full">
             <OfficeAvatar {...avatar} flip={x > 1415} />
           </JobMarker>
         );
+        if (station.job === "App Developer") return null;
         if (!("href" in station)) {
           return (
             <div key={x} style={style} className="pointer-events-none absolute -translate-x-1/2 -translate-y-full">

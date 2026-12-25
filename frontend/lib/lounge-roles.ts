@@ -182,6 +182,36 @@ export const jobs = {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
     family: loungeUtilities, groups: [], action: projectAction,
   },
+  "App Developer": {
+    ko: "모바일 앱 개발자",
+    description: "휴대폰에서 데이터를 한눈에 볼 수 있도록 화면과 터치 동작을 설계합니다. 랭퀀트의 시세 화면을 예로 들어, 데이터가 늦게 도착하거나 연결이 끊겼을 때 보여줄 화면을 생각해 보세요.",
+    family: [["LangQuants", "금융 데이터와 시세 분석 앱"]],
+    groups: [
+      ["모바일 화면 구현", [
+        ["Android", "https://developer.android.com/", CodeXml],
+        ["SwiftUI", "https://developer.apple.com/documentation/swiftui/", BookOpen],
+      ]],
+      ["개발과 출시", [
+        ["Flutter", "https://docs.flutter.dev/", Boxes],
+        ["Google Play", "https://play.google.com/console/about/", Package],
+      ]],
+    ],
+  },
+  "Game Developer": {
+    ko: "게임 개발자",
+    description: "캐릭터의 움직임과 충돌, 점수 규칙을 코드로 만듭니다. 점프하는 게임을 만든다면 점프 높이와 장애물 간격을 바꿔 가며 난이도를 조절해 보세요.",
+    family: [["LangCook", "재사용할 개발 예제와 컴포넌트"]],
+    groups: [
+      ["게임 엔진", [
+        ["Godot", "https://docs.godotengine.org/en/stable/", BookOpen],
+        ["Unity Learn", "https://learn.unity.com/", Boxes],
+      ]],
+      ["그래픽과 출시", [
+        ["Kenney", "https://www.kenney.nl/assets", ImageIcon],
+        ["Google Play", "https://play.google.com/console/about/", Package],
+      ]],
+    ],
+  },
   Publisher: {
     ko: "웹 퍼블리셔",
     description: "디자인 시안을 HTML과 CSS로 구현합니다. 화면을 좁혀도 글과 버튼이 겹치지 않는지, 키보드만으로 메뉴를 열고 닫을 수 있는지 확인해 보세요.",

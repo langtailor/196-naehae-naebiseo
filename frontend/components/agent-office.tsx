@@ -214,6 +214,9 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 <OfficeAvatar hair="#382836" shirt="#517a55" style="cap" accessory="camera" flip={false} />
               </JobMarker>
               <JobMarker title="Lounge Guide" placement="above" className="absolute left-1/2 top-1/2 h-[9cqw] w-[6%] -translate-x-1/2 -translate-y-1/2" />
+              <JobMarker title="Game Developer" className="absolute left-[52.6%] top-[59.5%] -translate-x-1/2 -translate-y-full">
+                <OfficeAvatar hair="#362144" shirt="#764bc6" style="cap" accessory="gamepad" flip />
+              </JobMarker>
               <JobMarker title="Lab Assistant" placement="side" className="absolute left-[38.3%] top-[67.6%] h-[3.4cqw] w-[4%] -translate-x-1/2 -translate-y-full" />
               <JobMarker title="Students" className="absolute left-[18.5%] top-[59.6%] h-[8.4cqw] w-[10%] -translate-x-1/2 -translate-y-full" />
               <JobMarker title="Publisher" className="absolute left-[19.66%] top-[82.2%] h-[7.4cqw] w-[7.5%] -translate-x-1/2 -translate-y-full" />
