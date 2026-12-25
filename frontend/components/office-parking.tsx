@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { claude } from "@/lib/ai-tools";
 import { OfficeAvatar } from "./office-avatar";
 
 const cars = [
@@ -6,10 +8,15 @@ const cars = [
   { bay: 0, paint: "#acbaca", highlight: "#f9fafc" },
 ];
 
-function ParkedCar({ bay, paint, highlight }: (typeof cars)[number]) {
+function carPosition(bay: number) {
   const u = 34 + bay * 117;
+  return { x: 900 + u + 93, y: 932 + (93 - u) * 0.54 };
+}
+
+function ParkedCar({ bay, paint, highlight }: (typeof cars)[number]) {
+  const { x, y } = carPosition(bay);
   return (
-    <g transform={`translate(${900 + u + 93} ${932 + (93 - u) * 0.54})`} stroke="#25243a" strokeWidth="3" strokeLinejoin="round">
+    <g transform={`translate(${x} ${y})`} stroke="#25243a" strokeWidth="3" strokeLinejoin="round">
       <path fill="#15182a" opacity=".46" d="M-6 6 68-34 208 40 135 81Z" />
       <path fill={paint} d="M0-26 72-65 204 6V30l-72 39L0-2Z" />
       <path fill={highlight} d="M0-26 72-65 204 6l-72 39Z" />
@@ -41,9 +48,10 @@ function ParkedCar({ bay, paint, highlight }: (typeof cars)[number]) {
 }
 
 export function OfficeParking() {
+  const whiteCar = carPosition(0);
   return (
-    <div aria-hidden="true" className="pointer-events-none">
-      <svg viewBox="0 0 1760 1160" shapeRendering="crispEdges"
+    <div className="pointer-events-none">
+      <svg aria-hidden="true" viewBox="0 0 1760 1160" shapeRendering="crispEdges"
         className="absolute -z-10 left-0 top-0 h-auto w-[calc(100%*1760/1671)] drop-shadow-md">
         <path fill="#504354" stroke="#403039" strokeWidth="3" d="M900 1064 1214 1102 1744 816v18l-530 286-314-40Z" />
         <path fill="#ab8061" d="M900 1064 1214 1102v16l-314-40Z" />
@@ -74,6 +82,13 @@ export function OfficeParking() {
           <path fill="#fff9e7" fillRule="evenodd" d="M-12-89H8v4h5v16H8v4H-4v9h-8ZM-4-82v10h9v-10Z" />
         </g>
       </svg>
+      <a href={claude[1]} target="_blank" rel="noopener noreferrer"
+        aria-label="Claude 바로가기 (새 탭)" title="Claude 바로가기"
+        style={{ left: (whiteCar.x + 88.5) / 1671 * 100 + "%", top: (whiteCar.y - 49) / 941 * 100 + "%" }}
+        className="group pointer-events-auto absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-orange-600">
+        <Image src={`/footer/${claude[2]}`} alt="" width={48} height={48} unoptimized
+          className="size-[3.5cqw] max-w-none scale-y-[0.54] transition-transform group-hover:scale-x-110 group-hover:scale-y-[0.59]" />
+      </a>
       <div className="absolute bottom-[7%] left-[64%]">
         <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
       </div>
