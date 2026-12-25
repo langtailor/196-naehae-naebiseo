@@ -25,11 +25,13 @@ function GrokParkingMark() {
         <rect x="-22" y="-8" width="140" height="112" fill="transparent" />
         <rect y="4" width="96" height="96" rx="19" fill="#262836" />
         <rect width="96" height="96" rx="19" fill="#101014" stroke="#c4c6cb" strokeWidth="2" />
-        <path fill="url(#parking-grok-silver)" stroke="#fff" strokeWidth="1.5"
-          d="M1 36C25 5 78 10 95 56V77Q95 95 77 95H19Q1 95 1 77Z" />
-        <g fill="#09090b" transform="rotate(-32 56 48)">
-          <rect x="39" y="30" width="13" height="32" rx="6.5" />
-          <rect x="67" y="31" width="10" height="30" rx="5" />
+        <g transform="rotate(-90 48 48)">
+          <path fill="url(#parking-grok-silver)" stroke="#fff" strokeWidth="1.5"
+            d="M1 36C25 5 78 10 95 56V77Q95 95 77 95H19Q1 95 1 77Z" />
+          <g fill="#09090b" transform="rotate(-32 56 48)">
+            <rect x="39" y="30" width="13" height="32" rx="6.5" />
+            <rect x="67" y="31" width="10" height="30" rx="5" />
+          </g>
         </g>
       </g>
     </a>
