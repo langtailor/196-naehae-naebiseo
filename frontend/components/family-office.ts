@@ -11,6 +11,21 @@ export const quantSeat = {
   color: "#a7bfd1", path: "M1060 106 L1360 248 1360 340 1315 365 1315 440 1215 505 1025 365 1025 280 1060 230 Z",
 } as const;
 
+export const folderSeat = {
+  ...langFolder, role: "데이터 가공실", room: "데이터 가공실",
+  intro: "RAG와 머신러닝에 필요한 데이터를 수집하고 전처리하는 공통 모듈입니다. 파일 업로드·다운로드, 문서 형식 변환과 분류를 맡습니다. 데이터를 프로파일링하고 정제해 랭브레인과 다른 모듈에 전달합니다.",
+  x: 1400, y: 515, hair: "#36243a", shirt: "#2978c6", style: "bun", accessory: "glasses",
+  color: "#246ac7", path: "M1360 248 L1660 390 1660 530 1470 610 1215 505 1315 440 1315 365 1360 340 Z",
+} as const;
+
+export const secretarySeat = {
+  name: "내비서", role: "랭테일러 비서", room: "비서실",
+  intro: "랭테일러의 일정과 요청을 정리하고 담당자를 안내합니다.",
+  icon: "/logo/langtailor-logo.webp", href: "/admin/mail",
+  x: 526, y: 401, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "headset",
+  color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
+} as const;
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
@@ -41,20 +56,9 @@ export const familySeats = [
     x: 342, y: 515, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses",
     color: "#aebb62", path: "M10 390 L300 240 305 335 455 450 500 410 600 510 415 515 200 610 10 530 Z",
   },
-  {
-    ...langFolder, role: "데이터 가공실", room: "데이터 가공실",
-    intro: "RAG와 머신러닝에 필요한 데이터를 수집하고 전처리하는 공통 모듈입니다. 파일 업로드·다운로드, 문서 형식 변환과 분류를 맡습니다. 데이터를 프로파일링하고 정제해 랭브레인과 다른 모듈에 전달합니다.",
-    x: 1400, y: 515, hair: "#36243a", shirt: "#2978c6", style: "bun", accessory: "glasses",
-    color: "#246ac7", path: "M1360 248 L1660 390 1660 530 1470 610 1215 505 1315 440 1315 365 1360 340 Z",
-  },
+  folderSeat,
   quantSeat,
-  {
-    name: "내비서", role: "랭테일러 비서", room: "비서실",
-    intro: "랭테일러의 일정과 요청을 정리하고 담당자를 안내합니다.",
-    icon: "/logo/langtailor-logo.webp", href: "/admin/mail",
-    x: 526, y: 401, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "headset",
-    color: "#aebb62", path: "M300 240 L610 106 630 280 647 365 500 410 455 450 305 335 Z",
-  },
+  secretarySeat,
   {
     name: "랭브레인", brand: "LangBrain", role: "세컨드 브레인", room: "세컨드 브레인",
     tagline: "당신만의 세컨드 브레인",
