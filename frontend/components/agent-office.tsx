@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, Sparkles, Upload, X } from "lucide-react";
+import { ArrowUpRight, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
@@ -15,20 +15,19 @@ import { OfficeViewport } from "./office-viewport";
 import { DeveloperAndroid, OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
-import { cookSeat, cutSeat, developerDesk, familySeats, folderSeat, secretarySeat } from "./family-office";
+import { cookSeat, cutSeat, developerDesk, familySeats, folderSeat, keepSeat, secretarySeat } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
   { name: "개발자", room: "제품 개발실", ...developerDesk },
   { ...secretarySeat, x: 593, y: 341, label: "내비서 · 실습용 데모 에이전트" },
   { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
-  { name: "AI 강사", room: "강의실", x: 393, y: 520, hair: "#423346", shirt: "#467b9f", style: "short", accessory: "glasses" },
+  keepSeat,
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
   cookSeat,
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
-  { name: "페르소나", room: "페르소나 관리", x: 209, y: 536, hair: "#36243a", shirt: "#328d8d", style: "bun", accessory: "glasses" },
   { name: "메일관리자", room: "메일 관리", x: 420, y: 390, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   cutSeat,
   { name: "헤드헌터", room: "포트 프로필", x: 837, y: 663, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "tie" },
@@ -48,7 +47,6 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
 
   const agents = demo ? familySeats : adminAgents;
   const mailHref = "/admin/mail";
-  const personaHref = "/admin/persona";
   const gameDevHref = "/admin/game-dev";
   return (
     <section aria-labelledby="agent-office-title">
@@ -59,9 +57,6 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <h1 id="agent-office-title" className="mr-auto text-base font-bold sm:text-xl">
             <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 사무실
           </h1>
-          <Link href={personaHref} className="flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
-            <Sparkles size={15} /> 페르소나 관리
-          </Link>
           <Link href={mailHref} className="flex items-center gap-1 text-sm font-semibold hover:underline min-[900px]:hidden">
             <Mail size={15} /> 메일 관리
           </Link>
@@ -77,10 +72,8 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
               alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "중앙에 LangBrain? 로고가 새겨진 도트 사무실"}
               priority unoptimized className="block h-auto w-full" />
           </div>
-          {demo && (
-            <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
+          <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
               className="pointer-events-none absolute bottom-[41%] left-[8%] h-auto w-[6%] drop-shadow-md" />
-          )}
           <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="pointer-events-none absolute inset-0 size-full">
               {!demo && (
                 <>
@@ -98,6 +91,15 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                   <OfficeWallCap />
                 </>
               )}
+              {/* Neural network display on the angled whiteboard. */}
+              <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
+                <rect width="76" height="54" rx="2" fill="#102f46" />
+                <path d="M10 14 38 9 66 27 38 45 10 14M10 40 38 9M10 40 38 45M10 14 38 27 10 40M38 27H66"
+                  stroke="#55bbdf" strokeWidth="2" fill="none" />
+                {[[10,14],[10,40],[38,9],[38,27],[38,45],[66,27]].map(([x,y]) => (
+                  <circle key={y + "-" + x} cx={x} cy={y} r="4" fill="#81fff1" />
+                ))}
+              </g>
               {/* LangBrain? — pixel lettering aligned with the floor crest. */}
               <g transform="translate(740 507) scale(3.4 3.1)" fill="#99560e" fillRule="evenodd" pointerEvents="none">
                 <path d="M0 0h1.3v5.8H5V7H0Z" />
@@ -115,15 +117,6 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           {!demo && <LangUtilities />}
           {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
-              {/* Neural network display on the angled whiteboard. */}
-              <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
-                <rect width="76" height="54" rx="2" fill="#102f46" />
-                <path d="M10 14 38 9 66 27 38 45 10 14M10 40 38 9M10 40 38 45M10 14 38 27 10 40M38 27H66"
-                  stroke="#55bbdf" strokeWidth="2" fill="none" />
-                {[[10,14],[10,40],[38,9],[38,27],[38,45],[66,27]].map(([x,y]) => (
-                  <circle key={y + "-" + x} cx={x} cy={y} r="4" fill="#81fff1" />
-                ))}
-              </g>
               {familySeats.map(seat => (
                 <path key={seat.name} d={seat.path}
                   className="cursor-pointer fill-transparent transition-colors hover:fill-white/15"
@@ -138,11 +131,10 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
             {agents.map(agent => {
               const label = "label" in agent ? agent.label
                 : "workstation" in agent ? "개발자" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
-              const classroom = !demo && agent.name === "AI 강사";
+              const classroom = !demo && agent.name === keepSeat.name;
               const photographer = !demo && agent.name === "사진작가";
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
-                : agent.name === "페르소나" ? personaHref
                 : !demo && agent.name === cookSeat.name ? gameDevHref
                 : null;
               const content = (
@@ -158,7 +150,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                   <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
                     {label}
-                    {href && <ArrowUpRight size={13} />}
+                    {href && !classroom && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && !classroom && !photographer && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
@@ -173,7 +165,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                   className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
                   style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
                   {href ? (
-                    <Link href={href} aria-label={agent.name}
+                    <Link href={href} aria-label={classroom ? label + " · 강의실 이동" : agent.name}
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>
