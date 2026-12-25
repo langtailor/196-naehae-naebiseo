@@ -1,6 +1,6 @@
 import {
   BookOpen, Boxes, Camera, ChartLine, CodeXml, Database, Film, GitPullRequest,
-  ImageIcon, Landmark, Mail, Notebook, Package,
+  ImageIcon, Landmark, Layers, Leaf, Mail, Notebook, Package, Zap,
   Send, ShieldCheck, Speech, Table2, Terminal, type LucideIcon,
 } from "lucide-react";
 import { aiCreation, aiDevelopment, aiToolGroups } from "./ai-tools";
@@ -64,7 +64,32 @@ export const jobs = {
     ko: "소프트웨어 개발자",
     description: "프로그램을 설계하고 코드를 작성해 문제를 해결합니다. 개발 지식 검색에서 강의 영상과 예제 코드를 찾아보세요.",
     family: [["LangTailor", "AI 제품 개발과 교육"]],
-    groups: [["코드와 질문", [github, ["Stack Overflow", "https://stackoverflow.com/", CodeXml]]], ["공식 문서", [mdn, python]]],
+    groups: [
+      ["스프링(자바)", [
+        ["Spring 공식 사이트", "https://spring.io/", Leaf, "#438622"],
+        ["프로젝트 생성", "https://start.spring.io/", Boxes],
+        ["Spring 실습 가이드", "https://spring.io/guides/", BookOpen],
+        ["Java 기초", "https://dev.java/learn/", CodeXml],
+      ]],
+      ["패스트(파이썬)", [
+        ["FastAPI 공식 사이트", "https://fastapi.tiangolo.com/ko/", Zap, "#008575"],
+        ["API 만들기", "https://fastapi.tiangolo.com/ko/tutorial/", CodeXml],
+        python,
+        ["Pydantic 데이터 검증", "https://docs.pydantic.dev/latest/", ShieldCheck],
+      ]],
+      ["닷넷(C#)", [
+        [".NET 공식 사이트", "https://dotnet.microsoft.com/ko-kr/", Layers, "#6234b7"],
+        ["C# 가이드", "https://learn.microsoft.com/ko-kr/dotnet/csharp/", BookOpen],
+        ["ASP.NET Core", "https://dotnet.microsoft.com/ko-kr/apps/aspnet", Boxes],
+        ["C 언어 별도 참고", "https://learn.microsoft.com/ko-kr/cpp/c-language/c-language-reference?view=msvc-170", CodeXml],
+      ]],
+      ["넥스트(리액트)", [
+        ["Next.js 공식 사이트", "https://nextjs.org/", CodeXml],
+        ["Next.js 문서", "https://nextjs.org/docs", BookOpen],
+        ["웹 앱 만들기", "https://nextjs.org/learn", Terminal],
+        ["React 기초", "https://ko.react.dev/learn", Boxes],
+      ]],
+    ],
     action: { label: "개발 지식 검색", menu: "development-search" },
   },
   Messenger: {
