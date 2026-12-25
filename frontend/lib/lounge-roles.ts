@@ -34,8 +34,7 @@ export type Job = {
 };
 
 export function brandLink(name: keyof typeof brands) {
-  const { href, icon } = brands[name];
-  return { href, icon };
+  return { href: brands[name].href, icon: brands.Naebiseo.icon };
 }
 
 const github = devTools[0];
@@ -58,7 +57,7 @@ const economy = ["경제 통계", [ecos, kosis]] as const;
 const classroom = { label: "강의실 입장", access: "classroom" } as const;
 export const projectAction = { label: "실습 프로젝트 보기", href: "https://www.naebiseo.com/projects" } as const;
 
-export const loungeUtilities: Job["family"] = [["Naebiseo", "내비서 에이전트 라운지"]];
+export const loungeUtilities: Job["family"] = [["Naebiseo", "에이전트 라운지"]];
 
 export const jobs = {
   Developer: {
