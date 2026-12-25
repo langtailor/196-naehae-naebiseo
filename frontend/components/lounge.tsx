@@ -1,20 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Grid2X2, PanelsTopLeft, Sparkles, Terminal } from "lucide-react";
-import { projectAction } from "@/lib/lounge-roles";
+import { ArrowRight, Grid2X2, Sparkles, Terminal } from "lucide-react";
 import type { Session } from "@/lib/store";
 import { OfficePopover, toolMenus } from "./office-popover";
 import hero from "@/public/logo/langkeep_education_hero.png";
-
-export function ProjectShortcut() {
-  // 칠판 윗변의 중점 (195, 325)에 버튼 중심을 맞춘다.
-  return (
-    <Link href={projectAction.href}
-      className="absolute left-[11.67%] top-[34.56%] flex min-h-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-teal-700/50 bg-background px-2 text-[clamp(11px,1.15cqw,14px)] font-semibold text-foreground shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-teal-600">
-      <PanelsTopLeft size={14} /> 실습 프로젝트
-    </Link>
-  );
-}
 
 const control = "inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-semibold hover:bg-muted sm:px-4 sm:text-sm";
 
