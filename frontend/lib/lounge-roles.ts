@@ -151,7 +151,7 @@ export const jobs = {
   "AI Specialist": {
     ko: "AI 활용 전문가",
     description: "작업에 맞는 AI 도구를 고르고 결과를 비교합니다. 같은 질문을 여러 모델에 입력해 답변의 차이를 살펴보세요.",
-    family: [],
+    family: [["LangCut", "AI 영상과 숏폼 제작"]],
     groups: aiToolGroups,
   },
   "Social Media Manager": {
