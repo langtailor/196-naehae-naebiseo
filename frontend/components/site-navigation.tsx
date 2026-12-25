@@ -4,17 +4,11 @@ import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./site-navigation.module.css";
-import { Grid2X2, LogOut, Moon, Sun } from "lucide-react";
+import { LogOut, Moon, Sun } from "lucide-react";
 import { SeoulClock } from "./seoul-clock";
 import { Button } from "@/components/ui/button";
-import { langFolder } from "@/lib/langfolder";
 import { api } from "@/lib/api";
 import { useAppStore, type Session } from "@/lib/store";
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-const launcherItemClass = "group flex flex-col items-center rounded-xl py-2 text-[11px] font-medium leading-4";
-// Account for the different transparent margins in the source images.
-const launcherIconClass = "object-contain transition-transform duration-200 ease-out group-hover:scale-140 group-focus-visible:scale-140 motion-reduce:transition-none";
 
 function subscribeTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -84,46 +78,12 @@ export function SiteNavigation({ logo, brand, slogan }: SiteNavigationProps) {
           </Link>
         </Button>
         <SeoulClock />
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button type="button" variant="ghost" size="icon" className="size-[38px]" aria-label="도구 런처" title="도구 런처">
-              <Grid2X2 aria-hidden="true" />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent
-            align="end"
-            sideOffset={12}
-            collisionPadding={8}
-            aria-label="도구 런처"
-            className="grid w-[min(14rem,calc(100vw-1rem))] grid-cols-2 px-0 py-1.5"
-          >
-            <PopoverClose asChild>
-              {loggedIn ? (
-                <button type="button" className={launcherItemClass} onClick={logout}>
-                  <LogOut aria-hidden="true" className={`${launcherIconClass} my-2 size-8`} />
-                  로그아웃
-                </button>
-              ) : (
-                <Link href="/login" className={launcherItemClass}>
-                  <Image
-                    src="/images/랭패밀리-아이콘/로그인.webp"
-                    alt=""
-                    width={48}
-                    height={48}
-                    className={`${launcherIconClass} my-2 size-8`}
-                  />
-                  로그인
-                </Link>
-              )}
-            </PopoverClose>
-            <PopoverClose asChild>
-              <Link href={langFolder.uploadHref} className={launcherItemClass}>
-                <Image src={langFolder.icon} alt="" width={68} height={68} className={`${launcherIconClass} size-12`} />
-                파일관리
-              </Link>
-            </PopoverClose>
-          </PopoverContent>
-        </Popover>
+        {loggedIn && (
+          <Button type="button" variant="ghost" size="icon" className="size-[38px]"
+            aria-label="로그아웃" title="로그아웃" onClick={logout}>
+            <LogOut aria-hidden="true" />
+          </Button>
+        )}
         <Button
           type="button"
           variant="outline"
