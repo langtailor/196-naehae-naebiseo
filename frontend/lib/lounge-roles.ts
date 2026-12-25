@@ -69,7 +69,7 @@ export const jobs = {
   "Mail Administrator": {
     ko: "메일 관리자",
     description: "이메일 발송과 수신 상태를 관리합니다. 내비서에서는 강사가 메일 목록을 확인하고 새 메일을 작성할 수 있습니다.",
-    family: [["Naebiseo", "강사용 메일 관리"]],
+    family: [],
     groups: [["메일 서비스", [["Gmail", "https://mail.google.com/", Mail]]], ["발송 도구", [["Resend", "https://resend.com/", Send]]]],
     action: { label: "메일 관리", access: "mail" },
   },
