@@ -268,9 +268,22 @@ export const jobs = {
     ko: "라운지 안내 로봇", description: "라운지에서 만날 수 있는 직무와 실습 주제를 안내합니다. 캐릭터를 선택해 업무와 도구를 살펴보세요.",
     family: [["Naebiseo", "에이전트 라운지"]], groups: [["개발 입문", [python]], ["기록 방법", [markdown]]], action: projectAction,
   },
-  "Lab Assistant": {
-    ko: "실습 보조 로봇", description: "개발에 필요한 부품과 도구를 알아보는 역할입니다. 패키지와 예제 코드를 찾아보세요.",
-    family: [["LangCook", "개발 부품과 예제"]], groups: [["예제", [github]], ["패키지", [["PyPI", "https://pypi.org/", Package]]]],
+  "IoT Engineer": {
+    ko: "사물인터넷 엔지니어",
+    description: "센서와 기기를 네트워크에 연결해 데이터를 주고받도록 합니다. 아두이노로 온도를 측정하고 라즈베리 파이에서 측정값을 모아 웹 화면에 표시해 보세요.",
+    family: [["LangCook", "개발 부품과 예제"]],
+    groups: [
+      ["라즈베리 파이", [
+        ["Raspberry Pi", "https://www.raspberrypi.com/", Boxes],
+        ["공식 문서", "https://www.raspberrypi.com/documentation/", BookOpen],
+        ["실습 프로젝트", "https://projects.raspberrypi.org/en/", CodeXml],
+      ]],
+      ["아두이노", [
+        ["Arduino", "https://www.arduino.cc/", Boxes],
+        ["공식 문서", "https://docs.arduino.cc/", BookOpen],
+        ["LED 깜빡이기", "https://docs.arduino.cc/built-in-examples/basics/Blink/", CodeXml],
+      ]],
+    ],
   },
 } satisfies Record<string, Job>;
 export type JobTitle = keyof typeof jobs;

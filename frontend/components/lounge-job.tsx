@@ -37,7 +37,7 @@ export function JobMarker({ title, children, className, style, placement = "belo
   const content = (
     <>
       {children}
-      <span className={`${position} ${title === "Students" ? "translate-x-[1cqw]" : ""} ${placement === "inline" ? "" : "whitespace-nowrap"} flex items-center justify-center gap-1 rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md hover:bg-[#d9f5e9]`}>
+      <span className={`${position} ${placement === "inline" ? "" : "whitespace-nowrap"} flex items-center justify-center gap-1 rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md hover:bg-[#d9f5e9]`}>
         {placement !== "inline" && <span className="size-1.5 rounded-full bg-emerald-400" />}
         <span>
           {title}
