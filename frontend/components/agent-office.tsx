@@ -27,7 +27,7 @@ import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, k
 const adminAgents = [
   { name: "랭테일러", room: "개발자 서재", ...developerDesk },
   { name: "강의실 입장", room: "강의실", x: 134, y: 538, hair: keepSeat.hair, shirt: keepSeat.shirt, style: keepSeat.style, accessory: keepSeat.accessory },
-  { name: "랭킵 · 마크다운 노트", room: "Markdown으로 기록하고 정리하는 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
+  { name: "랭킵 · 마크다운 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
   { name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
@@ -155,7 +155,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                     {label}
                     {blocked ? <LockKeyhole size={11} /> : ("externalHref" in agent || (href && !classroom)) && <ArrowUpRight size={13} />}
                   </span>
-                  {!("workstation" in agent) && !classroom && !shortcut && (
+                  {"room" in agent && !("workstation" in agent) && !classroom && !shortcut && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
