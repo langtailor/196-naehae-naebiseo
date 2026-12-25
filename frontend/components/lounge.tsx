@@ -1,32 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Grid2X2, Sparkles, Terminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Session } from "@/lib/store";
-import { OfficePopover, toolMenus } from "./office-popover";
+import { OfficePopover } from "./office-popover";
 import hero from "@/public/logo/langkeep_education_hero.png";
-
-const control = "inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-semibold hover:bg-muted sm:px-4 sm:text-sm";
 
 export function LoungeHeader({ role }: { role: Session["role"] | null }) {
   return (
     <>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-3 sm:px-3">
-        <div className="flex w-full items-center justify-between gap-4 md:w-auto">
-          <h1 id="agent-office-title" className="text-lg font-bold tracking-tight sm:text-xl">
-            <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 라운지
-          </h1>
-        </div>
-        <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
-          {Object.values(toolMenus).map(({ id, name }) => (
-            <button key={id} type="button" popoverTarget={id} className={control}>
-              {id === toolMenus.ai.id ? <Sparkles size={15} /> : <Terminal size={15} />} {name}
-            </button>
-          ))}
-          <button type="button" popoverTarget="lang-utilities" className={control}>
-            <Grid2X2 size={15} /> 랭 유틸리티
-          </button>
-        </div>
-      </div>
+      <h1 id="agent-office-title" className="mb-2 text-lg font-bold tracking-tight sm:px-3 sm:text-xl">
+        <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 라운지
+      </h1>
       <Link href="/about" className="group relative z-10 mx-auto flex w-full max-w-72 flex-col items-center gap-1 rounded-lg text-sm font-semibold lg:absolute lg:top-13 lg:left-3 lg:mx-0 lg:w-[28vw] lg:max-w-96">
         <span className="relative block aspect-[2.8] w-full overflow-hidden">
           <Image src={hero} alt="" sizes="(min-width: 1372px) 576px, (min-width: 1024px) 42vw, 432px"
