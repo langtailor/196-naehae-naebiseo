@@ -1,7 +1,6 @@
 "use client";
 
 import { useSeoulClock } from "./seoul-clock";
-import android from "@/assets/office-android.webp";
 import styles from "./office-life.module.css";
 
 const sampleQuotes = [
@@ -87,18 +86,6 @@ export function OfficeBoard() {
   );
 }
 
-export function DeveloperAndroid() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 1670 942" className={styles.motion}>
-      <g transform="translate(1012 234)">
-        <ellipse rx="22" ry="6" fill="#141227" opacity=".4" />
-        <image href={android.src} x="-16" y="-118" width="32" height="118" />
-      </g>
-    </svg>
-  );
-}
-
-// The robots use the same 1670 × 942 coordinates as the room hit areas.
 export function OfficeMotion({ demo }: { demo: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 1670 942" className={styles.motion}>

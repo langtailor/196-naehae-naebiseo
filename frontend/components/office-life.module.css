@@ -210,3 +210,9 @@
   top: clamp(180px, anchor(top, 60%), 100dvh);
   transform: translate(-50%, calc(-100% - 10px));
 }
+
+/* 긴 검색 목록은 지도 스크롤 위치와 관계없이 화면 안에 둔다. */
+.shortcuts.bubble[id="development-search"] {
+  top: 50%;
+  width: min(440px, 92vw);
+}

@@ -1,7 +1,6 @@
-import productLab from "@/assets/product-lab.webp";
 import { langFolder } from "@/lib/langfolder";
 
-export const developerDesk = { x: 835, y: 251, workstation: productLab } as const;
+export const developerDesk = { x: 832, y: 274, workstation: true } as const;
 
 export const quantSeat = {
   name: "랭퀀트", role: "자동매매", room: "자동매매실",
@@ -56,13 +55,13 @@ export const brainSeat = {
   intro: "내 문서와 경험을 기억하고, 필요한 순간에 지식을 찾아 연결하는 맞춤형 개인 AI입니다.",
   icon: "/images/랭패밀리-아이콘/랭브레인.webp", href: "https://langbrains.com/",
   x: 835, y: 861, hair: "#362955", shirt: "#8254cd", style: "bob", accessory: "headset",
-  color: "#8751bc", path: "M634 849 L669 745 723 724 748 705 922 705 983 740 998 745 1037 849 949 893 720 893 Z",
+  color: "#237973", path: "M634 849 L669 745 723 724 748 705 922 705 983 740 998 745 1037 849 949 893 720 893 Z",
 } as const;
 
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
-    name: "랭테일러", role: "제품 개발실", room: "제품 개발실",
+    name: "랭테일러", role: "개발 지식 검색", room: "개발자 서재",
     intro: "업무에 필요한 AI 제품을 설계하고, 시제품을 개발해 성능을 검증합니다.",
     icon: "/images/랭패밀리-아이콘/랭테일러-바늘.webp", href: "https://langtailor.com/",
     ...developerDesk,

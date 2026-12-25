@@ -14,14 +14,16 @@ import { GardenDeck, GardenDetails } from "./office-garden";
 import { useAppStore } from "@/lib/store";
 import { LoungeHeader, ProjectMenu } from "./lounge";
 import { OfficeViewport } from "./office-viewport";
-import { DeveloperAndroid, OfficeMotion } from "./office-life";
+import { DeveloperStudy, BrainWorkstation } from "./office-workstations";
+import { KnowledgeSearch } from "./knowledge-search";
+import { OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
 import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, keepSeat, secretarySeat } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
-  { name: "개발자", room: "제품 개발실", ...developerDesk },
+  { name: "랭테일러", room: "개발자 서재", ...developerDesk },
   { ...secretarySeat, x: 593, y: 341, label: "내비서 · 전체 프로젝트 보기" },
   { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   keepSeat,
@@ -44,6 +46,10 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<OfficeSeat>(familySeats[0]);
   function openSeat(seat: OfficeSeat) {
+    if ("workstation" in seat) {
+      document.getElementById("development-search")?.showPopover();
+      return;
+    }
     setSelected(seat);
     dialog.current?.showModal();
   }
@@ -84,7 +90,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   <filter id="office-floor-blend"><feGaussianBlur stdDeviation="5" /></filter>
                   <mask id="office-overlays">
                     <path fill="white" filter="url(#office-floor-blend)" d="M730 353H940L971 394 1050 436V511L890 606H780L620 511V436L700 394Z" />
-                    <path fill="white" d="M966 77H1029V208L1000 215H966Z" />
+
                     <path fill="white" d="M310 242L611 115V240L629 250V365L516 439 465 413 418 429 418 384 310 337Z" />
                     <path fill="white" d="M1350 344V248L1640 395V510L1470 603 1274 529 1215 517V494L1258 472V390Z" />
                     <path fill="white" d="M204 586L405 506 448 516 520 540 627 610V672L475 773 204 632Z" />
@@ -95,6 +101,8 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   <OfficeWallCap />
                 </>
               )}
+              <DeveloperStudy />
+              <BrainWorkstation />
               {/* Neural network display on the angled whiteboard. */}
               <g transform="translate(284 406) skewY(-26)" pointerEvents="none">
                 <rect width="76" height="54" rx="2" fill="#102f46" />
@@ -134,9 +142,10 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           <ul>
             {agents.map(agent => {
               const label = "label" in agent ? agent.label
-                : "workstation" in agent ? "개발자" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
+                : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === keepSeat.name;
-              const shortcut = demo ? null
+              const shortcut = "workstation" in agent ? "development-search"
+                : demo ? null
                 : agent.name === secretarySeat.name ? "lounge-projects"
                 : agent.name === "사진작가" ? "office-social" : null;
               const href = classroom ? "/classroom"
@@ -147,13 +156,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               const blocked = lounge && (classroom ? !role : privateTask && role !== "admin");
               const content = (
                 <>
-                  {"workstation" in agent && (
-                    <>
-                      <Image src={agent.workstation} alt="홀로그램과 코드 모니터 앞에서 작업하는 개발자"
-                        unoptimized className="h-[12.9cqw] w-full rounded-b-md object-cover object-top drop-shadow-md" />
-                      <DeveloperAvatar />
-                    </>
-                  )}
+                  {"workstation" in agent && <DeveloperAvatar />}
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
                   <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
@@ -168,7 +171,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 </>
               );
               const marker = "workstation" in agent
-                ? "flex w-[18cqw] justify-center"
+                ? "flex h-[10cqw] w-[11cqw] justify-center"
                 : "flex h-[5cqw] w-[6cqw] items-end justify-center";
               return (
                 <li key={agent.name}
@@ -203,7 +206,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           </ul>
           {!demo && <SocialShortcuts />}
           {!demo && <ProjectMenu />}
-          <DeveloperAndroid />
+          <KnowledgeSearch />
           <OfficeMotion demo={demo} />
           </div>
         </div>
