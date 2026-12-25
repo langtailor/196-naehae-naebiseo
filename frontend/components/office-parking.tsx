@@ -3,8 +3,8 @@ import { OfficeAvatar } from "./office-avatar";
 
 const cars = [
   { bay: 3, service: chatGPT, roof: "#c1edff", paint: "#2776b5", highlight: "#65bcf2" },
-  { bay: 1, service: gemini, roof: "#fffdf6", paint: "#bc4342", highlight: "#ff8271" },
-  { bay: 0, service: claude, roof: "#fffdf6", paint: "#acbaca", highlight: "#f9fafc" },
+  { bay: 1, service: claude, roof: "#ffe1bf", paint: "#ec934f", highlight: "#ffbd80" },
+  { bay: 0, service: gemini, roof: "#fffdf6", paint: "#acbaca", highlight: "#f9fafc" },
 ];
 
 function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[number]) {
@@ -24,7 +24,8 @@ function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[numbe
         <path fill={roof} d="M31-44 99-80l47 25-68 37Z" />
         <path fill="#29425a" d="M78-18 146-55 171-12 103 25Z" />
         <path fill="#7fb5c8" stroke="none" d="M84-17 145-50l5 9-61 33Zm17 24 58-32 3 6-58 32Z" />
-        <image href={`/footer/${icon}`} transform="translate(58.5 -67) scale(1 .6)" width="60" height="60" />
+        <image href={`/footer/${icon}`} transform="translate(58.5 -67) scale(1 .6)" width="60" height="60"
+          className={service === claude ? "brightness-75 saturate-200" : undefined} />
         <path fill="#293047" d="M132 45 204 6v23l-72 40Z" />
         <g transform="translate(132 45) skewY(-28.37)" stroke="none">
           <path fill="#fff1a6" d="M4 3h16v8H4zm48 0h16v8H52Z" />
