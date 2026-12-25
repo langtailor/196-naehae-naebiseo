@@ -1,7 +1,7 @@
 import {
   BookOpen, Boxes, Camera, ChartLine, CodeXml, Database, Film, GitPullRequest,
   ImageIcon, Landmark, Mail, Notebook, Package,
-  Send, Speech, Table2, Terminal, type LucideIcon,
+  Send, ShieldCheck, Speech, Table2, Terminal, type LucideIcon,
 } from "lucide-react";
 import { aiCreation, aiDevelopment, aiToolGroups } from "./ai-tools";
 import { dbaMenu } from "./dba-tools";
@@ -181,6 +181,21 @@ export const jobs = {
   Students: {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
     family: loungeUtilities, groups: [], action: projectAction,
+  },
+  "Security Engineer": {
+    ko: "보안 담당자",
+    description: "계정 권한과 소프트웨어 업데이트를 점검하고 보안 사고에 대응합니다. 팀 프로젝트에서 누가 자료를 읽고 수정할 수 있는지 확인하고, 바꿔야 할 권한을 기록해 보세요.",
+    family: [["LangKeep", "보안 점검 목록과 조치 이력 기록"]],
+    groups: [
+      ["보안 가이드", [
+        ["OWASP Top 10", "https://top10.owasp.org/", ShieldCheck],
+        ["NIST CSF", "https://www.nist.gov/cyberframework", BookOpen],
+      ]],
+      ["보안 공지", [
+        ["KISA 보호나라", "https://www.krcert.or.kr/", ShieldCheck],
+        ["GitHub 보안 권고", "https://github.com/advisories", Database],
+      ]],
+    ],
   },
   "App Developer": {
     ko: "모바일 앱 개발자",
