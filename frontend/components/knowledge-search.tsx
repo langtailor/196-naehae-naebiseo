@@ -98,8 +98,8 @@ export function KnowledgeSearch() {
           ))}
         </ul>
         {!results.length && <p className="py-4 text-center">검색 결과가 없습니다. 다른 단어로 검색해 보세요.</p>}
-        {channel && (
-          <a href={channel + (query.trim() ? "/search?query=" + encodeURIComponent(query.trim()) : "/videos")}
+        {(!query.trim() || channel) && (
+          <a href={query.trim() ? channel + "/search?query=" + encodeURIComponent(query.trim()) : "https://langtailor.com/"}
             target="_blank" rel="noopener noreferrer" className="mt-1 justify-center font-semibold text-[#126852]">
             {query.trim() ? "유튜브 채널에서 검색" : "전체 영상 보기"} <ArrowUpRight size={15} />
           </a>
