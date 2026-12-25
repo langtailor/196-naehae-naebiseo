@@ -78,7 +78,7 @@ export function LoungeJobs({ role, children }: { role: Role; children: ReactNode
           <p className="mt-2 break-keep leading-relaxed">{job.description}</p>
         </div>
         <section className="col-span-2">
-          <h3><i aria-hidden />Lang Family</h3>
+          <h3><i aria-hidden />랭 유틸리티</h3>
           {job.family.map(([name, description]) => {
             const { href, icon } = brandLink(name);
             return (
