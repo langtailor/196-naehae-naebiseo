@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
-import { aiChatTools, aiExtensions } from "@/lib/ai-tools";
+import { aiCreation, aiDevelopment } from "@/lib/ai-tools";
 import { devTools, infraTools } from "@/lib/dev-tools";
 import { socialLinks } from "@/lib/social-links";
 import { langUtilities } from "@/lib/lang-utilities";
@@ -63,7 +63,7 @@ export function SocialShortcuts() {
 export const toolMenus = {
   ai: {
     id: "office-ai", name: "AI 도구",
-    groups: [["AI 도구", aiChatTools], ["AI 확장", aiExtensions]],
+    groups: [["개발 · 모델", aiDevelopment], ["콘텐츠 제작", aiCreation]],
   },
   devops: {
     id: "office-devops", name: "데브옵스",
@@ -78,9 +78,13 @@ export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof to
       {groups.map(([title, links]) => (
         <section key={title}>
           <h3><i aria-hidden />{title}</h3>
-          {links.map(([label, href, icon]) => (
+          {links.map(([label, href, Icon, color]) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer">
-              <Image src={`/footer/${icon}`} width={20} height={20} unoptimized alt="" />
+              {typeof Icon === "string" ? (
+                <Image src={`/footer/${Icon}`} width={20} height={20} unoptimized alt="" />
+              ) : (
+                <Icon size={20} color={color} aria-hidden className="shrink-0" />
+              )}
               {label}
             </a>
           ))}

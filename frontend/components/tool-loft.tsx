@@ -25,7 +25,7 @@ export function OfficeWallCap() {
 
 const stations = [
   {
-    menu: toolMenus.ai, x: 1327,
+    x: 1327,
     avatar: { hair: "#553670", shirt: "#9760db", style: "bun", accessory: "headset" },
   },
   { name: quantSeat.name + " · " + quantSeat.role, href: quantSeat.href, x: 1490, avatar: quantSeat },
@@ -84,8 +84,15 @@ export function ToolLoft() {
       </svg>
       {stations.map(station => {
         const { x, avatar } = station;
-        const name = "menu" in station ? station.menu.name : station.name;
         const style = { left: x / 1671 * 100 + "%", top: ((x - apexX) * slope - 82) / 941 * 100 + "%" };
+        if (!("menu" in station) && !("href" in station)) {
+          return (
+            <div key={x} style={style} className="pointer-events-none absolute -translate-x-1/2 -translate-y-full">
+              <OfficeAvatar {...avatar} flip={false} />
+            </div>
+          );
+        }
+        const name = "menu" in station ? station.menu.name : station.name;
         const marker = "absolute flex h-[5cqw] w-[7cqw] -translate-x-1/2 -translate-y-full cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-mt-1";
         const content = (
           <>

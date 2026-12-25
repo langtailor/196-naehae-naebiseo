@@ -1,4 +1,5 @@
 import { chatGPT, claude, gemini, grok } from "@/lib/ai-tools";
+import { ToolPopover, toolMenus } from "./office-popover";
 import { OfficeAvatar } from "./office-avatar";
 
 const cars = [
@@ -80,9 +81,9 @@ function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[numbe
 
 export function OfficeParking() {
   return (
-    <div className="pointer-events-none">
+    <>
       <svg aria-hidden="true" viewBox="0 0 1760 1160" shapeRendering="crispEdges"
-        className="absolute -z-10 left-0 top-0 h-auto w-[calc(100%*1760/1671)] drop-shadow-md">
+        className="pointer-events-none absolute -z-10 left-0 top-0 h-auto w-[calc(100%*1760/1671)] drop-shadow-md">
         <path fill="#504354" stroke="#403039" strokeWidth="3" d="M900 1064 1214 1102 1744 816v18l-530 286-314-40Z" />
         <path fill="#ab8061" d="M900 1064 1214 1102v16l-314-40Z" />
         <path fill="#666879" stroke="#e1bc92" strokeWidth="5" d="M900 932 1430 646 1744 816 1214 1102 900 1064Z" />
@@ -112,7 +113,7 @@ export function OfficeParking() {
         </g>
       </svg>
       <svg viewBox="0 0 1760 1160" shapeRendering="crispEdges" aria-label="AI 서비스 바로가기"
-        className="absolute left-0 top-0 h-auto w-[calc(100%*1760/1671)]">
+        className="pointer-events-none absolute left-0 top-0 h-auto w-[calc(100%*1760/1671)]">
         <GrokParkingMark />
         {cars.map(car => <ParkedCar key={car.bay} {...car} />)}
       </svg>
@@ -124,12 +125,17 @@ export function OfficeParking() {
           Perplexity · AI 검색 ↗
         </span>
       </a>
-      <div className="absolute bottom-[7%] left-[64%]">
+      <button type="button" popoverTarget={toolMenus.ai.id} aria-haspopup="dialog"
+        className="pointer-events-auto absolute bottom-[7%] left-[64%] flex cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-1">
         <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
-      </div>
-      <div className="absolute bottom-[21.4%] left-[79%]">
+        <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
+          <span className="size-1.5 rounded-full bg-emerald-400" />{toolMenus.ai.name}
+        </span>
+      </button>
+      <div className="pointer-events-none absolute bottom-[21.4%] left-[79%]">
         <OfficeAvatar hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip />
       </div>
-    </div>
+      <ToolPopover menu={toolMenus.ai} />
+    </>
   );
 }
