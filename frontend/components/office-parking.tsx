@@ -128,7 +128,7 @@ export function OfficeParking() {
       <button type="button" popoverTarget={toolMenus.ai.id} aria-haspopup="dialog"
         className="pointer-events-auto absolute bottom-[7%] left-[64%] flex cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-1">
         <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
-        <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
+        <span className="absolute bottom-full left-3/4 flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
           <span className="size-1.5 rounded-full bg-emerald-400" />{toolMenus.ai.name}
         </span>
       </button>
