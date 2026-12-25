@@ -3,7 +3,7 @@ import {
   ImageIcon, Landmark, Layers, Leaf, Mail, Notebook, Package, Zap,
   Send, ShieldCheck, Speech, Table2, Terminal, type LucideIcon,
 } from "lucide-react";
-import { aiCreation, aiDevelopment, aiToolGroups } from "./ai-tools";
+import { aiCreation, aiDevelopment, aiToolGroups, qwen } from "./ai-tools";
 import { dbaMenu } from "./dba-tools";
 import { devTools, infraTools } from "./dev-tools";
 import { langFolder } from "./langfolder";
@@ -181,7 +181,10 @@ export const jobs = {
     ko: "AI 엔지니어",
     description: "언어 모델이 관련 문서를 찾아 답하는 검색 증강 생성(RAG)과 여러 작업을 수행하는 AI 에이전트를 개발합니다.",
     family: [["LangBrain", "개인 지식과 AI를 연결하는 세컨드 브레인"]],
-    groups: [["모델과 실행", [huggingFace, ["Ollama", "https://ollama.com/", "ollama.svg"]]], ["AI 개발", [["OpenAI", "https://openai.com/", "chatgpt.svg"], ["Anthropic", "https://www.anthropic.com/", "claude.svg"]]]],
+    groups: [
+      ["모델과 실행", [huggingFace, ["Ollama", "https://ollama.com/", "ollama.svg"]]],
+      ["AI 개발", [qwen]],
+    ],
   },
   "AI Specialist": {
     ko: "AI 활용 전문가",
