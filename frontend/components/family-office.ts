@@ -50,6 +50,15 @@ export const keepSeat = {
   color: "#aebb62", path: "M10 390 L300 240 305 335 455 450 500 410 600 510 415 515 200 610 10 530 Z",
 } as const;
 
+export const brainSeat = {
+  name: "랭브레인", brand: "LangBrain", role: "세컨드 브레인", room: "세컨드 브레인",
+  tagline: "당신만의 세컨드 브레인",
+  intro: "내 문서와 경험을 기억하고, 필요한 순간에 지식을 찾아 연결하는 맞춤형 개인 AI입니다.",
+  icon: "/images/랭패밀리-아이콘/랭브레인.webp", href: "https://langbrains.com/",
+  x: 835, y: 861, hair: "#362955", shirt: "#8254cd", style: "bob", accessory: "headset",
+  color: "#8751bc", path: "M634 849 L669 745 723 724 748 705 922 705 983 740 998 745 1037 849 949 893 720 893 Z",
+} as const;
+
 // Seats and clickable floor areas use the original office illustration coordinates.
 export const familySeats = [
   {
@@ -65,12 +74,5 @@ export const familySeats = [
   folderSeat,
   quantSeat,
   secretarySeat,
-  {
-    name: "랭브레인", brand: "LangBrain", role: "세컨드 브레인", room: "세컨드 브레인",
-    tagline: "당신만의 세컨드 브레인",
-    intro: "내 문서와 경험을 기억하고, 필요한 순간에 지식을 찾아 연결하는 맞춤형 개인 AI입니다.",
-    icon: "/images/랭패밀리-아이콘/랭브레인.webp", href: "https://langbrains.com/",
-    x: 835, y: 861, hair: "#362955", shirt: "#8254cd", style: "bob", accessory: "headset",
-    color: "#8751bc", path: "M634 849 L669 745 723 724 748 705 922 705 983 740 998 745 1037 849 949 893 720 893 Z",
-  },
+  brainSeat,
 ] as const;

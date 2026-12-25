@@ -15,7 +15,7 @@ import { OfficeViewport } from "./office-viewport";
 import { DeveloperAndroid, OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
-import { cookSeat, cutSeat, developerDesk, familySeats, folderSeat, keepSeat, secretarySeat } from "./family-office";
+import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, keepSeat, secretarySeat } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
@@ -30,7 +30,7 @@ const adminAgents = [
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
   { name: "메일관리자", room: "메일 관리", x: 420, y: 390, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   cutSeat,
-  { name: "헤드헌터", room: "포트 프로필", x: 837, y: 663, hair: "#2c2b3d", shirt: "#425276", style: "bob", accessory: "tie" },
+  brainSeat,
   folderSeat,
 ] as const;
 
@@ -77,7 +77,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
           <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="pointer-events-none absolute inset-0 size-full">
               {!demo && (
                 <>
-                  {/* 랭패밀리 도면에서 중앙 바닥, 개발실 벽, 비서실, 조달실, 데이터 가공실과 영상제작실을 가져온다. */}
+                  {/* 랭패밀리 도면에서 관리자 사무실과 공유하는 바닥과 방만 가져온다. */}
                   <filter id="office-floor-blend"><feGaussianBlur stdDeviation="5" /></filter>
                   <mask id="office-overlays">
                     <path fill="white" filter="url(#office-floor-blend)" d="M730 353H940L971 394 1050 436V511L890 606H780L620 511V436L700 394Z" />
@@ -86,6 +86,7 @@ export function AgentOffice({ demo = false }: { demo?: boolean }) {
                     <path fill="white" d="M1350 344V248L1640 395V510L1470 603 1274 529 1215 517V494L1258 472V390Z" />
                     <path fill="white" d="M204 586L405 506 448 516 520 540 627 610V672L475 773 204 632Z" />
                     <path fill="white" d="M1027 601L1170 511 1215 494 1274 522 1470 598V624L1451 637 1204 774 1032 676Z" />
+                    <path fill="white" d="M646 638H1020L1110 798V820L908 926H765L548 815V798Z" />
                   </mask>
                   <image style={{ clipPath: officeOutline }} href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} mask="url(#office-overlays)" />
                   <OfficeWallCap />
