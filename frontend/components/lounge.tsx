@@ -8,9 +8,16 @@ import hero from "@/public/logo/langkeep_education_hero.png";
 
 export function ProjectMenu() {
   return (
-    <OfficePopover id="lounge-projects" title="실습 프로젝트">
-      <ProjectLinks />
-    </OfficePopover>
+    <>
+      {/* 칠판 윗변의 중점 (195, 325)에 버튼 중심을 맞춘다. */}
+      <button type="button" popoverTarget="lounge-projects" aria-haspopup="dialog"
+        className="absolute left-[11.67%] top-[34.56%] flex min-h-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-teal-700/50 bg-background px-2 text-[clamp(11px,1.15cqw,14px)] font-semibold text-foreground shadow-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-teal-600">
+        <PanelsTopLeft size={14} /> 실습 프로젝트
+      </button>
+      <OfficePopover id="lounge-projects" title="실습 프로젝트">
+        <ProjectLinks />
+      </OfficePopover>
+    </>
   );
 }
 
@@ -42,10 +49,7 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
             <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 라운지
           </h1>
         </div>
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
-          <button type="button" popoverTarget="lounge-projects" className={control}>
-            <PanelsTopLeft size={15} /> 실습 프로젝트
-          </button>
+        <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
           {Object.values(toolMenus).map(({ id, name }) => (
             <button key={id} type="button" popoverTarget={id} className={control}>
               {id === toolMenus.ai.id ? <Sparkles size={15} /> : <Terminal size={15} />} {name}
