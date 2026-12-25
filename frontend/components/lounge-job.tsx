@@ -29,10 +29,13 @@ export function JobMarker({ title, children, className, style, placement = "belo
     right: "absolute bottom-full left-3/4", side: "absolute left-full ml-1 translate-y-[0.8cqw]",
     inline: "w-[8em] translate-x-[1cqw] text-balance leading-tight",
   }[placement];
-  return (
-    <button type="button" aria-label={title} aria-haspopup="dialog" popoverTarget="lounge-job"
-      onClick={() => context.select(title)} style={style}
-      className={`${className} flex cursor-pointer items-center justify-center rounded focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-emerald-600 hover:z-10`}>
+  const marker = {
+    "aria-label": title,
+    style,
+    className: `${className} flex cursor-pointer items-center justify-center rounded focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-emerald-600 hover:z-10`,
+  };
+  const content = (
+    <>
       {children}
       <span className={`${position} ${title === "Students" ? "translate-x-[1cqw]" : ""} ${placement === "inline" ? "" : "whitespace-nowrap"} flex items-center justify-center gap-1 rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md hover:bg-[#d9f5e9]`}>
         {placement !== "inline" && <span className="size-1.5 rounded-full bg-emerald-400" />}
@@ -42,6 +45,17 @@ export function JobMarker({ title, children, className, style, placement = "belo
           <ArrowUpRight aria-hidden="true" className="ml-0.5 inline-block size-[1.1em] align-middle" />
         </span>
       </span>
+    </>
+  );
+  if (title === "Instructor") {
+    return context.role
+      ? <Link {...marker} href="/classroom">{content}</Link>
+      : <button {...marker} type="button" aria-haspopup="dialog" popoverTarget="lounge-login">{content}</button>;
+  }
+  return (
+    <button {...marker} type="button" aria-haspopup="dialog" popoverTarget="lounge-job"
+      onClick={() => context.select(title)}>
+      {content}
     </button>
   );
 }
