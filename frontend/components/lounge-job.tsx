@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
 import { jobs, brandLink, type Job, type JobTitle } from "@/lib/lounge-roles";
 import type { Session } from "@/lib/store";
-import { LangUtilities, OfficePopover, ToolGroups } from "./office-popover";
+import { OfficePopover, ToolGroups } from "./office-popover";
 import styles from "./office-life.module.css";
 
 type Role = Session["role"] | null;
@@ -91,7 +91,6 @@ export function LoungeJobs({ role, children }: { role: Role; children: ReactNode
           <p className="-mt-3 font-semibold text-[#126852]">{job.ko}</p>
           <p className="mt-2 break-keep leading-relaxed">{job.description}</p>
         </div>
-        {title === "Students" && <LangUtilities />}
         {job.family.length > 0 && (
           <section className="col-span-2">
             <h3><i aria-hidden />랭 유틸리티</h3>
