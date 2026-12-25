@@ -81,8 +81,8 @@ export const jobs = {
     groups: [["개발 문서", [python, mdn]], ["학습 자료", [markdown, huggingFace]]],
     action: classroom,
   },
-  Reviewer: {
-    ko: "심사위원",
+  QA: {
+    ko: "품질 보증 담당자",
     description: "프로젝트가 목표에 맞게 동작하는지 살펴보고 개선점을 제안합니다. 실습 예제를 골라 코드와 결과를 비교해 보세요.",
     family: [["Naebiseo", "실습 프로젝트 모음"]],
     groups: [["프로젝트", [github]], ["코드 검토", [review]]],

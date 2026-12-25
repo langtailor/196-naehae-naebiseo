@@ -30,7 +30,7 @@ const adminAgents = [
   { job: "Instructor", name: "강의실 입장", room: "강의실", x: 134, y: 538, hair: keepSeat.hair, shirt: keepSeat.shirt, style: keepSeat.style, accessory: keepSeat.accessory },
   { job: "Record Manager", name: "랭킵 · 마크다운 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
   { job: "DBA", name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
-  { job: "Reviewer", name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
+  { job: "QA", name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { job: "Announcer", name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
   { ...cookSeat, job: "Component Engineer", externalHref: cookSeat.href },
   {
