@@ -88,11 +88,20 @@ export const jobs = {
     groups: [["프로젝트", [github]], ["코드 검토", [review]]],
     action: projectAction,
   },
-  "Film Photographer": {
-    ko: "필름 사진작가",
-    description: "빛과 구도를 조절해 사진을 찍고 색감을 다듬습니다. 사진 자료와 이미지 모델을 살펴보세요.",
-    family: [["LangCut", "사진을 활용한 영상 제작"]],
-    groups: [photos, ["이미지 도구", [huggingFace, aiCreation[1]]]],
+  Architect: {
+    ko: "시스템 아키텍트 · PMO",
+    description: "프로젝트 관리 조직(PMO)에서 여러 팀이 함께 쓸 시스템 구조와 설계 기준을 정합니다. 설계가 바뀌면 어떤 팀의 일정에 영향이 있는지 확인하고, 결정한 이유와 남은 위험을 기록합니다.",
+    family: [["LangBrain", "설계 결정과 프로젝트 지식 관리"]],
+    groups: [
+      ["시스템 설계", [
+        ["C4 Model", "https://c4model.com/", Boxes],
+        ["Mermaid Live", "https://mermaid.live/", GitPullRequest],
+      ]],
+      ["일정과 이슈 관리", [
+        ["Jira", "https://www.atlassian.com/software/jira", Table2],
+        ["GitHub Projects", "https://docs.github.com/en/issues/planning-and-tracking-with-projects", BookOpen],
+      ]],
+    ],
   },
   Announcer: {
     ko: "아나운서",

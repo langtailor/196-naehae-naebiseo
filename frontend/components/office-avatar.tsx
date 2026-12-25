@@ -2,7 +2,7 @@ type AvatarProps = {
   hair: string;
   shirt: string;
   style: "short" | "bob" | "bun" | "cap";
-  accessory?: "glasses" | "camera" | "headset" | "mail" | "apron" | "tie" | "notebook";
+  accessory?: "glasses" | "camera" | "headset" | "mail" | "apron" | "tie" | "notebook" | "blueprint";
   flip: boolean;
 };
 
@@ -35,6 +35,11 @@ export function OfficeAvatar({ hair, shirt, style, accessory, flip }: AvatarProp
         {accessory === "camera" && <>
           <path fill="#21202c" d="M8 18h8v5H8zm2-1h3v1h-3z" />
           <circle cx="12" cy="20.5" r="1.6" fill="#578bb2" stroke="#ddd" />
+        </>}
+        {accessory === "blueprint" && <>
+          <path fill="#174878" stroke="#231e30" d="M5 16h13v8H5z" />
+          <path fill="#99eeff" d="M10 17h3v2h-1v1h4v1H7v-1h4v-1h-1zM7 21h3v2H7zm6 0h3v2h-3z" />
+          <path fill="#ffca92" d="M4 20h2v2H4zm13 0h2v2h-2z" />
         </>}
         {accessory === "notebook" && (
           <g transform="translate(20 0) scale(-1 1)">
