@@ -2,6 +2,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { aiCreation, aiDevelopment } from "@/lib/ai-tools";
+import type { dbaMenu } from "@/lib/dba-tools";
 import { devTools, infraTools } from "@/lib/dev-tools";
 import { socialLinks } from "@/lib/social-links";
 import { langUtilities } from "@/lib/lang-utilities";
@@ -66,7 +67,7 @@ export const toolMenus = {
   },
 } as const;
 
-export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof toolMenus] }) {
+export function ToolPopover({ menu }: { menu: (typeof toolMenus)[keyof typeof toolMenus] | typeof dbaMenu }) {
   const { id, name, groups } = menu;
   return (
     <OfficePopover id={id} title={name + " 바로가기"}>

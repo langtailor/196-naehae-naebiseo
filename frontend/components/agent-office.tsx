@@ -8,7 +8,8 @@ import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { ClassroomScene } from "./classroom-scene";
-import { LangUtilities, SocialShortcuts } from "./office-popover";
+import { dbaMenu } from "@/lib/dba-tools";
+import { LangUtilities, SocialShortcuts, ToolPopover } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
@@ -26,8 +27,9 @@ import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, k
 const adminAgents = [
   { name: "랭테일러", room: "개발자 서재", ...developerDesk },
   { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
-  { ...keepSeat, x: 134, y: 538 },
-  { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
+  { name: "강의실 입장", room: "강의실", x: 134, y: 538, hair: keepSeat.hair, shirt: keepSeat.shirt, style: keepSeat.style, accessory: keepSeat.accessory },
+  { name: "랭킵 · 마크다운 노트", room: "Markdown으로 기록하고 정리하는 노트", externalHref: keepSeat.href, x: 1090, y: 351, hair: "#503936", shirt: "#29875f", style: "short", accessory: "notebook" },
+  { name: dbaMenu.name, room: "데이터베이스 관리", x: 1196, y: 338, hair: "#302d45", shirt: "#4360ac", style: "bun", accessory: "glasses" },
   { name: "심사위원", room: "포트 배틀", x: 663, y: 451, hair: "#87869a", shirt: "#594979", style: "short", accessory: "glasses" },
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
   cookSeat,
@@ -133,11 +135,12 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           {!demo && <ToolLoft />}
           <ul>
             {agents.map(agent => {
-              const classroom = !demo && agent.name === keepSeat.name;
-              const label = classroom ? "강의실 입장" : agent.name === "메일관리자" ? "메일관리자 · 통신실"
+              const classroom = agent.name === "강의실 입장";
+              const label = agent.name === "메일관리자" ? "메일관리자 · 통신실"
                 : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const shortcut = "workstation" in agent ? "development-search"
                 : demo ? null
+                : agent.name === dbaMenu.name ? dbaMenu.id
                 : agent.name === "사진작가" ? "office-social" : null;
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
@@ -149,10 +152,10 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 <>
                   {"workstation" in agent && <DeveloperAvatar />}
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
-                  <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
+                  <span className={`absolute ${shortcut === dbaMenu.id ? "bottom-full" : "top-full"} flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
                     {label}
-                    {blocked ? <LockKeyhole size={11} /> : href && !classroom && <ArrowUpRight size={13} />}
+                    {blocked ? <LockKeyhole size={11} /> : ("externalHref" in agent || (href && !classroom)) && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && !classroom && !shortcut && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
@@ -166,14 +169,19 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                 <li key={agent.name}
                   className="group absolute -translate-x-1/2 -translate-y-full hover:z-10 focus-within:z-10"
                   style={{ left: agent.x / office.width * 100 + "%", top: agent.y / office.height * 100 + "%" }}>
-                  {blocked ? (
+                  {"externalHref" in agent ? (
+                    <a href={agent.externalHref} target="_blank" rel="noopener noreferrer" aria-label={label + " (새 탭)"}
+                      className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
+                      {content}
+                    </a>
+                  ) : blocked ? (
                     <button type="button" aria-label={label} aria-haspopup="dialog"
                       popoverTarget={role ? "lounge-admin" : "lounge-login"}
                       className={marker + " cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-emerald-800"}>
                       {content}
                     </button>
                   ) : href ? (
-                    <Link href={href} aria-label={classroom ? label : agent.name}
+                    <Link href={href} aria-label={agent.name}
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>
@@ -193,6 +201,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               );
             })}
           </ul>
+          {!demo && <ToolPopover menu={dbaMenu} />}
           {!demo && <SocialShortcuts />}
           {!demo && <ProjectMenu />}
           <KnowledgeSearch />
