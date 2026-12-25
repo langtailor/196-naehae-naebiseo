@@ -15,7 +15,7 @@ import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
 import { useAppStore } from "@/lib/store";
-import { LoungeHeader, ProjectMenu } from "./lounge";
+import { LoungeHeader, ProjectShortcut } from "./lounge";
 import { OfficeViewport } from "./office-viewport";
 import { DeveloperStudy, BrainWorkstation } from "./office-workstations";
 import { KnowledgeSearch } from "./knowledge-search";
@@ -233,7 +233,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               <SocialShortcuts />
             </>
           )}
-          {!demo && <ProjectMenu />}
+          {!demo && <ProjectShortcut />}
           <KnowledgeSearch />
           <OfficeMotion demo={demo} />
           </div>

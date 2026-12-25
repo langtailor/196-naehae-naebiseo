@@ -56,7 +56,7 @@ const market = ["시장 데이터", [
 const [portal, kosis, , ecos] = dbaMenu.groups[1][1];
 const economy = ["경제 통계", [ecos, kosis]] as const;
 const classroom = { label: "강의실 입장", access: "classroom" } as const;
-const projects = { label: "실습 프로젝트 보기", menu: "lounge-projects" } as const;
+export const projectAction = { label: "실습 프로젝트 보기", href: "https://www.naebiseo.com/projects" } as const;
 
 export const jobs = {
   Developer: {
@@ -85,7 +85,7 @@ export const jobs = {
     description: "프로젝트가 목표에 맞게 동작하는지 살펴보고 개선점을 제안합니다. 실습 예제를 골라 코드와 결과를 비교해 보세요.",
     family: [["Naebiseo", "실습 프로젝트 모음"]],
     groups: [["프로젝트", [github]], ["코드 검토", [review]]],
-    action: projects,
+    action: projectAction,
   },
   "Film Photographer": {
     ko: "필름 사진작가",
@@ -171,15 +171,15 @@ export const jobs = {
   },
   Students: {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
-    family: [["Naebiseo", "실습 프로젝트"]], groups: [["학습 자료", [python]], ["웹 개발", [mdn]]], action: projects,
+    family: [["Naebiseo", "실습 프로젝트"]], groups: [["학습 자료", [python]], ["웹 개발", [mdn]]], action: projectAction,
   },
   "Team Members": {
     ko: "프로젝트 팀원", description: "서로의 작업을 공유하고 어려운 문제의 해결 방법을 함께 찾습니다.",
-    family: [["Naebiseo", "팀 프로젝트 실습"]], groups: [["협업", [github]], ["작업 검토", [review]]], action: projects,
+    family: [["Naebiseo", "팀 프로젝트 실습"]], groups: [["협업", [github]], ["작업 검토", [review]]], action: projectAction,
   },
   "Lounge Guide": {
     ko: "라운지 안내 로봇", description: "라운지에서 만날 수 있는 직무와 실습 주제를 안내합니다. 캐릭터를 선택해 업무와 도구를 살펴보세요.",
-    family: [["Naebiseo", "에이전트 라운지"]], groups: [["개발 입문", [python]], ["기록 방법", [markdown]]], action: projects,
+    family: [["Naebiseo", "에이전트 라운지"]], groups: [["개발 입문", [python]], ["기록 방법", [markdown]]], action: projectAction,
   },
   "Lab Assistant": {
     ko: "실습 보조 로봇", description: "개발에 필요한 부품과 도구를 알아보는 역할입니다. 패키지와 예제 코드를 찾아보세요.",
