@@ -217,7 +217,6 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               <JobMarker title="Lounge Guide" placement="above" className="absolute left-1/2 top-1/2 h-[9cqw] w-[6%] -translate-x-1/2 -translate-y-1/2" />
               <JobMarker title="Lab Assistant" placement="side" className="absolute left-[38.3%] top-[67.6%] h-[3.4cqw] w-[4%] -translate-x-1/2 -translate-y-full" />
               <JobMarker title="Students" className="absolute left-[18.5%] top-[59.6%] h-[8.4cqw] w-[10%] -translate-x-1/2 -translate-y-full" />
-              <JobMarker title="Team Members" className="absolute left-[19.5%] top-[81.6%] h-[7cqw] w-[7.6%] -translate-x-1/2 -translate-y-full" />
             </>
           )}
           {!demo && !lounge && (
