@@ -38,7 +38,7 @@ const adminAgents = [
     hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera",
     loungeAvatar: { hair: "#b5bdc9", style: "senior", shirt: "#246481", accessory: "blueprint" },
   },
-  { job: "Mail Administrator", name: "메일관리자", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
+  { job: "Messenger", name: "메일관리자", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   { ...cutSeat, job: "Video Creator" },
   { ...brainSeat, job: "AI Engineer" },
   { ...folderSeat, job: "Data Engineer" },

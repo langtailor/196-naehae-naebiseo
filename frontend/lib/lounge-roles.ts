@@ -67,7 +67,7 @@ export const jobs = {
     groups: [["코드와 질문", [github, ["Stack Overflow", "https://stackoverflow.com/", CodeXml]]], ["공식 문서", [mdn, python]]],
     action: { label: "개발 지식 검색", menu: "development-search" },
   },
-  "Mail Administrator": {
+  Messenger: {
     ko: "메일 관리자",
     description: "이메일 발송과 수신 상태를 관리합니다. 내비서에서는 강사가 메일 목록을 확인하고 새 메일을 작성할 수 있습니다.",
     family: [],
