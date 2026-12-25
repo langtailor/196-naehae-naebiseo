@@ -3,10 +3,11 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
+import { ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
+import { LoungeAssistant } from "./lounge-assistant";
 import { LangUtilities, SocialShortcuts } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
@@ -19,12 +20,11 @@ import { KnowledgeSearch } from "./knowledge-search";
 import { OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
 import { DeveloperAvatar, OfficeAvatar } from "./office-avatar";
-import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, keepSeat, secretarySeat } from "./family-office";
+import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, keepSeat } from "./family-office";
 
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
   { name: "랭테일러", room: "개발자 서재", ...developerDesk },
-  { ...secretarySeat, x: 593, y: 341, label: "내비서 · 전체 프로젝트 보기" },
   { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   keepSeat,
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
@@ -32,7 +32,7 @@ const adminAgents = [
   { name: "아나운서", room: "포트컵", x: 1015, y: 482, hair: "#4c3039", shirt: "#d54f6c", style: "bob", accessory: "headset" },
   cookSeat,
   { name: "필름 사진작가", room: "암실", x: 681, y: 554, hair: "#784637", shirt: "#cc6640", style: "bob", accessory: "camera" },
-  { name: "메일관리자", room: "메일 관리", x: 420, y: 390, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
+  { name: "메일관리자", room: "통신실", x: 516, y: 365, hair: "#413344", shirt: "#2862ba", style: "cap", accessory: "mail" },
   cutSeat,
   brainSeat,
   folderSeat,
@@ -78,7 +78,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           {!demo && <GardenDeck />}
           <div className="drop-shadow-[0_12px_7px_rgba(49,70,50,0.20)]">
             <Image src={office} style={demo ? undefined : { clipPath: officeOutline }}
-              alt={demo ? "중앙 원목 바닥에 테일러버드 문장과 ‘LangBrain?’ 로고가 새겨진 랭패밀리 사무실" : "중앙에 LangBrain? 로고가 새겨진 도트 사무실"}
+              alt={demo ? "랭패밀리 사무실" : "중앙에 내비서가 있는 도트 사무실"}
               priority unoptimized className="block h-auto w-full" />
           </div>
           <Image src={android} alt="AI 연구실의 안드로이드 로봇" unoptimized
@@ -112,20 +112,13 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   <circle key={y + "-" + x} cx={x} cy={y} r="4" fill="#81fff1" />
                 ))}
               </g>
-              {/* LangBrain? — pixel lettering aligned with the floor crest. */}
-              <g transform="translate(740 507) scale(3.4 3.1)" fill="#99560e" fillRule="evenodd" pointerEvents="none">
-                <path d="M0 0h1.3v5.8H5V7H0Z" />
-                <path transform="translate(6)" d="M1 2h3v1h1v4H1V6H0V4h1V3.9h2.8V3H1Zm.2 3v1h2.6V5Z" />
-                <path transform="translate(12)" d="M0 2h4v1h1v4H3.8V3.2H1.2V7H0Z" />
-                <path transform="translate(18)" d="M1 2h4v6H4v1H0V8h3.8V7H1V6H0V3h1Zm.2 1.2v2.6h2.6V3.2Z" />
-                <path transform="translate(24)" d="M0 0h4v1h1v2H4v1h1v2H4v1H0Zm1.3 1.2V3h2.4V1.2Zm0 3v1.6h2.4V4.2Z" />
-                <path transform="translate(30)" d="M0 2h1.2v1H2V2h2v1.2H2V4h-.8v3H0Z" />
-                <path transform="translate(35)" d="M1 2h3v1h1v4H1V6H0V4h1V3.9h2.8V3H1Zm.2 3v1h2.6V5Z" />
-                <path transform="translate(41)" d="M1 0h1.3v1.3H1ZM0 2h2.3v4H3v1H0V6h1V3H0Z" />
-                <path transform="translate(45)" d="M0 2h4v1h1v4H3.8V3.2H1.2V7H0Z" />
-                <path transform="translate(51)" fill="#09665e" d="M1 0h4v1h1v2H5v1H3.6v1H2V3h1.4V2h1V1.3H1.5V2H0V1h1Zm1 6h1.6v1.5H2Z" />
-              </g>
+              {!demo && (
+                <svg x="756" y="424" width="160" height="80" viewBox="625 438 130 80" preserveAspectRatio="none" overflow="hidden">
+                  <image href={familyOffice.src} width={familyOffice.width} height={familyOffice.height} />
+                </svg>
+              )}
           </svg>
+          {!demo && <LoungeAssistant role={role} />}
           {!demo && <LangUtilities />}
           {demo && (
             <svg aria-hidden="true" viewBox={`0 0 ${office.width} ${office.height}`} className="absolute inset-0 size-full">
@@ -141,12 +134,11 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           {!demo && <ToolLoft />}
           <ul>
             {agents.map(agent => {
-              const label = "label" in agent ? agent.label
+              const label = agent.name === "메일관리자" ? "메일관리자 · 통신실"
                 : "workstation" in agent ? "랭테일러 · 개발 지식 검색" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === keepSeat.name;
               const shortcut = "workstation" in agent ? "development-search"
                 : demo ? null
-                : agent.name === secretarySeat.name ? "lounge-projects"
                 : agent.name === "사진작가" ? "office-social" : null;
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
@@ -160,9 +152,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
                   <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
-                    {shortcut === "lounge-projects" ? (
-                      <><span className="text-[#126852]">{label}</span><ArrowRight size={13} className="text-[#126852]" /></>
-                    ) : label}
+                    {label}
                     {blocked ? <LockKeyhole size={11} /> : href && !classroom && <ArrowUpRight size={13} />}
                   </span>
                   {!("workstation" in agent) && !classroom && !shortcut && (
