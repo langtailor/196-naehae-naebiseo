@@ -170,7 +170,7 @@ export const jobs = {
   },
   Students: {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
-    family: [["Naebiseo", "실습 프로젝트"]], groups: [["학습 자료", [python]], ["웹 개발", [mdn]]],
+    family: [], groups: [], action: projectAction,
   },
   "Team Members": {
     ko: "프로젝트 팀원", description: "서로의 작업을 공유하고 어려운 문제의 해결 방법을 함께 찾습니다.",
