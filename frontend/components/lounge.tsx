@@ -4,12 +4,17 @@ import { ArrowRight, GraduationCap, LockKeyhole, PanelsTopLeft, Sparkles, Termin
 import { projects } from "@/lib/projects";
 import type { Session } from "@/lib/store";
 import { OfficePopover, toolMenus } from "./office-popover";
-import styles from "./office-life.module.css";
+import hero from "@/public/logo/langkeep_education_hero.png";
 
-// 다섯 번째 행이 사무실 외벽에 닿지 않도록 넓은 화면에서만 메뉴판을 고정한다.
-const fullMenu = projects.length >= 5;
+export function ProjectMenu() {
+  return (
+    <OfficePopover id="lounge-projects" title="실습 프로젝트">
+      <ProjectLinks />
+    </OfficePopover>
+  );
+}
 
-function ProjectMenu() {
+function ProjectLinks() {
   return (
     <nav aria-label="실습 프로젝트" className="col-span-2 text-[13px] font-semibold text-[#302a27]">
       {projects.slice(0, 5).map(project => (
@@ -36,10 +41,9 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
           <h1 id="agent-office-title" className="text-lg font-bold tracking-tight sm:text-xl">
             <span className="mr-2 text-primary" aria-hidden>✦</span>에이전트 라운지
           </h1>
-          <Link href="/about" className="text-xs text-muted-foreground hover:underline">내비서 소개</Link>
         </div>
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
-          <button type="button" popoverTarget="lounge-projects" className={control + (fullMenu ? " min-[1360px]:hidden" : " xl:hidden")}>
+          <button type="button" popoverTarget="lounge-projects" className={control + " lg:hidden"}>
             <PanelsTopLeft size={15} /> 실습 프로젝트
           </button>
           {Object.values(toolMenus).map(({ id, name }) => (
@@ -58,15 +62,13 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
           )}
         </div>
       </div>
-      <aside className={"absolute top-13 left-2 z-10 hidden w-54 " + (fullMenu ? "min-[1360px]:block" : "xl:block")}>
-        <div className={styles.bubble}>
-          <h2 className="mb-1 flex items-center gap-2 border-b border-dashed border-[#d5c5a4] px-1 py-1 text-sm font-bold text-[#302a27]">
-            <span className="size-1.5 bg-emerald-500" />실습 프로젝트
-          </h2>
-          <ProjectMenu />
-        </div>
-      </aside>
-      <OfficePopover id="lounge-projects" title="실습 프로젝트"><ProjectMenu /></OfficePopover>
+      <Link href="/about" className="group relative z-10 mx-auto flex w-52 flex-col items-center rounded-lg text-sm font-semibold lg:absolute lg:top-14 lg:left-3 lg:mx-0 lg:w-64 xl:w-72">
+        <span className="flex items-center gap-1 group-hover:underline">내비서 소개 <ArrowRight size={14} /></span>
+        <span className="relative block aspect-[2.8] w-full overflow-hidden">
+          <Image src={hero} alt="" sizes="(min-width: 1280px) 432px, (min-width: 1024px) 384px, 312px"
+            className="absolute -top-[42%] -left-[23.25%] h-auto w-[150%] max-w-none" />
+        </span>
+      </Link>
       {!role && (
         <OfficePopover id="lounge-login" title="로그인이 필요합니다">
           <div className="col-span-2 border-t border-dashed border-[#d5c5a4] pt-3">

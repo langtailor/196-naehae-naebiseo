@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, LockKeyhole, Mail, Upload, X } from "lucide-react";
 import adminOffice from "@/assets/agent-office.webp";
 import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
@@ -12,7 +12,7 @@ import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
 import { OfficeParking } from "./office-parking";
 import { GardenDeck, GardenDetails } from "./office-garden";
 import { useAppStore } from "@/lib/store";
-import { LoungeHeader } from "./lounge";
+import { LoungeHeader, ProjectMenu } from "./lounge";
 import { OfficeViewport } from "./office-viewport";
 import { DeveloperAndroid, OfficeMotion } from "./office-life";
 import { OfficeTools } from "./office-tools";
@@ -22,7 +22,7 @@ import { brainSeat, cookSeat, cutSeat, developerDesk, familySeats, folderSeat, k
 // Coordinates mark the character's feet in the original office illustration.
 const adminAgents = [
   { name: "개발자", room: "제품 개발실", ...developerDesk },
-  { ...secretarySeat, x: 593, y: 341, label: "내비서 · 실습용 데모 에이전트" },
+  { ...secretarySeat, x: 593, y: 341, label: "내비서 · 전체 프로젝트 보기" },
   { name: "사진작가", room: "SNS 바로가기", x: 665, y: 952, hair: "#382836", shirt: "#517a55", style: "cap", accessory: "camera" },
   keepSeat,
   { name: "거래 중개자", room: "중고거래 게시판", x: 1090, y: 375, hair: "#503936", shirt: "#347369", style: "short", accessory: "tie" },
@@ -136,12 +136,14 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
               const label = "label" in agent ? agent.label
                 : "workstation" in agent ? "개발자" : "role" in agent ? `${agent.name} · ${agent.name === "내비서" ? agent.room : agent.role}` : agent.name;
               const classroom = !demo && agent.name === keepSeat.name;
-              const photographer = !demo && agent.name === "사진작가";
+              const shortcut = demo ? null
+                : agent.name === secretarySeat.name ? "lounge-projects"
+                : agent.name === "사진작가" ? "office-social" : null;
               const href = classroom ? "/classroom"
                 : agent.name === "메일관리자" ? mailHref
                 : !demo && agent.name === cookSeat.name ? gameDevHref
                 : null;
-              const privateTask = href === mailHref || href === gameDevHref || agent.name === secretarySeat.name;
+              const privateTask = href === mailHref || href === gameDevHref;
               const blocked = lounge && (classroom ? !role : privateTask && role !== "admin");
               const content = (
                 <>
@@ -155,10 +157,12 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   {"hair" in agent && <OfficeAvatar {...agent} flip={agent.x > office.width / 2} />}
                   <span className={`absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,13px)] font-semibold text-[#28352d] shadow-md ${demo ? "" : "lg:text-xs"}`}>
                     <span className="size-1.5 rounded-full bg-emerald-400" />
-                    {label}
+                    {shortcut === "lounge-projects" ? (
+                      <><span className="text-[#126852]">{label}</span><ArrowRight size={13} className="text-[#126852]" /></>
+                    ) : label}
                     {blocked ? <LockKeyhole size={11} /> : href && !classroom && <ArrowUpRight size={13} />}
                   </span>
-                  {!("workstation" in agent) && !classroom && !photographer && (
+                  {!("workstation" in agent) && !classroom && !shortcut && (
                     <span className="absolute bottom-full mb-1 hidden whitespace-nowrap rounded bg-[#fffaf0] text-[#28352d] shadow-md px-2 py-1 text-xs group-hover:block group-focus-within:block">{href === gameDevHref ? "게임개발실" : "brand" in agent ? agent.brand : agent.room}</span>
                   )}
                 </>
@@ -181,8 +185,8 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                       className={`${marker} rounded-lg transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </Link>
-                  ) : photographer ? (
-                    <button type="button" aria-label={agent.name} aria-haspopup="dialog" popoverTarget="office-social"
+                  ) : shortcut ? (
+                    <button type="button" aria-label={label} aria-haspopup="dialog" popoverTarget={shortcut}
                       className={`${marker} cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-emerald-800`}>
                       {content}
                     </button>
@@ -198,6 +202,7 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
             })}
           </ul>
           {!demo && <SocialShortcuts />}
+          {!demo && <ProjectMenu />}
           <DeveloperAndroid />
           <OfficeMotion demo={demo} />
           </div>
