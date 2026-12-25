@@ -125,17 +125,20 @@ export function OfficeParking() {
           Perplexity · AI 검색 ↗
         </span>
       </a>
-      <button type="button" popoverTarget={toolMenus.ai.id} aria-haspopup="dialog"
-        className="pointer-events-auto absolute bottom-[7%] left-[64%] flex cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-1">
-        <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
-        <span className="absolute bottom-full left-3/4 flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
-          <span className="size-1.5 rounded-full bg-emerald-400" />{toolMenus.ai.name}
-        </span>
-      </button>
-      <div className="pointer-events-none absolute bottom-[21.4%] left-[79%]">
-        <OfficeAvatar hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip />
-      </div>
-      <ToolPopover menu={toolMenus.ai} />
+      {Object.values(toolMenus).map(menu => (
+        <button key={menu.id} type="button" popoverTarget={menu.id} aria-haspopup="dialog"
+          className={`absolute flex cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-1 ${menu === toolMenus.ai ? "bottom-[7%] left-[64%]" : "bottom-[21.4%] left-[79%]"}`}>
+          {menu === toolMenus.ai ? (
+            <OfficeAvatar hair="#3a2839" shirt="#f39638" style="bun" flip={false} />
+          ) : (
+            <OfficeAvatar hair="#272139" shirt="#16a296" style="short" accessory="glasses" flip />
+          )}
+          <span className="absolute bottom-full left-3/4 flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md">
+            <span className="size-1.5 rounded-full bg-emerald-400" />{menu.name}
+          </span>
+        </button>
+      ))}
+      {Object.values(toolMenus).map(menu => <ToolPopover key={menu.id} menu={menu} />)}
     </>
   );
 }

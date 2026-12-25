@@ -1,4 +1,3 @@
-import { ToolPopover, toolMenus } from "./office-popover";
 import familyOffice from "@/assets/family-office.webp";
 import { quantSeat } from "./family-office";
 import { OfficeAvatar } from "./office-avatar";
@@ -29,10 +28,6 @@ const stations = [
     avatar: { hair: "#553670", shirt: "#9760db", style: "bun", accessory: "headset" },
   },
   { name: quantSeat.name + " · " + quantSeat.role, href: quantSeat.href, x: 1490, avatar: quantSeat },
-  {
-    menu: toolMenus.devops, x: 1660,
-    avatar: { hair: "#263955", shirt: "#15769a", style: "cap", accessory: "glasses" },
-  },
 ] as const;
 
 export function ToolLoft() {
@@ -85,14 +80,14 @@ export function ToolLoft() {
       {stations.map(station => {
         const { x, avatar } = station;
         const style = { left: x / 1671 * 100 + "%", top: ((x - apexX) * slope - 82) / 941 * 100 + "%" };
-        if (!("menu" in station) && !("href" in station)) {
+        if (!("href" in station)) {
           return (
             <div key={x} style={style} className="pointer-events-none absolute -translate-x-1/2 -translate-y-full">
               <OfficeAvatar {...avatar} flip={false} />
             </div>
           );
         }
-        const name = "menu" in station ? station.menu.name : station.name;
+        const { name } = station;
         const marker = "absolute flex h-[5cqw] w-[7cqw] -translate-x-1/2 -translate-y-full cursor-pointer justify-center rounded focus-visible:outline-2 focus-visible:outline-emerald-500 motion-safe:hover:-mt-1";
         const content = (
           <>
@@ -102,14 +97,7 @@ export function ToolLoft() {
             </span>
           </>
         );
-        return "menu" in station ? (
-          <div key={name}>
-            <button type="button" popoverTarget={station.menu.id} aria-label={name} aria-haspopup="dialog" style={style} className={marker}>
-              {content}
-            </button>
-            <ToolPopover menu={station.menu} />
-          </div>
-        ) : (
+        return (
           <a key={name} href={station.href} target="_blank" rel="noopener noreferrer" style={style} className={marker}>
             {content}
           </a>
