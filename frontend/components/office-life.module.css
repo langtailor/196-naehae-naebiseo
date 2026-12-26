@@ -224,6 +224,14 @@
   color-scheme: light;
   gap: 12px 8px;
 }
+.job p a {
+  display: inline;
+  padding: 0;
+  color: #126852;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .job section { min-width: 0; }
 .job section a { overflow-wrap: anywhere; }
 .job section svg { flex: none; }

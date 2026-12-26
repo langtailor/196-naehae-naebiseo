@@ -1,64 +1,13 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
-import { ProjectVideo } from "@/components/project-video";
-import { langkeepUrl, leadProjects, studentImage, studentProjects, teacherImage, type StudentProject } from "@/lib/about-projects";
+import { SectionHeading } from "@/components/section-heading";
+import { langkeepUrl, leadProjects, teacherImage } from "@/lib/about-projects";
 import langkeepHero from "@/public/images/langkeep-project-learning.webp";
 import naebiseoHero from "@/public/logo/langkeep_education_hero.png";
 
 export const metadata = { title: "내비서 소개 · Naebiseo" };
-
-function SectionHeading({ id, image, height, title, children }: { id: string; image: string; height: number; title: string; children: ReactNode }) {
-  return (
-    <div className="grid items-center justify-items-center gap-4 text-center text-balance md:grid-cols-[minmax(114px,1fr)_auto_minmax(114px,1fr)] md:gap-6">
-      <Image src={image} alt="" width={560} height={height} unoptimized className="h-20 w-auto md:h-[123px] md:justify-self-end" />
-      <div>
-        <h2 id={id} className="text-2xl font-bold tracking-tight md:text-[34px] md:leading-tight">{title}</h2>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{children}</p>
-      </div>
-    </div>
-  );
-}
-
-function StudentCard({ project }: { project: StudentProject }) {
-  const awardClass = "relative z-10 mt-2 self-start rounded-md border border-red-600 px-2.5 py-1 text-xs leading-5 font-medium text-red-600 dark:border-red-400 dark:text-red-400";
-  return (
-    <article className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white transition-colors focus-within:bg-[#ededed] hover:bg-[#ededed] dark:bg-[#2e2e2e] dark:focus-within:bg-[#2a2a2a] dark:hover:bg-[#2a2a2a]">
-      {project.youtubeId ? (
-        <ProjectVideo title={project.title} image={project.image} youtubeId={project.youtubeId} />
-      ) : (
-        <div className="relative aspect-video bg-background">
-          <Image src={project.image} alt="" fill unoptimized className="object-contain" />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-[18px]">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-bold">
-          {project.category}
-          <span className="text-[10px] font-medium text-muted-foreground">{project.source}</span>
-        </p>
-        <h3 className="mt-3 text-lg leading-normal font-semibold tracking-tight">{project.title}</h3>
-        {project.award && (project.award.path
-          ? <a href={`${langkeepUrl}${project.award.path}`} target="_blank" rel="noopener noreferrer" className={`${awardClass} hover:underline`}>{project.award.label}</a>
-          : <span className={awardClass}>{project.award.label}</span>)}
-        <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">{project.description}</p>
-        {project.team && <p className="mt-2.5 text-[11px] text-muted-foreground">직접 기획·구현 · {project.team}</p>}
-        <ul aria-label="주요 기술" className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-          {project.tags.map(tag => <li key={tag} className="rounded bg-background px-2 py-1">{tag}</li>)}
-        </ul>
-        <a
-          href={`${langkeepUrl}${project.path}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} 프로젝트 상세보기`}
-          className="mt-auto flex min-h-11 items-center gap-2 pt-3.5 text-[13px] font-bold after:absolute after:inset-0 hover:underline"
-        >
-          프로젝트 상세보기 <ArrowRight aria-hidden className="size-[15px]" />
-        </a>
-      </div>
-    </article>
-  );
-}
 
 export default function AboutPage() {
   return (
@@ -106,7 +55,7 @@ export default function AboutPage() {
       <section aria-labelledby="lead-projects-title" className="mt-20 md:mt-32">
         <SectionHeading id="lead-projects-title" image={teacherImage} height={747} title="강사가 직접 만든 리드 프로젝트">
           Taylor가 강의 중 직접 만들고 시연한 교육용 프로젝트입니다.<br />
-          아래 수강생 프로젝트에서는 수강생이 직접 기획하고 구현한 결과물을 볼 수 있습니다.
+          <Link href="/student-projects" className="font-medium text-foreground underline underline-offset-4">수강생 프로젝트</Link>에서는 수강생이 직접 기획하고 구현한 결과물을 볼 수 있습니다.
         </SectionHeading>
         <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
           {leadProjects.map(project => (
@@ -126,18 +75,6 @@ export default function AboutPage() {
             </a>
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="student-projects-title" className="mt-20 md:mt-32">
-        <SectionHeading id="student-projects-title" image={studentImage} height={613} title="수강생이 직접 기획하고 구현한 프로젝트">
-          무엇을 만들었는지 보고, 우리 업무에 적용할 구조와 검토할 조건을 찾아보세요.
-        </SectionHeading>
-        <div className="mt-7 grid gap-5 md:grid-cols-3 md:gap-6">
-          {studentProjects.map(project => <StudentCard key={project.path} project={project} />)}
-        </div>
-        <p className="mt-6 max-w-[650px] text-xs leading-relaxed text-muted-foreground">
-          적용 아이디어는 검토의 출발점입니다. 공개·더미 데이터로 배우고, 실제 데이터는 보안 검토 후 자기 환경에서 연결합니다.
-        </p>
       </section>
     </main>
   );

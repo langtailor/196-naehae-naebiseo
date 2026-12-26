@@ -105,13 +105,15 @@ export function JobAction({ action, role }: { action: NonNullable<Job["action"]>
 export function LoungeJobs({ role, children }: { role: Role; children: ReactNode }) {
   const [title, select] = useState<JobTitle>("Developer");
   const job: Job = jobs[title];
+  const link = job.descriptionLink;
+  const [before, after] = link ? job.description.split(link.text) : [job.description];
   return (
     <JobContext.Provider value={{ role, select }}>
       {children}
       <OfficePopover id="lounge-job" title={title} className={styles.job}>
         <div className="col-span-2 px-1">
           <p className="-mt-3 font-semibold text-[#126852]">{job.ko}</p>
-          <p className="mt-2 break-keep leading-relaxed">{job.description}</p>
+          <p className="mt-2 break-keep leading-relaxed">{before}{link && <Link href={link.href}>{link.text}</Link>}{after}</p>
         </div>
         <JobUtilities family={job.family} />
         <ToolGroups groups={job.groups} />

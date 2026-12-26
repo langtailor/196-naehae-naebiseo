@@ -25,6 +25,7 @@ const brands = {
 export type Job = {
   ko: string;
   description: string;
+  descriptionLink?: { text: string; href: string };
   family: [keyof typeof brands, string][];
   groups: readonly ToolGroup[];
   action?: { label: string } & (
@@ -200,7 +201,8 @@ export const jobs = {
     family: [["LangQuants", "시장 데이터 분석"]], groups: [market, economy],
   },
   Students: {
-    ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 공개 프로젝트에서 실습 주제를 살펴보세요.",
+    ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 수강생 프로젝트에서 실습 주제를 살펴보세요.",
+    descriptionLink: { text: "수강생 프로젝트", href: "/student-projects" },
     family: loungeUtilities, groups: [], action: { label: "강의실 입장", access: "student" },
   },
   "Security Engineer": {
