@@ -251,6 +251,21 @@ export const jobs = {
       ]],
     ],
   },
+  "Frontend Developer": {
+    ko: "프론트엔드 개발자",
+    description: "React 같은 도구로 사용자가 직접 누르고 입력하는 웹 화면을 개발합니다. 버튼을 눌렀을 때 서버에서 데이터를 받아 화면에 보여주고, 불러오는 중이거나 실패했을 때의 화면도 만들어 보세요.",
+    family: [["LangCook", "재사용할 화면 컴포넌트"]],
+    groups: [
+      ["화면 개발", [
+        ["React", "https://ko.react.dev/", CodeXml],
+        ["Next.js", "https://nextjs.org/docs", Layers],
+      ]],
+      ["언어와 테스트", [
+        ["TypeScript", "https://www.typescriptlang.org/docs/", BookOpen],
+        ["Playwright", "https://playwright.dev/", ShieldCheck],
+      ]],
+    ],
+  },
   Publisher: {
     ko: "웹 퍼블리셔",
     description: "디자인 시안을 HTML과 CSS로 구현합니다. 화면을 좁혀도 글과 버튼이 겹치지 않는지, 키보드만으로 메뉴를 열고 닫을 수 있는지 확인해 보세요.",
