@@ -12,6 +12,20 @@
 
 문서 원본은 LangKeep vault의 `projects/naebiseo/public/docs/`에 있으며, 이 저장소에는 `docs/`나 `_docs/`를 다시 만들지 않는다. LangKeep MCP를 쓸 수 없으면 문서 내용을 추측하지 말고 사용자에게 알린다.
 
+## 공유 스킬·규칙 (LangKeep MCP)
+
+공유 스킬은 LangKeep MCP(`langkeep`)의 `list_skills(project="naebiseo")`로 찾고 `get_skill(project="naebiseo", skill="<이름>")`으로 읽는다. 공유 규칙은 `read_note(filename="projects/naebiseo/public/.claude/rules/<이름>.md")`로 읽는다.
+
+- taylor-back, taylor-front, taylor-git, taylor-feature, taylor-refactoring 스킬과 `rules/machine-learning.md`는 이 저장소에서 지웠다. 이 스킬들은 더 이상 슬래시 명령으로 뜨지 않는다. 사용자가 이 스킬을 쓰라고 하면(예: `/taylor-back`, "taylor-git 스킬 써 줘") `get_skill`로 받아 그 지시를 따른다.
+- `get_skill`이 돌려준 스크립트(예: taylor-refactoring의 `scripts/scaffold.py`)는 사용자 승인 없이 실행하거나 파일로 저장하지 않는다.
+- LangKeep MCP를 쓸 수 없으면 스킬 내용을 추측하지 말고 사용자에게 알린다.
+
+이 저장소에 남긴 항목과 이유:
+- `.claude/hooks/`: 훅은 이 저장소에서 실행되어야 하며 MCP로 대신할 수 없다.
+- `.claude/settings.json`: 훅 등록은 이 저장소 설정에 있어야 동작한다.
+- `.claude/skills/taylor-clean/`: SKILL.md가 로컬 파일 `.claude/skills/taylor-clean/scripts/scaffold.py`를 실행한다.
+- `.claude/rules/naming-convention.md`: 로컬 훅 `.claude/hooks/naming_convention.py`와 짝을 이루어 그 동작을 설명한다.
+
 ## 1. 아키텍처 불변 규칙: 프론트 ↔ 백엔드 ↔ 슈파베이스 단방향 게이트웨이
 
 모든 데이터 입출력은 반드시 아래 경로만 따라야 합니다.
