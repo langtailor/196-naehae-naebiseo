@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
-import { LeadProjectsHeading } from "@/components/section-heading";
-import { langkeepUrl, leadProjects } from "@/lib/about-projects";
+import { langkeepUrl } from "@/lib/about-projects";
 import langkeepHero from "@/public/images/langkeep-project-learning.webp";
 import naebiseoHero from "@/public/logo/langkeep_education_hero.png";
 
@@ -48,28 +47,6 @@ export default function AboutPage() {
         </div>
         <h1 id="about-title" className="mt-[18px] text-[56px] leading-[1.12] font-black tracking-tighter md:text-[84px]">내비서</h1>
         <p lang="en" className="mt-3 font-medium text-muted-foreground md:text-[23px]">My AI, Working My Way</p>
-      </section>
-
-      <section aria-labelledby="lead-projects-title" className="mt-20 md:mt-32">
-        <LeadProjectsHeading />
-        <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
-          {leadProjects.map(project => (
-            <a
-              key={project.path}
-              href={`${langkeepUrl}${project.path}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-w-0 flex-col items-center gap-3.5 rounded-2xl px-3 py-4 text-center hover:bg-foreground/7 focus-visible:bg-foreground/7"
-            >
-              <Image src={project.image} alt="" width={560} height={314} unoptimized className="h-auto w-full max-w-[220px] rounded-lg" />
-              <span className="grid gap-1 text-xs leading-normal text-muted-foreground">
-                <strong className="text-[15px] text-foreground underline-offset-4 group-hover:underline group-focus-visible:underline">{project.title}</strong>
-                <span>{project.subtitle}</span>
-                <span>{project.detail}</span>
-              </span>
-            </a>
-          ))}
-        </div>
       </section>
     </main>
   );

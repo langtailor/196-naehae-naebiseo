@@ -51,7 +51,7 @@ export default function StudentProjectsPage() {
     <main className="mx-auto w-[calc(100%-2.5rem)] max-w-[1120px] flex-1 pb-16 font-sans break-keep">
       <DetailBreadcrumb title="수강생 프로젝트" />
       <section aria-labelledby="student-projects-title">
-        <SectionHeading as="h1" id="student-projects-title" image={studentImage} height={613} title="수강생이 직접 기획하고 구현한 프로젝트">
+        <SectionHeading id="student-projects-title" image={studentImage} height={613} title="수강생이 직접 기획하고 구현한 프로젝트">
           무엇을 만들었는지 보고, 우리 업무에 적용할 구조와 검토할 조건을 찾아보세요.
         </SectionHeading>
         <div className="mt-7 grid gap-5 md:grid-cols-3 md:gap-6">
