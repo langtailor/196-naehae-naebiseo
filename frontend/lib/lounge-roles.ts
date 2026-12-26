@@ -56,6 +56,7 @@ const [portal, kosis, , ecos] = dbaMenu.groups[1][1];
 const economy = ["경제 통계", [ecos, kosis]] as const;
 const classroom = { label: "강의실 입장", access: "classroom" } as const;
 export const projectAction = { label: "실습 프로젝트 보기", href: "https://www.naebiseo.com/projects" } as const;
+export const studentProjectAction = { label: "수강생 프로젝트 보기", href: "/student-projects" } as const;
 
 export const loungeUtilities: Job["family"] = [["Naebiseo", "에이전트 라운지"]];
 
@@ -202,7 +203,7 @@ export const jobs = {
   },
   Students: {
     ko: "수강생", description: "강의 내용을 실습하고 팀원들과 결과물을 만듭니다. 수강생 프로젝트에서 실습 주제를 살펴보세요.",
-    descriptionLink: { text: "수강생 프로젝트", href: "/student-projects" },
+    descriptionLink: { text: "수강생 프로젝트", href: studentProjectAction.href },
     family: loungeUtilities, groups: [], action: { label: "강의실 입장", access: "student" },
   },
   "Security Engineer": {

@@ -16,14 +16,16 @@ type ProjectCardProps = {
   title: string;
   category: string;
   source?: string;
+  award?: ReactNode;
   description: string;
+  team?: string;
   tags: string[];
   visual: ReactNode;
   children: ReactNode;
 };
 
 export function ProjectCard({
-  title, category, source = "실습 프로젝트", description, tags, visual, children,
+  title, category, source = "실습 프로젝트", award, description, team, tags, visual, children,
 }: ProjectCardProps) {
   return (
     <article
@@ -37,7 +39,9 @@ export function ProjectCard({
           <span className="text-neutral-500">{source}</span>
         </div>
         <h3 className="self-center text-center text-lg font-bold tracking-tight text-balance break-keep">{title}</h3>
+        {award}
         <p className="mt-2 text-[13px] leading-[22px] break-keep text-neutral-500">{description}</p>
+        {team && <p className="mt-2 text-[11px] text-neutral-500">직접 기획·구현 · {team}</p>}
         <ul className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
           {tags.map((tag) => (
             <li key={tag} className="rounded bg-[#f7f7f7] px-2 py-1">{tag}</li>

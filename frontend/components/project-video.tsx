@@ -9,9 +9,9 @@ export function ProjectVideo({ title, image, youtubeId }: { title: string; image
     <Dialog>
       <DialogTrigger
         aria-label={`${title} 시연 영상 보기`}
-        className="relative z-10 block aspect-video w-full cursor-pointer bg-background focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-foreground"
+        className="relative z-10 block aspect-video w-full cursor-pointer focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-[#171717]"
       >
-        <Image src={image} alt="" fill unoptimized className="object-contain" />
+        <Image src={image} alt="" fill unoptimized className="object-contain mix-blend-multiply grayscale" />
         <span className="absolute right-3 bottom-3 flex size-[34px] items-center justify-center rounded-full bg-[#171717] text-white">
           <Play aria-hidden className="size-3.5 fill-current" />
         </span>
