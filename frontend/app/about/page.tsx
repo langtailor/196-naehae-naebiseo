@@ -21,9 +21,8 @@ export default function AboutPage() {
           sizes="(min-width: 1160px) 1120px, calc(100vw - 40px)"
           className="h-auto w-full rounded-2xl"
         />
-        <h2 id="langkeep-title" className="mt-[18px] text-[56px] leading-[1.12] font-black tracking-tighter md:text-[84px]">랭킵</h2>
         <p lang="en" className="mt-[18px] text-sm font-bold tracking-widest text-muted-foreground md:text-base">PROJECT-BASED LEARNING</p>
-        <p className="mt-1 text-2xl font-extrabold tracking-tight md:text-[40px] md:leading-[1.3]">실전 프로젝트로 배우는 AI</p>
+        <h2 id="langkeep-title" className="mt-1 text-2xl font-extrabold tracking-tight md:text-[40px] md:leading-[1.3]">실전 프로젝트로 배우는 AI</h2>
         <p className="mt-2 font-medium text-muted-foreground md:text-[23px]">실제로 작동하는 서비스를 직접 만들며 배웁니다.</p>
         <p className="mt-12 text-sm font-bold text-muted-foreground md:text-base">현재 진행 중인 실습 프로젝트</p>
         <h2 className="mt-1 text-2xl font-bold md:text-[32px] md:leading-normal">내비서 AI 에이전트</h2>
