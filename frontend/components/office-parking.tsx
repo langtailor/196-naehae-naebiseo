@@ -46,7 +46,7 @@ function ParkedCar({ bay, paint, highlight, roof, service }: (typeof cars)[numbe
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name + " 바로가기 (새 탭)"}
       className="pointer-events-auto cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-amber-300">
-      <title>{name} 바로가기</title>
+      <title>{`${name} 바로가기`}</title>
       <g transform={`translate(${900 + u + 93} ${932 + (93 - u) * 0.54})`} stroke="#25243a" strokeWidth="3" strokeLinejoin="round">
         <path fill="#15182a" opacity=".46" pointerEvents="none" d="M-6 6 68-34 208 40 135 81Z" />
         <path fill={paint} d="M0-26 72-65 204 6V30l-72 39L0-2Z" />
