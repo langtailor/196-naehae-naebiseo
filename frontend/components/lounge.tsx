@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Session } from "@/lib/store";
-import { loungeUtilities } from "@/lib/lounge-roles";
+import { loungeUtilities, projectAction } from "@/lib/lounge-roles";
 import { JobAction, JobUtilities } from "./lounge-job";
 import styles from "./office-life.module.css";
 import { OfficePopover } from "./office-popover";
@@ -27,6 +27,7 @@ export function LoungeHeader({ role }: { role: Session["role"] | null }) {
             수강생은 Students에서, 강사는 Instructor에서 강의실에 입장할 수 있어요. 메일 관리와 게임개발실은 강사 전용입니다.
           </div>
           <JobUtilities family={loungeUtilities} />
+          <JobAction action={projectAction} role={role} />
           <JobAction action={{ href: "/login", label: "로그인하기" }} role={role} />
         </OfficePopover>
       )}

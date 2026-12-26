@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type CSSProperties, type ReactNode
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, LockKeyhole, LockKeyholeOpen } from "lucide-react";
-import { jobs, brandLink, projectAction, type Job, type JobTitle } from "@/lib/lounge-roles";
+import { jobs, brandLink, type Job, type JobTitle } from "@/lib/lounge-roles";
 import type { Session } from "@/lib/store";
 import { OfficePopover, ToolGroups } from "./office-popover";
 import styles from "./office-life.module.css";
@@ -115,7 +115,6 @@ export function LoungeJobs({ role, children }: { role: Role; children: ReactNode
         </div>
         <JobUtilities family={job.family} />
         <ToolGroups groups={job.groups} />
-        {title === "Students" && <JobAction action={projectAction} role={role} />}
         {job.action && <JobAction action={job.action} role={role} />}
       </OfficePopover>
     </JobContext.Provider>
