@@ -71,7 +71,7 @@ export function KnowledgeSearch() {
         <div className="my-3 flex gap-1">
           {categories.map(category => (
             <button type="button" key={category} aria-pressed={category === active} onClick={() => setActive(category)}
-              className="min-h-8 flex-1 cursor-pointer rounded-md text-xs font-bold hover:bg-[#ede3c8] aria-pressed:bg-[#126852] aria-pressed:text-white">
+              className="min-h-8 flex-1 cursor-pointer rounded-md text-xs font-bold hover:bg-[#ede3c8] aria-pressed:bg-[#3a3d40] aria-pressed:text-white">
               {category}
             </button>
           ))}

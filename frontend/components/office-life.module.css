@@ -237,5 +237,5 @@
 .job section svg { flex: none; }
 .job > a:hover, .job > a:focus-visible, .job > button:hover {
   color: white;
-  background: #0b503e;
+  background: #26282a;
 }

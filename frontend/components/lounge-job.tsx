@@ -84,7 +84,7 @@ export function JobUtilities({ family }: { family: Job["family"] }) {
 
 export function JobAction({ action, role }: { action: NonNullable<Job["action"]>; role: Role }) {
   const blocked = locked(action, role);
-  const style = "col-span-2 flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#146651] px-3 font-semibold text-white";
+  const style = "col-span-2 flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#3a3d40] px-3 font-semibold text-white";
   if ("menu" in action || blocked) {
     const target = "menu" in action ? action.menu : !role ? "lounge-login" : role === "admin" ? "lounge-student" : "lounge-admin";
     return (
