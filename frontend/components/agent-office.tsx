@@ -9,6 +9,7 @@ import android from "@/assets/lab-android.webp";
 import familyOffice from "@/assets/family-office.webp";
 import { JobMarker, LoungeJobs } from "./lounge-job";
 import { ClassroomScene } from "./classroom-scene";
+import { socialLinks } from "@/lib/social-links";
 import { dbaMenu } from "@/lib/dba-tools";
 import { SocialShortcuts, ToolPopover } from "./office-popover";
 import { officeOutline, OfficeWallCap, ToolLoft } from "./tool-loft";
@@ -220,7 +221,19 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   <Image src="/footer/x.svg" alt="" width={16} height={16} unoptimized className="size-2/3 brightness-0 invert" />
                 </span>
               </a>
-              <JobMarker title="Social Media Manager" placement="inline" className="absolute left-[70.6%] top-[57.3%] -translate-x-1/2 -translate-y-full" />
+              {socialLinks.map(([name, href, icon]) => {
+                if (name !== "YouTube" && name !== "Instagram") return null;
+                const badge = name === "YouTube"
+                  ? "left-[71.1%] top-[58%] bg-[#ff0000]"
+                  : "left-[78.6%] top-[65.1%] bg-linear-to-tr from-[#ffb534] via-[#ed2267] to-[#7438ce]";
+                return (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                    aria-label={name + " 바로가기 (새 탭)"} title={name}
+                    className={`absolute grid size-[clamp(20px,2.1cqw,28px)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-md border border-white shadow-md before:absolute before:-inset-1.5 focus-visible:outline-2 focus-visible:outline-emerald-600 ${badge}`}>
+                    <Image src={`/footer/${icon}`} alt="" width={16} height={16} unoptimized className="size-3/4 brightness-0 invert" />
+                  </a>
+                );
+              })}
               <JobMarker title="Photographer" className="absolute left-[39.8%] top-[101.17%] -translate-x-1/2 -translate-y-full">
                 <OfficeAvatar hair="#382836" shirt="#517a55" style="cap" accessory="camera" flip={false} />
               </JobMarker>

@@ -7,7 +7,6 @@ import { aiCreation, aiDevelopment, aiToolGroups, qwen } from "./ai-tools";
 import { dbaMenu } from "./dba-tools";
 import { devTools, infraTools } from "./dev-tools";
 import { langFolder } from "./langfolder";
-import { socialLinks } from "./social-links";
 import { brainSeat, cookSeat, cutSeat, familySeats, keepSeat, quantSeat } from "@/components/family-office";
 
 export type ToolLink = readonly [string, string, string | LucideIcon, string?];
@@ -191,12 +190,6 @@ export const jobs = {
     description: "작업에 맞는 AI 도구를 고르고 결과를 비교합니다. 같은 질문을 여러 모델에 입력해 답변의 차이를 살펴보세요.",
     family: [["LangCut", "AI 영상과 숏폼 제작"]],
     groups: aiToolGroups,
-  },
-  "Social Media Manager": {
-    ko: "소셜 미디어 매니저",
-    description: "채널에 맞게 글과 영상을 다듬고 게시 일정을 관리합니다. 각 채널에서 공개된 콘텐츠를 확인해 보세요.",
-    family: [["LangCut", "홍보 영상 제작"], ["LangTailor", "제품과 교육 소식"]],
-    groups: [["영상과 사진", socialLinks.slice(0, 2)], ["소셜 채널", socialLinks.slice(2)]],
   },
   Photographer: {
     ko: "사진작가", description: "행사와 일상의 장면을 촬영하고 콘텐츠에 쓸 사진을 고릅니다.",
