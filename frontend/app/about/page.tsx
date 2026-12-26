@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
 import { ProjectVideo } from "@/components/project-video";
 import { langkeepUrl, leadProjects, studentImage, studentProjects, teacherImage, type StudentProject } from "@/lib/about-projects";
-import hero from "@/public/images/langkeep-project-learning.webp";
+import hero from "@/public/logo/langkeep_education_hero.png";
 
 export const metadata = { title: "내비서 소개 · Naebiseo" };
 
@@ -64,13 +64,16 @@ export default function AboutPage() {
     <main className="mx-auto w-[calc(100%-2.5rem)] max-w-[1120px] flex-1 pb-16 font-sans break-keep">
       <DetailBreadcrumb title="내비서 소개" />
       <section aria-labelledby="about-title" className="text-center text-balance">
-        <Image
-          src={hero}
-          alt="휴머노이드 강사가 AI 서비스 개발 과정을 설명하고 수강생이 노트북으로 실습하는 모습"
-          preload
-          sizes="(min-width: 1160px) 1120px, calc(100vw - 40px)"
-          className="h-auto w-full rounded-2xl"
-        />
+        {/* Show only the illustrated cards between the original image's two text blocks. */}
+        <div className="relative mx-auto aspect-[2.8] w-full max-w-3xl overflow-hidden">
+          <Image
+            src={hero}
+            alt="내비서 로봇이 컴퓨터로 일하고 보고서를 건네는 모습과 커피가 놓인 책상"
+            preload
+            sizes="(min-width: 808px) 1152px, calc(150vw - 60px)"
+            className="absolute -top-[42%] -left-[23.25%] h-auto w-[150%] max-w-none"
+          />
+        </div>
         <h1 id="about-title" className="mt-[18px] text-[56px] leading-[1.12] font-black tracking-tighter md:text-[84px]">내비서</h1>
         <p lang="en" className="mt-[18px] text-sm font-bold tracking-widest text-muted-foreground md:text-base">PROJECT-BASED LEARNING</p>
         <p className="mt-1 text-2xl font-extrabold tracking-tight md:text-[40px] md:leading-[1.3]">실전 프로젝트로 배우는 AI</p>
