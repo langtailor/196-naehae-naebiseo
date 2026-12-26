@@ -105,6 +105,15 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
                   <OfficeWallCap />
                 </>
               )}
+              {lounge && (
+                <g>
+                  {/* 책장의 지구본을 가리고 그 자리에 Activity 트로피를 놓는다. */}
+                  <linearGradient id="shelf-back" x2="0" y2="1"><stop stopColor="#552216" /><stop offset="1" stopColor="#6a2e1b" /></linearGradient>
+                  <linearGradient id="shelf-top" x2="0" y2="1"><stop stopColor="#84391f" /><stop offset="1" stopColor="#c55c29" /></linearGradient>
+                  <path fill="url(#shelf-back)" d="M912 94H946V136H905V105H908Z" />
+                  <path fill="url(#shelf-top)" d="M905 136H947V146H905Z" />
+                </g>
+              )}
               <DeveloperStudy />
               <BrainWorkstation />
               {!demo && <ClassroomScene />}
@@ -214,6 +223,14 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           </ul>
           {lounge && (
             <>
+              <Link href="/activity" title="개발·교육 히스토리"
+                className="absolute left-[55.36%] top-[9.8%] flex w-[3.3%] -translate-x-1/2 justify-center rounded hover:z-10 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-emerald-600">
+                <Image src="/images/activity/award-trophy.webp" alt="" width={160} height={160} unoptimized className="h-auto w-full drop-shadow-md" />
+                <span className="absolute top-full flex items-center gap-1 whitespace-nowrap rounded bg-[#fffaf0] px-1.5 py-0.5 text-[clamp(10px,1cqw,12px)] font-semibold text-[#28352d] shadow-md hover:bg-[#d9f5e9]">
+                  <span className="size-1.5 rounded-full bg-emerald-400" />Activity
+                  <ArrowUpRight aria-hidden="true" className="size-[1.1em]" />
+                </span>
+              </Link>
               <a href="https://x.com/" target="_blank" rel="noopener noreferrer"
                 aria-label="X 바로가기 (새 탭)" title="X (x.com)"
                 className="absolute left-[26.7%] top-[26.6%] h-[9%] w-[5%] -translate-x-1/2 -translate-y-1/2 rounded focus-visible:outline-2 focus-visible:outline-emerald-600">
