@@ -1,9 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DetailBreadcrumb } from "@/components/detail-breadcrumb";
-import { SectionHeading } from "@/components/section-heading";
-import { langkeepUrl, leadProjects, teacherImage } from "@/lib/about-projects";
+import { LeadProjectsHeading } from "@/components/section-heading";
+import { langkeepUrl, leadProjects } from "@/lib/about-projects";
 import langkeepHero from "@/public/images/langkeep-project-learning.webp";
 import naebiseoHero from "@/public/logo/langkeep_education_hero.png";
 
@@ -52,10 +51,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="lead-projects-title" className="mt-20 md:mt-32">
-        <SectionHeading id="lead-projects-title" image={teacherImage} height={747} title="강사가 직접 만든 리드 프로젝트">
-          Taylor가 강의 중 직접 만들고 시연한 교육용 프로젝트입니다.<br />
-          <Link href="/student-projects" className="font-medium text-foreground underline underline-offset-4">수강생 프로젝트</Link>에서는 수강생이 직접 기획하고 구현한 결과물을 볼 수 있습니다.
-        </SectionHeading>
+        <LeadProjectsHeading />
         <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3 md:gap-x-5 md:gap-y-7">
           {leadProjects.map(project => (
             <a

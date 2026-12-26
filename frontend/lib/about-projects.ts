@@ -5,12 +5,12 @@ export const teacherImage = `${media}/practice-projects/eab7c-teaching-taylor.we
 export const studentImage = `${media}/student-projects/jgjxp-langkeep-student-project.webp`;
 
 export const leadProjects = [
-  { title: "AI 교육", subtitle: "직장인을 위한 생성형 AI 실무", detail: "무료 공개강의 · YouTube 공개 예정", path: "/showroom/generative-ai-practice", image: `${media}/practice-projects/t2iti-education.webp` },
-  { title: "AI Career Agent", subtitle: "고용24 AI 취업지원", detail: "Open API × RAG × Agent", path: "/showroom/ai-career-agent", image: `${media}/practice-projects/pb5kg-career.webp` },
-  { title: "AI VOC Agent", subtitle: "고객·영업 데이터 분석", detail: "VOC × RAG × Sales Agent", path: "/showroom/ai-voc-sales-agent", image: `${media}/practice-projects/9y7o5-voc.webp` },
-  { title: "AI Investment Lab", subtitle: "금융데이터 분석·백테스팅", detail: "Data × Agent × Backtesting", path: "/showroom/ai-investment-lab", image: `${media}/practice-projects/wh5na-investment.webp` },
-  { title: "AI Smart Factory", subtitle: "MES 기반 생산·품질 분석", detail: "MES × ML × RAG × Agent", path: "/showroom/ai-smart-factory", image: `${media}/practice-projects/nmq8z-factory.webp` },
-  { title: "AI Learning Coach", subtitle: "기업 맞춤형 AI 교육", detail: "Private LLM × RAG × HRD", path: "/showroom/private-ai-learning-coach", image: `${media}/practice-projects/th7oj-coach.webp` },
+  { title: "AI 교육", subtitle: "직장인을 위한 생성형 AI 실무", detail: "무료 공개강의 · YouTube 공개 예정", description: "문서 작성과 데이터 분석부터 업무자동화·Agent·RAG까지, 직장인이 자기 업무에 맞게 생성형 AI를 활용하고 결과를 검증하는 공개교육을 준비합니다.", path: "/showroom/generative-ai-practice", image: `${media}/practice-projects/t2iti-education.webp` },
+  { title: "AI Career Agent", subtitle: "고용24 AI 취업지원", detail: "Open API × RAG × Agent", description: "고용24 채용정보와 지원자의 경험을 비교해 채용요건, 부족 역량과 다음 학습 방향을 정리하는 취업지원 Agent를 기획합니다.", path: "/showroom/ai-career-agent", image: `${media}/practice-projects/pb5kg-career.webp` },
+  { title: "AI VOC Agent", subtitle: "고객·영업 데이터 분석", detail: "VOC × RAG × Sales Agent", description: "고객문의·상담·리뷰에서 반복 이슈를 찾고, 근거가 있는 답변 초안과 영업기회 후보를 정리하는 Agent를 기획합니다.", path: "/showroom/ai-voc-sales-agent", image: `${media}/practice-projects/9y7o5-voc.webp` },
+  { title: "AI Investment Lab", subtitle: "금융데이터 분석·백테스팅", detail: "Data × Agent × Backtesting", description: "금융데이터를 수집하고 전략 가설을 과거 데이터로 검증하며 결과와 한계를 설명하는 교육·연구용 프로젝트를 기획합니다.", path: "/showroom/ai-investment-lab", image: `${media}/practice-projects/wh5na-investment.webp` },
+  { title: "AI Smart Factory", subtitle: "MES 기반 생산·품질 분석", detail: "MES × ML × RAG × Agent", description: "생산·설비·품질 데이터와 작업 이력·매뉴얼을 함께 살펴 이상징후와 점검 항목을 정리하는 제조 AI Agent를 기획합니다.", path: "/showroom/ai-smart-factory", image: `${media}/practice-projects/nmq8z-factory.webp` },
+  { title: "AI Learning Coach", subtitle: "기업 맞춤형 AI 교육", detail: "Private LLM × RAG × HRD", description: "업무 문서의 근거를 찾아 답하고 직무·보유역량에 맞춘 학습경로와 퀴즈를 제안하는 사내 학습 Agent를 기획합니다.", path: "/showroom/private-ai-learning-coach", image: `${media}/practice-projects/th7oj-coach.webp` },
 ];
 
 export type StudentProject = {
