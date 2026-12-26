@@ -213,6 +213,13 @@ export function AgentOffice({ demo = false, lounge = false }: { demo?: boolean; 
           </ul>
           {lounge && (
             <>
+              <a href="https://x.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="X 바로가기 (새 탭)" title="X (x.com)"
+                className="absolute left-[26.7%] top-[26.6%] h-[9%] w-[5%] -translate-x-1/2 -translate-y-1/2 rounded focus-visible:outline-2 focus-visible:outline-emerald-600">
+                <span className="absolute right-0 bottom-0 grid size-[clamp(20px,2.1cqw,28px)] translate-x-1/4 translate-y-1/4 place-items-center rounded-md border border-white bg-black shadow-md">
+                  <Image src="/footer/x.svg" alt="" width={16} height={16} unoptimized className="size-2/3 brightness-0 invert" />
+                </span>
+              </a>
               <JobMarker title="Social Media Manager" placement="inline" className="absolute left-[70.6%] top-[57.3%] -translate-x-1/2 -translate-y-full" />
               <JobMarker title="Photographer" className="absolute left-[39.8%] top-[101.17%] -translate-x-1/2 -translate-y-full">
                 <OfficeAvatar hair="#382836" shirt="#517a55" style="cap" accessory="camera" flip={false} />
